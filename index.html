@@ -11,7 +11,7 @@
 :root{
   --bg:#f4f6fb;--surface:#fff;--surface-2:#f8fafc;--text:#0f172a;--muted:#64748b;
   --border:#e2e8f0;--navy:#0f294a;--gold:#c8962e;--gold-soft:#fef3c7;
-  --bad:#dc2626;--radius:18px;--shadow:0 12px 32px rgba(15,41,74,.08);
+  --ok:#059669;--bad:#dc2626;--radius:18px;--shadow:0 12px 32px rgba(15,41,74,.08);
 }
 [data-theme="dark"]{
   --bg:#0b1220;--surface:#131f33;--surface-2:#1a2942;--text:#f1f5f9;--muted:#94a3b8;
@@ -267,7 +267,12 @@ function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&l
 function toast(msg){
   const el = document.getElementById("toast");
   el.textContent = msg; el.classList.add("show");
-  clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2400);
+  clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+}
+function showDbError(err, fallback){
+  const code = err && err.code ? ` (${err.code})` : "";
+  toast(`${fallback}${code}`);
+  console.error(err);
 }
 
 function tier(score){
@@ -324,43 +329,150 @@ function findStudent(q){
       || students.find(s => s.name.toLowerCase().includes(t)) || null;
 }
 
-function downloadMedalPNG(student, t, rank){
+function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 4){
+  const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+  if(!words.length) return;
+  const lines = [];
+  let line = "";
+  let truncated = false;
+
+  for(let i = 0; i < words.length; i++){
+    const word = words[i];
+    const test = line ? `${line} ${word}` : word;
+    if(ctx.measureText(test).width <= maxWidth || !line){
+      line = test;
+    } else {
+      lines.push(line);
+      line = word;
+      if(lines.length === maxLines){
+        truncated = i < words.length;
+        break;
+      }
+    }
+  }
+  if(!truncated && line) lines.push(line);
+  if(truncated){
+    const lastIdx = lines.length - 1;
+    while(ctx.measureText(lines[lastIdx] + "…").width > maxWidth && lines[lastIdx].length > 1){
+      lines[lastIdx] = lines[lastIdx].slice(0, -1);
+    }
+    lines[lastIdx] += "…";
+  }
+
+  lines.forEach((l, i) => ctx.fillText(l, x, y + i * lineHeight));
+}
+
+function roundRectPath(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+async function downloadMedalPNG(student, t, rank){
+  if(document.fonts && document.fonts.ready) await document.fonts.ready;
+
   const canvas = document.createElement("canvas");
-  canvas.width = 900; canvas.height = 560;
+  canvas.width = 1200;
+  canvas.height = 675;
   const ctx = canvas.getContext("2d");
 
-  const grad = ctx.createLinearGradient(0, 0, 900, 560);
-  grad.addColorStop(0, "#0f294a"); grad.addColorStop(1, "#1e3a8a");
-  ctx.fillStyle = grad; ctx.fillRect(0, 0, 900, 560);
+  const bg = ctx.createLinearGradient(0, 0, 1200, 675);
+  bg.addColorStop(0, "#0f294a");
+  bg.addColorStop(1, "#1e3a8a");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 1200, 675);
 
-  ctx.strokeStyle = t.c1; ctx.lineWidth = 6; ctx.strokeRect(24, 24, 852, 512);
+  ctx.strokeStyle = "#f5c55a";
+  ctx.lineWidth = 5;
+  roundRectPath(ctx, 28, 28, 1144, 619, 28);
+  ctx.stroke();
 
-  ctx.fillStyle = t.c1; ctx.beginPath(); ctx.arc(710, 275, 118, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "#0f294a"; ctx.beginPath(); ctx.arc(710, 275, 98, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "#fff"; ctx.font = "800 54px Cairo, sans-serif"; ctx.textAlign = "center";
-  ctx.fillText(`${student.score}/${CFG.maxScore}`, 710, 285);
-  ctx.fillStyle = t.c1; ctx.font = "700 28px Cairo, sans-serif";
-  ctx.fillText(`المركز #${rank}`, 710, 332);
+  const cx = 235, cy = 335;
+  ctx.fillStyle = "rgba(255,255,255,0.06)";
+  roundRectPath(ctx, 68, 115, 334, 445, 24);
+  ctx.fill();
 
-  ctx.textAlign = "right"; ctx.fillStyle = "#f5c55a"; ctx.font = "700 26px Cairo, sans-serif";
-  ctx.fillText("معهد إعداد المعلمين بجرابلس — منهاج البحث", 830, 96);
-  ctx.fillStyle = "#fff"; ctx.font = "800 54px Cairo, sans-serif";
-  ctx.fillText(student.name, 830, 175);
-  ctx.fillStyle = "#e2e8f0"; ctx.font = "700 32px Cairo, sans-serif";
-  ctx.fillText((student.badge || `وسام ${t.title}`), 830, 235);
+  const medalGrad = ctx.createLinearGradient(cx - 120, cy - 120, cx + 120, cy + 120);
+  medalGrad.addColorStop(0, t.c1);
+  medalGrad.addColorStop(1, t.c2);
 
-  ctx.fillStyle = "rgba(254,243,199,.16)"; ctx.fillRect(70, 290, 480, 165);
-  ctx.fillStyle = "#fef3c7"; ctx.font = "600 25px Cairo, sans-serif";
-  const note = (student.note || "لا توجد ملاحظات مسجلة.").slice(0, 110);
-  ctx.fillText(note, 525, 345);
-  ctx.fillStyle = "#cbd5e1"; ctx.font = "600 22px Cairo, sans-serif";
-  ctx.fillText(`إعداد: ${CFG.author}`, 830, 498);
+  ctx.fillStyle = medalGrad;
+  ctx.beginPath();
+  ctx.arc(cx, cy - 25, 112, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#0f294a";
+  ctx.beginPath();
+  ctx.arc(cx, cy - 25, 92, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "800 50px Cairo, sans-serif";
+  ctx.fillText(`${student.score}/${CFG.maxScore}`, cx, cy - 12);
+
+  ctx.fillStyle = t.c1;
+  ctx.font = "700 26px Cairo, sans-serif";
+  ctx.fillText(`المركز #${rank}`, cx, cy + 34);
+
+  ctx.fillStyle = "#f5c55a";
+  ctx.font = "800 28px Cairo, sans-serif";
+  wrapCanvasText(ctx, student.badge || `وسام ${t.title}`, cx, cy + 142, 300, 36, 2);
+
+  const rightX = 1110;
+  const boxX = 440, boxY = 305, boxW = 690, boxH = 215;
+
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#f5c55a";
+  ctx.font = "700 25px Cairo, sans-serif";
+  ctx.fillText("معهد إعداد المعلمين بجرابلس — منهاج البحث", rightX, 105);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "800 58px Cairo, sans-serif";
+  wrapCanvasText(ctx, student.name, rightX, 178, 670, 66, 1);
+
+  ctx.fillStyle = "#dbeafe";
+  ctx.font = "700 28px Cairo, sans-serif";
+  ctx.fillText(`التقدير: ${t.title} (${Math.round(t.pct)}%)`, rightX, 245);
+
+  ctx.fillStyle = "rgba(254, 243, 199, 0.14)";
+  roundRectPath(ctx, boxX, boxY, boxW, boxH, 20);
+  ctx.fill();
+
+  ctx.strokeStyle = "rgba(245, 197, 90, 0.55)";
+  ctx.lineWidth = 2;
+  roundRectPath(ctx, boxX, boxY, boxW, boxH, 20);
+  ctx.stroke();
+
+  ctx.fillStyle = "#f5c55a";
+  ctx.font = "800 24px Cairo, sans-serif";
+  ctx.fillText(`ملاحظات المدرّس (${CFG.author})`, rightX - 24, boxY + 46);
+
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = "600 26px Cairo, sans-serif";
+  wrapCanvasText(
+    ctx,
+    student.note || "لا توجد ملاحظات مسجلة حالياً.",
+    rightX - 24,
+    boxY + 94,
+    boxW - 48,
+    38,
+    3
+  );
+
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = "600 22px Cairo, sans-serif";
+  ctx.fillText(`إعداد: ${CFG.author} — مادة منهاج البحث`, rightX, 595);
 
   const a = document.createElement("a");
   a.download = `وسام-${student.name}.png`;
   a.href = canvas.toDataURL("image/png");
   a.click();
-  toast("تم حفظ صورة الوسام");
+  toast("تم حفظ صورة الوسام بشكل مرتب");
 }
 
 function renderResult(query){
@@ -508,14 +620,23 @@ function renderTeacher(){
       const score = Math.max(0, Math.min(CFG.maxScore, parseFloat(row.querySelector(".sc").value) || 0));
       const badge = row.querySelector(".bdg").value.trim();
       const note = row.querySelector(".nt").value.trim();
-      await setDoc(doc(db, "students", id), { name: s.name, score, badge, note }, { merge: true });
-      dirtyIds.delete(id);
-      toast(`تم حفظ ${s.name}`);
+      try{
+        await setDoc(doc(db, "students", id), { name: s.name, score, badge, note }, { merge: true });
+        dirtyIds.delete(id);
+        row.classList.remove("dirty");
+        toast(`تم حفظ ${s.name}`);
+      } catch(err){
+        showDbError(err, "فشل الحفظ");
+      }
     });
     row.querySelector(".del").addEventListener("click", async () => {
-      await deleteDoc(doc(db, "students", id));
-      dirtyIds.delete(id);
-      toast("تم الحذف");
+      try{
+        await deleteDoc(doc(db, "students", id));
+        dirtyIds.delete(id);
+        toast("تم الحذف");
+      } catch(err){
+        showDbError(err, "فشل الحذف");
+      }
     });
   });
 
@@ -524,15 +645,23 @@ function renderTeacher(){
   document.getElementById("emptyBtn").addEventListener("click", () => { teacherFilter.onlyEmpty = !teacherFilter.onlyEmpty; renderTeacher(); });
   document.getElementById("csvBtn").addEventListener("click", exportCSV);
   document.getElementById("seedBtn").addEventListener("click", async () => {
-    for(const s of SEED) await setDoc(doc(db, "students", s.id), { name:s.name, score:s.score, badge:s.badge, note:s.note }, { merge:true });
-    toast("تمت تعبئة الأسماء الافتراضية");
+    try{
+      for(const s of SEED) await setDoc(doc(db, "students", s.id), { name:s.name, score:s.score, badge:s.badge, note:s.note }, { merge:true });
+      toast("تمت تعبئة الأسماء الافتراضية");
+    } catch(err){
+      showDbError(err, "فشل التعبئة");
+    }
   });
   document.getElementById("addBtn").addEventListener("click", async () => {
     const inp = document.getElementById("newName");
     const name = inp.value.trim(); if(!name) return inp.focus();
     const id = String(Date.now());
-    await setDoc(doc(db, "students", id), { name, score:0, badge:"", note:"" });
-    inp.value = ""; toast(`تمت إضافة ${name}`);
+    try{
+      await setDoc(doc(db, "students", id), { name, score:0, badge:"", note:"" });
+      inp.value = ""; toast(`تمت إضافة ${name}`);
+    } catch(err){
+      showDbError(err, "فشل الإضافة");
+    }
   });
   document.getElementById("outBtn").addEventListener("click", () => {
     unlocked = false; sessionStorage.removeItem("msad_pin_ok"); renderTeacher();
@@ -551,8 +680,9 @@ onSnapshot(collection(db, "students"), snap => {
   renderHonor(); renderChips();
   if(!document.getElementById("teacherView").classList.contains("hidden")) renderTeacher();
   if(document.getElementById("nameInput").value.trim()) renderResult();
-}, () => {
+}, err => {
   document.getElementById("syncStatus").textContent = "فعّل قواعد Firestore للقراءة والكتابة • إعداد: " + CFG.author;
+  showDbError(err, "تعذر قراءة قاعدة البيانات");
 });
 
 window.addEventListener("beforeunload", e => {
