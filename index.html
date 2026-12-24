@@ -11,7 +11,7 @@
 :root{
   --bg:#f4f6fb;--surface:#fff;--surface-2:#f8fafc;--text:#0f172a;--muted:#64748b;
   --border:#e2e8f0;--navy:#0f294a;--gold:#c8962e;--gold-soft:#fef3c7;
-  --ok:#059669;--bad:#dc2626;--radius:18px;--shadow:0 12px 32px rgba(15,41,74,.08);
+  --bad:#dc2626;--radius:18px;--shadow:0 12px 32px rgba(15,41,74,.08);
 }
 [data-theme="dark"]{
   --bg:#0b1220;--surface:#131f33;--surface-2:#1a2942;--text:#f1f5f9;--muted:#94a3b8;
@@ -116,8 +116,8 @@ button,input,select,textarea{font-family:inherit}
 .card-foot{padding:0 26px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
-.login-box{max-width:390px;margin:12px auto;text-align:center}
-.login-box input{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);margin-bottom:10px}
+.login-box{max-width:360px;margin:12px auto;text-align:center}
+.login-box input{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);text-align:center;margin:12px 0}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .filters-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .filters-bar input,.filters-bar select{
@@ -228,11 +228,11 @@ button,input,select,textarea{font-family:inherit}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 const CFG = {
   author: "أ. محمد الموسى",
   maxScore: 20,
+  pin: "123",
   quickNotes: [
     "وضوح مشكلة البحث وصياغتها",
     "تنوع المراجع وحداثتها",
@@ -261,7 +261,7 @@ let students = structuredClone(SEED);
 let seededOnce = false;
 let dirtyIds = new Set();
 let teacherFilter = { q:"", sort:"name", onlyEmpty:false };
-let user = null;
+let unlocked = sessionStorage.getItem("msad_pin_ok") === "1";
 
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function toast(msg){
@@ -421,22 +421,27 @@ function exportCSV(){
 
 function renderTeacher(){
   const view = document.getElementById("teacherView");
-  if(!user){
+  if(!unlocked){
     view.innerHTML = `
       <div class="login-box">
         <div style="font-size:2.4rem">🔐</div>
-        <h2 style="margin:6px 0 12px">دخول المعلم (${esc(CFG.author)})</h2>
+        <h2>دخول المعلم</h2>
         <form id="loginForm">
-          <input type="email" id="emailIn" placeholder="البريد الإلكتروني للمعلم" required>
-          <input type="password" id="pwIn" placeholder="كلمة المرور" required>
+          <input type="password" id="pinIn" placeholder="رمز الدخول (123)" required>
           <button class="btn btn-navy" style="width:100%">دخول</button>
           <p id="err" style="color:var(--bad);font-size:.85rem;margin-top:8px"></p>
         </form>
       </div>`;
-    document.getElementById("loginForm").addEventListener("submit", async e => {
+    document.getElementById("loginForm").addEventListener("submit", e => {
       e.preventDefault();
-      try{ await signInWithEmailAndPassword(auth, emailIn.value.trim(), pwIn.value); toast("تم تسجيل الدخول"); }
-      catch{ document.getElementById("err").textContent = "بيانات الدخول غير صحيحة"; }
+      if(document.getElementById("pinIn").value.trim() === CFG.pin){
+        unlocked = true;
+        sessionStorage.setItem("msad_pin_ok", "1");
+        renderTeacher();
+        toast("تم الدخول");
+      } else {
+        document.getElementById("err").textContent = "الرمز غير صحيح";
+      }
     });
     return;
   }
@@ -529,12 +534,13 @@ function renderTeacher(){
     await setDoc(doc(db, "students", id), { name, score:0, badge:"", note:"" });
     inp.value = ""; toast(`تمت إضافة ${name}`);
   });
-  document.getElementById("outBtn").addEventListener("click", () => signOut(auth));
+  document.getElementById("outBtn").addEventListener("click", () => {
+    unlocked = false; sessionStorage.removeItem("msad_pin_ok"); renderTeacher();
+  });
 }
 
 const app = initializeApp(CFG.firebase);
 const db = getFirestore(app);
-const auth = getAuth(app);
 document.getElementById("syncStatus").textContent = "متصل بـ Firebase • إعداد: " + CFG.author;
 
 onSnapshot(collection(db, "students"), snap => {
@@ -545,11 +551,8 @@ onSnapshot(collection(db, "students"), snap => {
   renderHonor(); renderChips();
   if(!document.getElementById("teacherView").classList.contains("hidden")) renderTeacher();
   if(document.getElementById("nameInput").value.trim()) renderResult();
-});
-
-onAuthStateChanged(auth, u => {
-  user = u;
-  if(!document.getElementById("teacherView").classList.contains("hidden")) renderTeacher();
+}, () => {
+  document.getElementById("syncStatus").textContent = "فعّل قواعد Firestore للقراءة والكتابة • إعداد: " + CFG.author;
 });
 
 window.addEventListener("beforeunload", e => {
