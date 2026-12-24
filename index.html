@@ -3,1117 +3,453 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مساعد البحث العلمي — معهد إعداد المعلمين جرابلس</title>
+<title>أوسمة حلقات البحث | إعداد أ. محمد الموسى</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --canvas:#f4f7fc; --surface:#ffffff; --surface-2:#f8fafd; --surface-3:#edf2fa;
-  --ink:#0a1322; --ink-2:#2c3a52; --muted:#64748b; --faint:#94a3b8;
-  --line:#e3eaf5; --line-2:#cfdaeb;
-  --brand:#2563eb; --brand-2:#1d4ed8; --brand-soft:#dbeafe;
-  --accent:#0d9488; --accent-soft:#ccfbf1;
-  --gold:#b45309; --gold-soft:#fef3c7;
-  --danger:#dc2626; --ok:#059669;
-  --r-xl:22px; --r-lg:16px; --r-md:12px; --r-sm:9px;
-  --sh-1:0 1px 2px rgba(10,19,34,.05), 0 1px 3px rgba(10,19,34,.04);
-  --sh-2:0 2px 8px rgba(10,19,34,.05), 0 8px 24px -6px rgba(10,19,34,.10);
-  --sh-3:0 24px 60px -18px rgba(10,19,34,.28);
-  --font-ui:'Cairo', system-ui, sans-serif;
-  --font-paper:'Noto Naskh Arabic', 'Cairo', serif;
+  --bg:#f4f6fb;--surface:#fff;--surface-2:#f8fafc;--text:#0f172a;--muted:#64748b;
+  --border:#e2e8f0;--navy:#0f294a;--gold:#c8962e;--gold-soft:#fef3c7;
+  --bad:#dc2626;--radius:18px;--shadow:0 12px 32px rgba(15,41,74,.08);
 }
 [data-theme="dark"]{
-  --canvas:#060a12; --surface:#0d1523; --surface-2:#111b2c; --surface-3:#182339;
-  --ink:#eaf0fc; --ink-2:#c4d0e6; --muted:#8b9cba; --faint:#5f7291;
-  --line:#1d2a42; --line-2:#2b3b59;
-  --brand:#60a5fa; --brand-2:#3b82f6; --brand-soft:#152a4d;
-  --accent:#2dd4bf; --accent-soft:#0d3b38;
-  --gold:#fbbf24; --gold-soft:#3a2a06;
-  --danger:#f87171; --ok:#34d399;
-  --sh-1:0 1px 2px rgba(0,0,0,.5);
-  --sh-2:0 2px 8px rgba(0,0,0,.4), 0 8px 24px -6px rgba(0,0,0,.6);
-  --sh-3:0 24px 60px -18px rgba(0,0,0,.85);
+  --bg:#0b1220;--surface:#131f33;--surface-2:#1a2942;--text:#f1f5f9;--muted:#94a3b8;
+  --border:#263754;--navy:#3b82f6;--gold:#f5c55a;--gold-soft:rgba(245,197,90,.14);
+  --shadow:0 12px 32px rgba(0,0,0,.35);
 }
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-[hidden]{display:none !important}
-body{font-family:var(--font-ui); background:var(--canvas); color:var(--ink); line-height:1.85; min-height:100vh; font-size:15px; -webkit-font-smoothing:antialiased; transition:background .3s, color .3s; padding-bottom:80px}
-body::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(760px 420px at 88% -8%, rgba(37,99,235,.10), transparent 62%),radial-gradient(680px 420px at 2% 4%, rgba(13,148,136,.09), transparent 58%)}
-[data-theme="dark"] body::before{background:radial-gradient(760px 420px at 88% -8%, rgba(96,165,250,.10), transparent 62%),radial-gradient(680px 420px at 2% 4%, rgba(45,212,191,.07), transparent 58%)}
-::selection{background:var(--brand); color:#fff}
-.wrap{max-width:1180px; margin:0 auto; padding:0 20px}
-.app-header{position:sticky; top:0; z-index:50; background:rgba(244,247,252,.86); backdrop-filter:saturate(180%) blur(16px); -webkit-backdrop-filter:saturate(180%) blur(16px); border-bottom:1px solid var(--line)}
-[data-theme="dark"] .app-header{background:rgba(6,10,18,.86)}
-.header-inner{max-width:1180px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:16px; flex-wrap:wrap}
-.brand{display:flex; align-items:center; gap:13px; flex:1; min-width:0}
-.brand-mark{width:46px; height:46px; flex:0 0 46px; border-radius:14px; background:linear-gradient(140deg,var(--brand),var(--accent)); display:grid; place-items:center; color:#fff; box-shadow:0 6px 18px -4px rgba(37,99,235,.55)}
-.brand-mark svg{width:24px; height:24px}
-.brand-text h1{font-size:1.02rem; font-weight:800; letter-spacing:-.2px; line-height:1.35}
-.brand-text p{font-size:.76rem; color:var(--muted); font-weight:500; line-height:1.35; margin-top:1px}
-.header-tools{display:flex; align-items:center; gap:9px}
-.icon-btn{width:42px; height:42px; border-radius:12px; border:1px solid var(--line); background:var(--surface); color:var(--ink-2); display:grid; place-items:center; cursor:pointer; transition:transform .2s, border-color .2s, color .2s; box-shadow:var(--sh-1)}
-.icon-btn svg{width:19px; height:19px}
-.icon-btn:hover{transform:translateY(-2px); border-color:var(--brand); color:var(--brand)}
-.tabs-bar{max-width:1180px; margin:22px auto 0; padding:0 20px}
-.tabs{display:inline-flex; gap:4px; padding:5px; background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--sh-1); max-width:100%; overflow-x:auto; scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{border:0; background:transparent; color:var(--muted); font-family:var(--font-ui); font-weight:700; font-size:.86rem; padding:10px 20px; border-radius:10px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:.22s; white-space:nowrap}
-.tab svg{width:17px; height:17px}
-.tab:hover{color:var(--brand)}
-.tab.active{background:linear-gradient(140deg,var(--brand),var(--brand-2)); color:#fff; box-shadow:0 6px 16px -4px rgba(37,99,235,.5)}
-@media(max-width:560px){.tabs{width:100%}.tab{flex:1; justify-content:center; padding:10px 8px; font-size:.78rem}}
-.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-xl); box-shadow:var(--sh-1); padding:26px 28px; margin-top:22px; animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both}
-@keyframes fadeUp{from{opacity:0; transform:translateY(12px)}to{opacity:1; transform:none}}
-.card-head{margin-bottom:20px}
-.card-head h2{font-size:1.02rem; font-weight:800; letter-spacing:-.2px; display:flex; align-items:center; gap:10px}
-.card-head h2 .pip{width:4px; height:20px; border-radius:2px; background:linear-gradient(180deg,var(--brand),var(--accent))}
-.card-head p{font-size:.83rem; color:var(--muted); margin-top:5px; font-weight:500}
-.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
-@media(max-width:740px){.grid-2{grid-template-columns:1fr}}
-.field{display:flex; flex-direction:column; gap:7px; min-width:0}
-.field > label{font-size:.82rem; font-weight:700; color:var(--ink-2); display:flex; align-items:center; gap:6px}
-.field > label .hint{color:var(--faint); font-weight:500; font-size:.74rem}
-.field > label .req{color:var(--danger); font-weight:900}
-input[type=text],input[type=password],input[type=search],select,textarea{width:100%; padding:12px 15px; border:1.5px solid var(--line-2); border-radius:var(--r-md); background:var(--surface-2); color:var(--ink); font-family:var(--font-ui); font-size:.9rem; font-weight:500; outline:none; transition:border-color .2s, box-shadow .2s, background .2s}
-textarea{resize:vertical; min-height:76px; line-height:1.85}
-input::placeholder,textarea::placeholder{color:var(--faint); font-weight:400}
-input:focus,select:focus,textarea:focus{border-color:var(--brand); background:var(--surface); box-shadow:0 0 0 4px color-mix(in srgb, var(--brand) 14%, transparent)}
-select{appearance:none; cursor:pointer; background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e"); background-repeat:no-repeat; background-position:left 14px center; background-size:16px; padding-inline-start:40px}
-.btn{border:0; cursor:pointer; font-family:var(--font-ui); font-weight:700; font-size:.9rem; padding:13px 24px; border-radius:var(--r-md); display:inline-flex; align-items:center; justify-content:center; gap:9px; transition:transform .2s, box-shadow .2s, background .2s, color .2s, border-color .2s; white-space:nowrap}
-.btn svg{width:17px; height:17px; flex:0 0 auto}
-.btn:active{transform:scale(.985)}
-.btn-primary{color:#fff; background:linear-gradient(140deg,var(--brand),var(--brand-2)); box-shadow:0 8px 22px -6px rgba(37,99,235,.55)}
-.btn-primary:hover{transform:translateY(-2px); box-shadow:0 14px 30px -8px rgba(37,99,235,.62)}
-.btn-outline{background:var(--surface); color:var(--ink-2); border:1.5px solid var(--line-2); box-shadow:var(--sh-1)}
-.btn-outline:hover{border-color:var(--brand); color:var(--brand); transform:translateY(-2px)}
-.btn-sm{padding:9px 15px; font-size:.8rem; border-radius:10px}
-.alert{display:none; align-items:center; gap:9px; margin-top:14px; padding:11px 15px; background:color-mix(in srgb, var(--danger) 10%, var(--surface)); border:1px solid color-mix(in srgb, var(--danger) 28%, transparent); border-radius:var(--r-md); color:var(--danger); font-size:.83rem; font-weight:700}
-.alert.show{display:flex}
-.alert svg{width:17px; height:17px; flex:0 0 auto}
-.student-gate{max-width:520px; margin:44px auto 0; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-xl); box-shadow:var(--sh-2); padding:42px 34px; text-align:center; animation:fadeUp .5s cubic-bezier(.22,1,.36,1) both; position:relative; overflow:hidden}
-.student-gate::before{content:""; position:absolute; inset:0 0 auto 0; height:4px; background:linear-gradient(90deg,var(--brand),var(--accent),var(--gold))}
-.gate-icon{width:64px; height:64px; margin:0 auto 18px; border-radius:20px; display:grid; place-items:center; background:linear-gradient(140deg,var(--brand),var(--accent)); color:#fff; box-shadow:0 10px 24px -6px rgba(37,99,235,.5)}
-.gate-icon svg{width:30px; height:30px}
-.student-gate h2{font-size:1.25rem; font-weight:800; margin-bottom:6px; letter-spacing:-.3px}
-.student-gate p{font-size:.88rem; color:var(--muted); margin-bottom:24px; line-height:1.75}
-.student-gate .field{text-align:right; margin-bottom:18px}
-.student-gate input{text-align:center; font-size:1.02rem; padding:15px}
-.student-bar{display:flex; align-items:center; gap:14px; flex-wrap:wrap; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:14px 20px; margin-top:22px; box-shadow:var(--sh-1)}
-.student-bar .greet{flex:1; min-width:0}
-.student-bar .greet span{font-size:.78rem; color:var(--muted); font-weight:600}
-.student-bar .greet strong{display:block; font-size:1.05rem; font-weight:800; letter-spacing:-.2px}
-.student-avatar{width:44px; height:44px; border-radius:13px; display:grid; place-items:center; background:linear-gradient(140deg,var(--brand),var(--accent)); color:#fff; font-weight:900; font-size:1.05rem; box-shadow:0 6px 16px -4px rgba(37,99,235,.5)}
-.topic-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:16px}
-.topic-card{position:relative; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:20px 22px; box-shadow:var(--sh-1); display:flex; flex-direction:column; gap:12px; transition:transform .22s, border-color .22s, box-shadow .22s; overflow:hidden}
-.topic-card::before{content:""; position:absolute; inset-block:0; inset-inline-start:0; width:3px; background:linear-gradient(180deg,var(--brand),var(--accent)); opacity:.85}
-.topic-card:hover{transform:translateY(-4px); border-color:color-mix(in srgb, var(--brand) 35%, var(--line)); box-shadow:var(--sh-2)}
-.tc-field{display:inline-flex; align-items:center; gap:6px; align-self:flex-start; padding:3px 11px; border-radius:7px; background:var(--brand-soft); color:var(--brand); font-size:.72rem; font-weight:800}
-.tc-field svg{width:12px; height:12px}
-.tc-title{font-size:.98rem; font-weight:800; line-height:1.65; color:var(--ink); letter-spacing:-.15px}
-.tc-desc{font-size:.82rem; color:var(--muted); line-height:1.8; flex:1}
-.tc-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:12px; border-top:1px dashed var(--line); margin-top:2px}
-.tc-foot .stat{font-size:.75rem; color:var(--faint); font-weight:600}
-.tc-actions{display:flex; gap:6px}
-.mini-btn{border:1px solid var(--line-2); background:var(--surface); width:32px; height:32px; border-radius:9px; display:grid; place-items:center; color:var(--muted); cursor:pointer; transition:.18s}
-.mini-btn svg{width:15px; height:15px}
-.mini-btn:hover{border-color:var(--brand); color:var(--brand); transform:translateY(-2px)}
-.mini-btn.del:hover{border-color:var(--danger); color:var(--danger)}
-#resultView{display:none}
-#resultView.show{display:block}
-.paper{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-xl); box-shadow:var(--sh-2); overflow:hidden; margin-top:22px}
-.paper-cover{position:relative; padding:44px 40px 36px; text-align:center; background:radial-gradient(600px 220px at 50% 0%, color-mix(in srgb, var(--brand) 12%, transparent), transparent 70%),var(--surface-2); border-bottom:1px solid var(--line)}
-.paper-cover::before{content:""; position:absolute; inset:0 0 auto 0; height:4px; background:linear-gradient(90deg,var(--brand),var(--accent),var(--gold))}
-.cover-chip{display:inline-flex; align-items:center; gap:7px; padding:5px 15px; border-radius:999px; background:var(--surface); border:1px solid var(--line-2); font-size:.74rem; font-weight:800; color:var(--muted); margin-bottom:20px; box-shadow:var(--sh-1)}
-.cover-chip .d{width:6px; height:6px; border-radius:50%; background:var(--accent)}
-.paper-cover h2{font-family:var(--font-paper); font-size:clamp(1.28rem, 2.6vw, 1.72rem); font-weight:700; line-height:1.75; letter-spacing:-.2px; margin-bottom:20px; color:var(--ink)}
-.cover-meta{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; padding-top:20px; border-top:1px solid var(--line)}
-.meta-chip{display:inline-flex; align-items:center; gap:7px; background:var(--surface); border:1px solid var(--line); padding:7px 15px; border-radius:10px; font-size:.78rem; font-weight:600; color:var(--muted); box-shadow:var(--sh-1)}
-.meta-chip b{color:var(--ink); font-weight:800}
-.meta-chip svg{width:14px; height:14px; color:var(--brand)}
-.paper-tools{display:flex; gap:9px; flex-wrap:wrap; padding:14px 28px; background:var(--surface-2); border-bottom:1px solid var(--line)}
-.paper-tools .btn{padding:8px 15px; font-size:.79rem}
-.paper-body{padding:34px 40px 40px; font-family:var(--font-paper); font-size:1rem; line-height:2.1; color:var(--ink-2)}
-@media(max-width:740px){.paper-cover{padding:32px 22px 28px}.paper-tools{padding:13px 18px}.paper-body{padding:24px 22px 30px; font-size:.96rem}}
-.psec{margin-bottom:32px; break-inside:avoid; page-break-inside:avoid}
-.psec:last-child{margin-bottom:0}
-.psec-head{display:flex; align-items:center; gap:11px; margin-bottom:14px; padding-bottom:9px; border-bottom:1.5px dashed var(--line)}
-.psec-num{flex:0 0 30px; height:30px; border-radius:9px; background:linear-gradient(140deg,var(--brand),var(--accent)); color:#fff; display:grid; place-items:center; font-family:var(--font-ui); font-size:.78rem; font-weight:800; box-shadow:0 3px 10px -2px rgba(37,99,235,.45)}
-.psec-head h3{font-family:var(--font-ui); font-size:.98rem; font-weight:800; color:var(--ink); letter-spacing:-.15px; margin:0}
-.psec-body > p{margin-bottom:11px; text-align:justify}
-.psec-body > p:last-child{margin-bottom:0}
-.section-block{border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface-2); overflow:hidden; margin-bottom:14px}
-.section-block:last-child{margin-bottom:0}
-.sb-head{display:flex; align-items:flex-start; gap:11px; padding:13px 16px; background:var(--surface-3); border-bottom:1px solid var(--line)}
-.sb-num{flex:0 0 24px; height:24px; border-radius:7px; background:var(--brand); color:#fff; display:grid; place-items:center; font-family:var(--font-ui); font-size:.72rem; font-weight:800}
-.sb-head h4{font-family:var(--font-ui); font-size:.9rem; font-weight:800; color:var(--ink); line-height:1.6; margin:0; letter-spacing:-.1px}
-.sb-body{padding:13px 16px}
-.sb-body ul{list-style:none; display:flex; flex-direction:column; gap:8px; margin:0 0 12px}
-.sb-body ul li{position:relative; padding-inline-start:24px; font-size:.94rem; line-height:1.95; text-align:justify}
-.sb-body ul li::before{content:""; position:absolute; inset-inline-start:5px; top:.82em; width:7px; height:7px; border-radius:2px; background:var(--brand); transform:rotate(45deg); opacity:.8}
-.sb-example{font-family:var(--font-ui); font-size:.82rem; line-height:1.85; background:color-mix(in srgb, var(--accent) 7%, var(--surface)); border:1px solid color-mix(in srgb, var(--accent) 22%, transparent); border-inline-start:3px solid var(--accent); border-radius:8px; padding:10px 13px; color:var(--ink-2)}
-.sb-example b{color:var(--accent); font-weight:800}
-.examples-grid{display:flex; flex-direction:column; gap:11px}
-.example-card{background:var(--surface-2); border:1px solid var(--line); border-radius:var(--r-md); padding:14px 17px; display:flex; gap:12px; align-items:flex-start}
-.example-card .ex-num{flex:0 0 28px; height:28px; border-radius:8px; background:var(--gold-soft); color:var(--gold); display:grid; place-items:center; font-family:var(--font-ui); font-size:.76rem; font-weight:800}
-.example-card p{font-size:.94rem; line-height:1.95; text-align:justify; margin:0}
-.ref-list{list-style:none; display:flex; flex-direction:column; gap:10px; counter-reset:ref}
-.ref-list li{counter-increment:ref; position:relative; padding-inline-start:34px; font-size:.92rem; line-height:1.95; text-align:justify; padding-bottom:10px; border-bottom:1px dashed var(--line)}
-.ref-list li:last-child{border-bottom:0; padding-bottom:0}
-.ref-list li::before{content:"[" counter(ref) "]"; position:absolute; inset-inline-start:0; top:.1em; font-family:var(--font-ui); font-size:.74rem; font-weight:800; color:var(--brand); background:var(--brand-soft); padding:2px 8px; border-radius:6px}
-.ref-list li i{color:var(--muted); font-style:italic}
-.note-box{background:color-mix(in srgb, var(--gold) 8%, var(--surface)); border:1px solid color-mix(in srgb, var(--gold) 26%, transparent); border-inline-start:4px solid var(--gold); border-radius:var(--r-md); padding:14px 18px; font-family:var(--font-ui); font-size:.84rem; color:var(--ink-2); line-height:1.85; margin-top:14px}
-.note-box b{color:var(--gold); font-weight:800}
-.work-steps{display:flex; flex-direction:column; gap:10px}
-.work-step{border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface-2); overflow:hidden; break-inside:avoid; page-break-inside:avoid}
-.ws-head{display:flex; gap:12px; align-items:flex-start; padding:13px 16px 8px}
-.ws-num{flex:0 0 34px; height:34px; border-radius:50%; background:linear-gradient(140deg,var(--brand),var(--accent)); color:#fff; display:grid; place-items:center; font-family:var(--font-ui); font-size:.85rem; font-weight:800; box-shadow:0 3px 10px -2px rgba(37,99,235,.4)}
-.ws-main{flex:1; min-width:0}
-.ws-head h4{font-family:var(--font-ui); font-size:.92rem; font-weight:800; margin:0 0 3px; color:var(--ink); letter-spacing:-.1px; line-height:1.5}
-.ws-dur{display:inline-block; font-family:var(--font-ui); font-size:.68rem; font-weight:700; color:var(--muted); background:var(--surface-3); border:1px solid var(--line); padding:1px 8px; border-radius:5px; margin-inline-start:7px; vertical-align:middle}
-.ws-desc{font-family:var(--font-ui); font-size:.8rem; color:var(--muted); line-height:1.75; margin:0}
-.ws-example{margin:0 16px 13px; padding:9px 13px; background:color-mix(in srgb, var(--accent) 7%, var(--surface)); border:1px solid color-mix(in srgb, var(--accent) 22%, transparent); border-inline-start:3px solid var(--accent); border-radius:8px; font-family:var(--font-ui); font-size:.8rem; line-height:1.85; color:var(--ink-2)}
-.ws-example b{color:var(--accent); font-weight:800}
-.detailed-model{margin-top:40px; padding-top:32px; border-top:3px dashed var(--accent)}
-.detailed-model.collapsed{display:none}
-.dm-header{text-align:center; margin-bottom:28px; padding:24px 20px; background:linear-gradient(140deg, color-mix(in srgb,var(--gold) 8%,var(--surface-2)), var(--surface-2)); border-radius:var(--r-lg); border:1px solid color-mix(in srgb,var(--gold) 30%,var(--line)); position:relative; overflow:hidden}
-.dm-header::before{content:""; position:absolute; inset:0 0 auto 0; height:3px; background:linear-gradient(90deg,var(--gold),#d97706,var(--gold))}
-.dm-badge{display:inline-block; padding:6px 18px; background:linear-gradient(140deg,var(--gold),#d97706); color:#fff; border-radius:999px; font-family:var(--font-ui); font-size:.78rem; font-weight:800; margin-bottom:12px; box-shadow:0 4px 12px -3px rgba(180,83,9,.5)}
-.dm-header h2{font-family:var(--font-ui); font-size:1.15rem; font-weight:800; margin-bottom:8px; letter-spacing:-.2px; color:var(--ink)}
-.dm-header p{font-family:var(--font-ui); font-size:.85rem; color:var(--muted); line-height:1.75; max-width:600px; margin:0 auto}
-.dm-box{border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface-2); overflow:hidden; margin-bottom:16px; page-break-inside:avoid; break-inside:avoid}
-.dm-box-head{padding:12px 18px; background:var(--surface-3); border-bottom:1px solid var(--line); display:flex; align-items:center; gap:10px; flex-wrap:wrap}
-.dm-box-num{flex:0 0 26px; height:26px; border-radius:7px; background:linear-gradient(140deg,var(--brand),var(--accent)); color:#fff; display:grid; place-items:center; font-family:var(--font-ui); font-size:.75rem; font-weight:800}
-.dm-box-head h3{font-family:var(--font-ui); font-size:.95rem; font-weight:800; margin:0; letter-spacing:-.1px; color:var(--ink)}
-.dm-hint{margin-inline-start:auto; font-family:var(--font-ui); font-size:.72rem; color:var(--gold); background:var(--gold-soft); padding:2px 10px; border-radius:6px; font-weight:700}
-.dm-box-body{padding:16px 20px; font-family:var(--font-paper); font-size:.95rem; line-height:2.05; color:var(--ink-2); text-align:justify}
-.dm-box-body p{margin-bottom:11px}
-.dm-box-body p:last-child{margin-bottom:0}
-.dm-box-body ol, .dm-box-body ul{margin:0 0 6px; padding-inline-start:24px; display:flex; flex-direction:column; gap:5px}
-.dm-box-body ol li::marker{color:var(--brand); font-weight:800}
-.dm-box-body strong{color:var(--ink); font-weight:700}
-.dm-cover{font-family:var(--font-paper); line-height:2.3; text-align:center; background:var(--surface); padding:24px; border-radius:8px; border:1px solid var(--line); font-size:.95rem; white-space:pre-wrap; margin:0}
-.dm-table{width:100%; border-collapse:collapse; font-family:var(--font-ui); font-size:.79rem; margin-top:10px; background:var(--surface)}
-.dm-table th{background:var(--surface-3); padding:8px 10px; border:1px solid var(--line); font-weight:800; text-align:right; color:var(--ink)}
-.dm-table td{padding:8px 10px; border:1px solid var(--line); color:var(--ink-2)}
-.dm-table td:first-child{font-weight:700; color:var(--brand)}
-.stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:22px}
-@media(max-width:860px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
-.stat-card{position:relative; overflow:hidden; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:18px 20px; box-shadow:var(--sh-1); transition:transform .22s, box-shadow .22s}
-.stat-card:hover{transform:translateY(-3px); box-shadow:var(--sh-2)}
-.stat-card::after{content:""; position:absolute; inset-block:0; inset-inline-start:0; width:3px; background:linear-gradient(180deg,var(--brand),var(--accent))}
-.stat-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px}
-.stat-ic{width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:var(--brand-soft); color:var(--brand)}
-.stat-ic svg{width:17px; height:17px}
-.stat-ic.g{background:var(--accent-soft); color:var(--accent)}
-.stat-ic.y{background:var(--gold-soft); color:var(--gold)}
-.stat-card b{display:block; font-size:1.65rem; font-weight:900; line-height:1.2; color:var(--ink); letter-spacing:-.5px}
-.stat-card span{font-size:.78rem; color:var(--muted); font-weight:600}
-.toolbar{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
-.search-wrap{position:relative; flex:1; min-width:210px}
-.search-wrap svg{position:absolute; inset-inline-start:14px; top:50%; transform:translateY(-50%); width:17px; height:17px; color:var(--faint); pointer-events:none}
-.search-wrap input{padding-inline-start:42px}
-.toolbar select{width:auto; min-width:160px}
-.toolbar .spacer{flex:1}
-.table-shell{border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden; background:var(--surface)}
-.table-scroll{overflow-x:auto}
-table.data{width:100%; border-collapse:collapse; min-width:820px; font-size:.85rem}
-table.data thead th{background:var(--surface-3); font-weight:800; font-size:.78rem; color:var(--muted); text-align:right; padding:13px 16px; border-bottom:1px solid var(--line); white-space:nowrap; letter-spacing:.2px}
-table.data tbody td{padding:13px 16px; border-bottom:1px solid var(--line); vertical-align:middle}
-table.data tbody tr:last-child td{border-bottom:0}
-table.data tbody tr{transition:background .18s}
-table.data tbody tr:hover{background:var(--surface-2)}
-.cell-student{display:flex; align-items:center; gap:11px; min-width:170px}
-.avatar{flex:0 0 36px; height:36px; border-radius:11px; display:grid; place-items:center; font-weight:900; font-size:.85rem; color:#fff; background:linear-gradient(140deg,var(--brand),var(--accent)); box-shadow:0 3px 10px -3px rgba(37,99,235,.5)}
-.cell-student .nm{font-weight:800; font-size:.87rem; line-height:1.4; color:var(--ink)}
-.cell-student .meta{font-size:.73rem; color:var(--faint); font-weight:600; line-height:1.4}
-.t-title{display:block; font-weight:600; line-height:1.65; color:var(--ink-2); max-width:320px}
-.t-id{display:inline-block; font-family:ui-monospace, monospace; font-size:.78rem; font-weight:700; color:var(--ink-2); background:var(--surface-3); border:1px solid var(--line); padding:3px 10px; border-radius:7px; white-space:nowrap}
-.pill{display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:999px; font-size:.73rem; font-weight:800; white-space:nowrap}
-.pill .dot{width:6px; height:6px; border-radius:50%; background:currentColor}
-.pill.ok{background:color-mix(in srgb, var(--ok) 14%, transparent); color:var(--ok)}
-.pill.wait{background:color-mix(in srgb, var(--gold) 16%, transparent); color:var(--gold)}
-.pill.prog{background:color-mix(in srgb, var(--brand) 14%, transparent); color:var(--brand)}
-.row-actions{display:flex; gap:6px}
-.act{width:32px; height:32px; border-radius:9px; border:1px solid var(--line-2); background:var(--surface); color:var(--muted); display:grid; place-items:center; cursor:pointer; transition:.18s}
-.act svg{width:15px; height:15px}
-.act:hover{border-color:var(--brand); color:var(--brand); transform:translateY(-2px)}
-.act.del:hover{border-color:var(--danger); color:var(--danger)}
-.empty-state{padding:52px 24px; text-align:center}
-.empty-state .ic{width:62px; height:62px; border-radius:18px; margin:0 auto 16px; display:grid; place-items:center; background:var(--surface-3); color:var(--faint)}
-.empty-state .ic svg{width:28px; height:28px}
-.empty-state h4{font-size:.95rem; font-weight:800; margin-bottom:4px}
-.empty-state p{font-size:.83rem; color:var(--muted)}
-.toast{position:fixed; bottom:26px; left:50%; transform:translate(-50%, 140%); background:var(--ink); color:var(--surface); padding:12px 24px; border-radius:12px; font-size:.84rem; font-weight:700; box-shadow:var(--sh-3); z-index:100; max-width:calc(100vw - 40px); text-align:center; transition:transform .38s cubic-bezier(.34,1.4,.64,1); display:flex; align-items:center; gap:9px}
-[data-theme="dark"] .toast{background:#eaf0fc; color:#060a12}
-.toast.show{transform:translate(-50%, 0)}
-.toast svg{width:16px; height:16px; flex:0 0 auto}
-.foot{text-align:center; font-size:.76rem; color:var(--faint); margin-top:44px; padding-top:22px; border-top:1px solid var(--line); line-height:1.9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);
+  min-height:100vh;padding:24px 16px 56px;transition:.25s;
+}
+button,input,textarea{font-family:inherit}
+.wrap{max-width:940px;margin:0 auto}
+
+.top{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px 22px;box-shadow:var(--shadow);margin-bottom:22px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#0f294a,#1e3a8a);color:#f5c55a;font-weight:800;font-size:1.3rem;
+}
+.brand h1{font-size:1.15rem;font-weight:800}
+.brand p{font-size:.82rem;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.btn{
+  border:1.5px solid transparent;border-radius:12px;padding:10px 16px;
+  font-weight:700;font-size:.9rem;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px;
+}
+.btn-navy{background:linear-gradient(135deg,#0f294a,#1e3a8a);color:#fff}
+.btn-gold{background:linear-gradient(135deg,#c8962e,#eab308);color:#0f172a}
+.btn-ghost{background:var(--surface-2);border-color:var(--border);color:var(--text)}
+.btn-ghost.active{border-color:var(--gold);background:var(--gold-soft);color:#92400e}
+[data-theme="dark"] .btn-ghost.active{color:var(--gold)}
+.btn-danger{background:var(--bad);color:#fff}
+.btn-sm{padding:7px 12px;font-size:.82rem;border-radius:10px}
+
+.search-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px;box-shadow:var(--shadow);margin-bottom:20px;text-align:center;
+}
+.search-row{display:flex;gap:10px;max-width:560px;margin:14px auto 0}
+.search-row input{
+  flex:1;padding:13px 16px;border-radius:13px;border:1.5px solid var(--border);
+  background:var(--surface-2);color:var(--text);font-size:1rem;outline:none;
+}
+.search-row input:focus{border-color:var(--gold)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.chip{
+  padding:6px 13px;border-radius:999px;border:1px solid var(--border);
+  background:var(--surface-2);color:var(--text);font-size:.82rem;font-weight:600;cursor:pointer;
+}
+.chip:hover{border-color:var(--gold);background:var(--gold-soft)}
+
+.result-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:24px;
+  overflow:hidden;box-shadow:var(--shadow);animation:pop .35s ease;
+}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card-hero{
+  background:linear-gradient(135deg,#0f294a,#1e3a8a);color:#fff;
+  padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.card-body{
+  padding:26px;display:grid;grid-template-columns:220px 1fr;gap:26px;align-items:center;
+}
+.medal-stage{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  background:var(--surface-2);border:1px solid var(--border);border-radius:20px;padding:18px 12px;
+}
+.medal-svg{width:170px;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.16));transition:transform .3s}
+.medal-stage:hover .medal-svg{transform:translateY(-4px) scale(1.02)}
+.medal-caption{font-weight:800;font-size:.95rem}
+
+.metrics{display:grid;gap:14px}
+.meter-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini-stat{
+  background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:14px;
+}
+.mini-stat span{display:block;font-size:.78rem;color:var(--muted);font-weight:600}
+.mini-stat strong{font-size:1.25rem;color:var(--navy)}
+[data-theme="dark"] .mini-stat strong{color:var(--gold)}
+.bar{height:11px;border-radius:999px;background:var(--border);overflow:hidden}
+.bar > i{display:block;height:100%;border-radius:999px;transition:width .9s ease}
+
+.note-box{
+  background:var(--gold-soft);border-inline-start:4px solid var(--gold);
+  border-radius:14px;padding:16px 18px;
+}
+.note-box .note-title{font-size:.82rem;font-weight:800;color:#92400e;margin-bottom:4px}
+[data-theme="dark"] .note-box .note-title{color:var(--gold)}
+.note-box p{font-size:.96rem;line-height:1.7}
+
+.card-foot{
+  padding:0 26px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.footer-credit{
+  text-align:center;color:var(--muted);font-size:.86rem;margin-top:24px;font-weight:600;
+}
+
+.panel{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow);
+}
+.login-box{max-width:380px;margin:12px auto;text-align:center}
+.login-box input{
+  width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--border);
+  background:var(--surface-2);color:var(--text);text-align:center;margin:14px 0 10px;
+}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.add-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.add-row input{
+  flex:1;min-width:190px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--border);
+  background:var(--surface-2);color:var(--text);
+}
+.student-rows{display:grid;gap:12px}
+.edit-row{
+  display:grid;grid-template-columns:1fr 95px 1.1fr 1.8fr auto;gap:10px;align-items:center;
+  background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px;
+}
+.edit-row .name{font-weight:800}
+.edit-row input,.edit-row textarea{
+  width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);font-size:.88rem;
+}
+.edit-row textarea{resize:vertical;min-height:42px}
+
+.empty{text-align:center;padding:20px;border-radius:14px;background:rgba(220,38,38,.08);color:var(--bad);font-weight:700}
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:#0f294a;color:#fff;padding:11px 20px;border-radius:12px;font-weight:700;
+  opacity:0;transition:.25s;z-index:50;border:1px solid rgba(245,197,90,.4);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none}
+
+@media (max-width:820px){
+  .edit-row{grid-template-columns:1fr 1fr}
+  .edit-row .name,.edit-row textarea{grid-column:1/-1}
+}
+@media (max-width:720px){
+  .card-body{grid-template-columns:1fr}
+  .search-row{flex-direction:column}
+}
 @media print{
-  @page{margin:16mm 14mm}
-  body{background:#fff !important; padding:0; color:#000}
-  body::before{display:none}
-  .no-print{display:none !important}
-  .paper{box-shadow:none; border:0; border-radius:0; margin:0}
-  .paper-cover{background:#fff; border-bottom:2px solid #000; padding:0 0 18px}
-  .paper-cover::before{display:none}
-  .paper-body{padding:20px 0 0; font-size:11.5pt; line-height:1.9}
-  .psec{page-break-inside:avoid}
-  .section-block,.example-card,.note-box,.dm-box,.work-step{break-inside:avoid}
-  .detailed-model{display:block !important; border-top:2px solid #999; padding-top:14px; margin-top:18px}
-  .detailed-model.collapsed{display:block !important}
-  .dm-header{background:#fff; border:1px solid #999}
-  .dm-header::before{display:none}
-  *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
-  .paper-cover h2{font-size:18pt}
+  .top,.search-card,.card-foot,.panel,.toast{display:none!important}
+  body{background:#fff;padding:0}
+  .result-card{box-shadow:none;border:1px solid #cbd5e1}
+  .medal-svg{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
 <body>
-
-<header class="app-header no-print">
-  <div class="header-inner">
-    <div class="brand">
-      <div class="brand-mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
-      </div>
-      <div class="brand-text">
-        <h1>مساعد البحث العلمي</h1>
-        <p>معهد إعداد المعلمين — جرابلس · إعداد أ. محمد الموسى</p>
-      </div>
-    </div>
-    <div class="header-tools">
-      <button class="icon-btn" id="themeBtn" title="تبديل الوضع الليلي">
-        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-      </button>
-    </div>
-  </div>
-</header>
-
-<div class="tabs-bar no-print">
-  <nav class="tabs" role="tablist">
-    <button class="tab active" data-tab="student">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
-      واجهة الطالب
-    </button>
-    <button class="tab" data-tab="teacher">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
-      لوحة تحكم المدرس
-    </button>
-  </nav>
-</div>
-
 <div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="mark">و</div>
+      <div>
+        <h1>أوسمة حلقات البحث — منهاج البحث</h1>
+        <p>معهد إعداد المعلمين بجرابلس • إعداد: أ. محمد الموسى</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ghost active" id="tabStudent">🎓 بوابة الطالب</button>
+      <button class="btn btn-ghost" id="tabTeacher">🔐 المعلم</button>
+      <button class="btn btn-ghost" id="themeBtn" aria-label="المظهر">🌙</button>
+    </div>
+  </header>
 
-<section id="tab-student">
-  <div id="studentGate" class="student-gate">
-    <div class="gate-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+  <section id="studentView">
+    <div class="search-card">
+      <h2 style="font-size:1.3rem">اكتب اسمك لاستلام وسامك وعلامتك</h2>
+      <p style="color:var(--muted);font-size:.9rem;margin-top:4px">وسام تكريمي مخصص + درجة الحلقة + ملاحظات المدرّس</p>
+      <div class="search-row">
+        <input type="text" id="nameInput" placeholder="مثال: أحمد محمد" autocomplete="off">
+        <button class="btn btn-navy" id="searchBtn">عرض الوسام</button>
+      </div>
+      <div class="chips" id="quickChips"></div>
     </div>
-    <h2>أدخل اسمك للبدء</h2>
-    <p>بعد إدخال اسمك ستظهر لك قائمة الأبحاث المتاحة، اختر بحثاً ليُولَّد لك هيكله الكامل + خطة عمل + نموذج تطبيقي جاهز للكتابة.</p>
-    <div class="field">
-      <label for="studentNameInput">اسم الطالب <span class="req">*</span></label>
-      <input type="text" id="studentNameInput" placeholder="اكتب اسمك الكامل هنا…" autocomplete="name">
-    </div>
-    <button class="btn btn-primary" id="enterBtn" style="width:100%">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      دخول لوحة الطالب
-    </button>
-    <div class="alert" id="nameErr">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
-      <span>الرجاء إدخال اسمك (حرفان على الأقل).</span>
-    </div>
-  </div>
+    <div id="resultArea"></div>
+  </section>
 
-  <div id="studentPickView" hidden>
-    <div class="student-bar no-print">
-      <div class="student-avatar" id="barAvatar">ط</div>
-      <div class="greet"><span>مرحباً بك</span><strong id="barName">—</strong></div>
-      <button class="btn btn-outline btn-sm" id="changeNameBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-        تغيير الاسم
-      </button>
-    </div>
-    <div class="card no-print">
-      <div class="card-head">
-        <h2><span class="pip"></span> الأبحاث المتاحة</h2>
-        <p>اختر البحث الذي تريد العمل عليه — سيُولَّد لك هيكله الكامل + خطة عمل + نموذج تطبيقي لكل جزء من البحث.</p>
-      </div>
-      <div id="topicsGrid" class="topic-grid"></div>
-      <div id="topicsEmpty" class="empty-state" hidden>
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/></svg></div>
-        <h4>لا توجد أبحاث متاحة بعد</h4>
-        <p>اطلب من المدرس إضافة أبحاث من لوحة التحكم.</p>
-      </div>
-    </div>
-  </div>
+  <section id="teacherView" class="panel hidden"></section>
 
-  <div id="resultView">
-    <div class="student-bar no-print" style="margin-top:22px">
-      <div class="student-avatar" id="barAvatar2">ط</div>
-      <div class="greet"><span>بحثك المختار</span><strong id="barName2">—</strong></div>
-      <button class="btn btn-outline btn-sm" id="backToTopicsBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-        تغيير البحث
-      </button>
-    </div>
-    <div id="paperMount"></div>
-  </div>
-</section>
-
-<section id="tab-teacher" hidden>
-  <div class="card" id="loginCard">
-    <div class="card-head">
-      <h2><span class="pip"></span> دخول المدرس</h2>
-      <p>أدخل كلمة المرور للوصول إلى لوحة التحكم.</p>
-    </div>
-    <div class="field" style="max-width:400px">
-      <label for="passInput">كلمة المرور</label>
-      <input type="password" id="passInput" placeholder="••••" autocomplete="current-password">
-    </div>
-    <div class="alert" id="passErr">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
-      <span>كلمة المرور غير صحيحة.</span>
-    </div>
-    <div style="margin-top:20px">
-      <button class="btn btn-primary" id="loginBtn" style="width:auto">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        دخول
-      </button>
-    </div>
-  </div>
-
-  <div id="dashWrap" hidden>
-    <div class="stat-grid">
-      <div class="stat-card"><div class="stat-top"><div class="stat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div></div><b id="statTopics">0</b><span>أبحاث متاحة</span></div>
-      <div class="stat-card"><div class="stat-top"><div class="stat-ic g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/></svg></div></div><b id="statStudents">0</b><span>طلاب اختاروا بحثاً</span></div>
-      <div class="stat-card"><div class="stat-top"><div class="stat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div></div><b id="statProg">0</b><span>قيد الإنجاز</span></div>
-      <div class="stat-card"><div class="stat-top"><div class="stat-ic y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14.01l-3-3"/></svg></div></div><b id="statDone">0</b><span>مكتمل</span></div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <h2><span class="pip"></span> إدارة الأبحاث المتاحة</h2>
-        <p>أضف الأبحاث التي ستظهر للطلاب. كل بحث يُولَّد له هيكل تلقائي + خطة عمل + نموذج تطبيقي كامل.</p>
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label for="ntTitle">عنوان البحث <span class="req">*</span></label>
-          <input type="text" id="ntTitle" placeholder="مثال: أثر الذكاء الاصطناعي في جودة التعليم">
-        </div>
-        <div class="field">
-          <label for="ntField">التخصص</label>
-          <input type="text" id="ntField" placeholder="مثال: تكنولوجيا التعليم">
-        </div>
-        <div class="field" style="grid-column:1/-1">
-          <label for="ntDesc">وصف مختصر <span class="hint">(اختياري)</span></label>
-          <textarea id="ntDesc" placeholder="نبذة قصيرة تساعد الطالب على فهم البحث…"></textarea>
-        </div>
-      </div>
-      <div class="alert" id="topicErr">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
-        <span>عنوان البحث مطلوب.</span>
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px">
-        <button class="btn btn-primary" id="addTopicBtn" style="width:auto">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-          إضافة البحث
-        </button>
-        <button class="btn btn-outline" id="cancelTopicEditBtn" hidden>إلغاء التعديل</button>
-      </div>
-      <div style="margin-top:22px">
-        <div id="teacherTopicsGrid" class="topic-grid"></div>
-        <div id="teacherTopicsEmpty" class="empty-state" hidden>
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div>
-          <h4>لم تُضف أبحاثاً بعد</h4>
-          <p>أضف أول بحث من النموذج أعلاه ليظهر للطلاب.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <h2><span class="pip"></span> اختيارات الطلاب <span id="countBadge" style="font-size:.76rem; color:var(--muted); font-weight:600; margin-inline-start:4px"></span></h2>
-        <p>هنا يظهر كل طالب اختار بحثاً — يمكنك متابعة الحالة وإضافة ملاحظات.</p>
-      </div>
-      <div class="toolbar" style="margin-bottom:16px">
-        <div class="search-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="search" id="searchSel" placeholder="ابحث باسم الطالب أو عنوان البحث…">
-        </div>
-        <select id="filterSelStatus">
-          <option value="">كل الحالات</option>
-          <option value="قيد الإنجاز">قيد الإنجاز</option>
-          <option value="بانتظار المراجعة">بانتظار المراجعة</option>
-          <option value="مكتمل">مكتمل</option>
-        </select>
-        <button class="btn btn-outline btn-sm" id="exportCsvBtn">تصدير CSV</button>
-        <span class="spacer"></span>
-        <button class="btn btn-outline btn-sm" id="changePassBtn">كلمة المرور</button>
-        <button class="btn btn-outline btn-sm" id="logoutBtn">خروج</button>
-      </div>
-      <div class="table-shell">
-        <div class="table-scroll">
-          <table class="data">
-            <thead><tr><th style="width:46px">#</th><th>الطالب</th><th>البحث المختار</th><th>الحالة</th><th>التاريخ</th><th style="width:100px">إجراءات</th></tr></thead>
-            <tbody id="selBody"></tbody>
-          </table>
-        </div>
-      </div>
-      <div class="empty-state" id="selEmpty" hidden>
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
-        <h4 id="selEmptyTitle">لا يوجد طلاب بعد</h4>
-        <p id="selEmptyText">سيظهر هنا كل طالب يختار بحثاً من واجهة الطالب.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer class="foot no-print">
-  <div style="font-size:1rem; font-weight:800; color:var(--ink); margin-bottom:6px">إعداد: أ. محمد الموسى</div>
-  <div style="font-size:.85rem; color:var(--muted); margin-bottom:10px">معهد إعداد المعلمين — جرابلس</div>
-  <div>© <span id="year"></span> — مساعد البحث العلمي · أداة تعليمية لإدارة الأبحاث وتوليد الهياكل والنماذج</div>
-</footer>
+  <footer class="footer-credit">إعداد: أ. محمد الموسى — مادة منهاج البحث</footer>
 </div>
 
-<div class="toast" id="toast">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-  <span id="toastText">تم</span>
-</div>
+<div class="toast" id="toast"></div>
 
 <script>
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let toastTimer;
-function showToast(msg){ const t = $('toast'); $('toastText').textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600); }
-function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
-function initialOf(name){ const t=(name||'?').trim(); return t ? t[0] : '?'; }
+const CFG = {
+  author: "أ. محمد الموسى",
+  maxScore: 20,
+  password: "123",
+  storageKey: "halqat_medals_v1",
+  sessionKey: "halqat_medals_ok"
+};
 
-const KEY_TOPICS = 'rs-topics-v2';
-const KEY_SEL = 'rs-selections-v2';
-const KEY_PASS = 'rs-pass-v2';
-const KEY_AUTH = 'rs-auth-v2';
-
-const SEED_TOPICS = [
-  /* ===== الذكاء الاصطناعي والتعليم (1–10) ===== */
-  { title:'أثر الذكاء الاصطناعي في جودة التعليم', field:'تكنولوجيا التعليم', description:'دراسة تتناول توظيف تطبيقات الذكاء الاصطناعي في العملية التعليمية وأثرها على جودة المخرجات.' },
-  { title:'دور الذكاء الاصطناعي في تطوير طرائق التدريس', field:'طرائق التدريس', description:'بحث يسلّط الضوء على كيف يمكن للذكاء الاصطناعي تحسين أساليب التدريس وتخصيص التعلم.' },
-  { title:'واقع استخدام الذكاء الاصطناعي في التعليم', field:'تكنولوجيا التعليم', description:'دراسة ميدانية تصف مستوى توظيف أدوات الذكاء الاصطناعي في المؤسسات التعليمية.' },
-  { title:'دور الذكاء الاصطناعي في تخصيص التعلم', field:'تكنولوجيا التعليم', description:'بحث يتناول كيف يوظّف الذكاء الاصطناعي لتكييف المحتوى حسب قدرات كل طالب.' },
-  { title:'معوقات استخدام الذكاء الاصطناعي في التعليم', field:'تكنولوجيا التعليم', description:'دراسة تحدد التحديات التي تواجه توظيف الذكاء الاصطناعي في المدارس والجامعات.' },
-  { title:'أثر استخدام المنصات التعليمية في التحصيل الدراسي', field:'تكنولوجيا التعليم', description:'بحث يقيس أثر منصات التعلم الإلكتروني على تحصيل الطلبة.' },
-  { title:'دور التقنيات الحديثة في تنمية مهارات التفكير', field:'تكنولوجيا التعليم', description:'دراسة تتناول أثر الأدوات التقنية الحديثة على تنمية التفكير الناقد والإبداعي.' },
-  { title:'واقع استخدام الذكاء الاصطناعي في تقويم الطلبة', field:'القياس والتقويم', description:'بحث يصف استخدام أدوات الذكاء الاصطناعي في تقويم أداء الطلبة وتصحيح الاختبارات.' },
-  { title:'واقع استخدام البيانات الضخمة في تحسين التعليم', field:'تكنولوجيا التعليم', description:'دراسة تتناول توظيف تحليلات البيانات الضخمة لتحسين جودة التعليم.' },
-  { title:'واقع توظيف الذكاء الاصطناعي في الإدارة المدرسية', field:'الإدارة التربوية', description:'بحث يصف استخدام أنظمة الذكاء الاصطناعي في الإدارة المدرسية.' },
-  /* ===== طرائق التدريس (11–20) ===== */
-  { title:'أثر التعلم النشط في دافعية الطلبة للتعلم', field:'طرائق التدريس', description:'دراسة تجريبية تقيس أثر استراتيجيات التعلم النشط على دافعية الطلبة.' },
-  { title:'أثر التعلم التعاوني في تحصيل الطلبة', field:'طرائق التدريس', description:'بحث يقارن بين التحصيل في مجموعات التعلم التعاوني والتعلم الفردي.' },
-  { title:'أثر الصف المقلوب في التحصيل الدراسي', field:'طرائق التدريس', description:'دراسة تتناول أثر استراتيجية الصف المقلوب على تحصيل الطلبة.' },
-  { title:'أثر استخدام الألعاب التعليمية في التحصيل', field:'طرائق التدريس', description:'بحث تجريبي يقيس أثر التلعيب (Gamification) على تحصيل الطلبة.' },
-  { title:'أثر استخدام الخرائط الذهنية في التحصيل', field:'طرائق التدريس', description:'دراسة تقيس أثر الخرائط الذهنية كأداة تعليمية على الفهم والاستيعاب.' },
-  { title:'أثر التعليم المتمايز في مراعاة الفروق الفردية', field:'طرائق التدريس', description:'بحث يتناول كيف يراعي التعليم المتمايز الفروق الفردية بين الطلبة.' },
-  { title:'أثر التعلم القائم على المشاريع في تنمية المهارات', field:'طرائق التدريس', description:'دراسة تقيس أثر مشاريع التعلم على تنمية المهارات الحياتية.' },
-  { title:'أثر استخدام المحاكاة في تعلم العلوم', field:'طرائق التدريس', description:'بحث يقيس أثر برامج المحاكاة الحاسوبية على فهم المفاهيم العلمية.' },
-  { title:'أثر التفاعل الصفي في تحصيل الطلبة', field:'طرائق التدريس', description:'دراسة تتناول علاقة التفاعل بين المعلم والطالب بالتحصيل الدراسي.' },
-  { title:'أثر استخدام الوسائط المتعددة في التدريس', field:'تكنولوجيا التعليم', description:'بحث يقيس أثر الوسائط المتعددة على فهم الطلبة واستيعابهم.' },
-  /* ===== التعليم الإلكتروني والمدمج (21–30) ===== */
-  { title:'أثر التعلم الإلكتروني في تحصيل الطلبة', field:'التعليم الإلكتروني', description:'دراسة تقارن بين التحصيل في التعلم الإلكتروني والتعلم التقليدي.' },
-  { title:'أثر التعليم المدمج في تنمية مهارات التفكير', field:'التعليم المدمج', description:'بحث يقيس أثر التعليم المدمج على تنمية مهارات التفكير العليا.' },
-  { title:'واقع التعليم عن بُعد في الجامعات العربية', field:'التعليم', description:'دراسة ميدانية تصف تجربة التعليم عن بُعد وتحدياتها في البيئة الجامعية.' },
-  { title:'دور التعليم الإلكتروني في استمرارية التعليم', field:'التعليم الإلكتروني', description:'بحث يتناول دور التعليم الإلكتروني في ضمان استمرارية التعليم أثناء الأزمات.' },
-  { title:'معوقات تطبيق التعليم الإلكتروني', field:'التعليم الإلكتروني', description:'دراسة تحدد التحديات التي تواجه تطبيق التعليم الإلكتروني.' },
-  { title:'معوقات تطبيق التعليم المدمج', field:'التعليم المدمج', description:'بحث يحدد معوقات دمج التعليم الإلكتروني مع التقليدي.' },
-  { title:'أثر استخدام الفصول الافتراضية في التحصيل', field:'تكنولوجيا التعليم', description:'دراسة تقيس أثر الفصول الافتراضية على تحصيل الطلبة.' },
-  { title:'دور التعليم الإلكتروني في تنمية مهارات القرن الحادي والعشرين', field:'التعليم الإلكتروني', description:'بحث يتناول كيف ينمي التعليم الإلكتروني مهارات العصر الرقمي.' },
-  { title:'أثر استخدام تطبيقات الجوال في التعلم', field:'تكنولوجيا التعليم', description:'دراسة تقيس أثر تطبيقات التعلم عبر الجوال على التحصيل.' },
-  { title:'أثر استخدام منصات التعلم الذكي في التحصيل', field:'تكنولوجيا التعليم', description:'بحث يقيس أثر المنصات الذكية على تحصيل الطلبة وتفاعلهم.' },
-  /* ===== الوسائل والتقنيات التعليمية (31–40) ===== */
-  { title:'دور الوسائل التعليمية في تحسين العملية التعليمية', field:'تكنولوجيا التعليم', description:'بحث يتناول أثر الوسائل التعليمية على جودة التعليم.' },
-  { title:'واقع توظيف تقنيات التعليم في المدارس', field:'تكنولوجيا التعليم', description:'دراسة ميدانية تصف واقع استخدام تقنيات التعليم في المدارس.' },
-  { title:'أثر استخدام السبورة التفاعلية في التدريس', field:'تكنولوجيا التعليم', description:'بحث يقيس أثر السبورة التفاعلية على تفاعل الطلبة وتحصيلهم.' },
-  { title:'أثر استخدام الواقع المعزز في التعليم', field:'تكنولوجيا التعليم', description:'دراسة تتناول أثر تقنية الواقع المعزز على فهم المفاهيم.' },
-  { title:'دور التعليم المدمج في تحسين جودة التعليم', field:'التعليم المدمج', description:'بحث يتناول كيف يسهم التعليم المدمج في رفع جودة التعليم.' },
-  { title:'واقع جودة التعليم في المدارس', field:'جودة التعليم', description:'دراسة ميدانية تقيس مستوى جودة التعليم وفق المعايير الدولية.' },
-  { title:'دور معلم المستقبل في عصر الرقمنة', field:'التربية', description:'بحث يتناول المهارات الجديدة التي يحتاجها المعلم في العصر الرقمي.' },
-  { title:'دور التقويم التكويني في تحسين التعلم', field:'القياس والتقويم', description:'دراسة تتناول أثر التقويم المستمر على تحسين تعلم الطلبة.' },
-  { title:'واقع تقويم أداء الطلبة في ظل التعليم الرقمي', field:'القياس والتقويم', description:'بحث يصف تحديات تقويم الطلبة في بيئة التعليم الرقمي.' },
-  { title:'دور الأنشطة اللاصفية في تنمية شخصية الطالب', field:'التربية', description:'دراسة تتناول أثر الأنشطة اللاصفية على بناء شخصية الطالب.' },
-  /* ===== التربية والإدارة والمناهج (41–50) ===== */
-  { title:'أثر التفكير الناقد في التحصيل الدراسي', field:'التربية', description:'دراسة ارتباطية تكشف العلاقة بين مهارات التفكير الناقد والتحصيل.' },
-  { title:'دور المعلم في تنمية مهارات القرن الحادي والعشرين', field:'التربية', description:'بحث يتناول دور المعلم في تنمية المهارات الحديثة لدى الطلبة.' },
-  { title:'دور المعلم في تعزيز القيم التربوية', field:'التربية', description:'دراسة تتناول دور المعلم في غرس القيم التربوية لدى الطلبة.' },
-  { title:'دور المناهج الدراسية في تنمية القيم', field:'المناهج', description:'بحث يحلل دور المناهج في تنمية القيم الأخلاقية والاجتماعية.' },
-  { title:'دور الإدارة المدرسية في تحسين جودة التعليم', field:'الإدارة التربوية', description:'دراسة تتناول دور الإدارة المدرسية في تحسين جودة التعليم.' },
-  { title:'دور الإشراف التربوي في تحسين أداء المعلمين', field:'الإشراف التربوي', description:'بحث يقيس أثر الإشراف التربوي على تطوير أداء المعلمين.' },
-  { title:'دور المشرف التربوي في تطوير المعلمين', field:'الإشراف التربوي', description:'دراسة تتناول دور المشرف في التطوير المهني للمعلمين.' },
-  { title:'دور الشراكة بين المدرسة والأسرة', field:'التربية', description:'بحث يتناول أثر الشراكة بين المدرسة والأسرة على تحصيل الطلبة.' },
-  { title:'واقع دمج ذوي الاحتياجات الخاصة في المدارس', field:'التربية الخاصة', description:'دراسة ميدانية تصف واقع دمج الطلبة ذوي الاحتياجات الخاصة.' },
-  { title:'دور التعليم المهني في سوق العمل', field:'التعليم المهني', description:'بحث يتناول دور التعليم المهني في تأهيل الطلبة لسوق العمل.' }
+const SEED = [
+  { id:1, name:"أحمد محمد", score:17, badge:"وسام الباحث المجتهد", note:"عرض منظم ومراجع حديثة، يُنصح بتدقيق صياغة الفرضية." },
+  { id:2, name:"فاطمة علي", score:19, badge:"وسام التميز المنهجي", note:"متميزة جداً في إدارة النقاش والتحليل المنهجي." },
+  { id:3, name:"عمر خالد",  score:15, badge:"", note:"فكرة جيدة وتحتاج إلى أمثلة ميدانية أوضح." },
+  { id:4, name:"ليلى حسن",  score:20, badge:"وسام الصدارة البحثية", note:"أفضل حلقة بحث هذا الأسبوع من حيث العمق والالتزام." }
 ];
 
-let topics = [];
-try { const raw = localStorage.getItem(KEY_TOPICS); if (raw){ topics = JSON.parse(raw); if (!Array.isArray(topics)) topics = []; } else { topics = SEED_TOPICS.map(t => ({ id: uid(), ...t, createdAt: new Date().toISOString() })); localStorage.setItem(KEY_TOPICS, JSON.stringify(topics)); } } catch(e){ topics = []; }
+let students = loadData();
+let isTeacher = sessionStorage.getItem(CFG.sessionKey) === "1";
 
-let selections = [];
-try { const raw = localStorage.getItem(KEY_SEL); selections = raw ? JSON.parse(raw) : []; if (!Array.isArray(selections)) selections = []; } catch(e){ selections = []; }
-
-let editingTopicId = null;
-let currentStudent = null;
-let currentTopicId = null;
-
-function saveTopics(){ try { localStorage.setItem(KEY_TOPICS, JSON.stringify(topics)); } catch(e){ showToast('تعذّر الحفظ'); } }
-function saveSelections(){ try { localStorage.setItem(KEY_SEL, JSON.stringify(selections)); } catch(e){ showToast('تعذّر الحفظ'); } }
-function getPassword(){ return localStorage.getItem(KEY_PASS) || '1234'; }
-
-function parseTitle(title){
-  const t = String(title).replace(/[:\-–—].*$/, '').trim();
-  let m;
-  if ((m = t.match(/^(?:أثر|تأثير)\s+(.+?)\s+(?:في|على)\s+(.+)$/))) return { x: m[1].trim(), y: m[2].trim(), pattern: 'impact' };
-  if ((m = t.match(/^دور\s+(.+?)\s+في\s+(.+)$/))) return { x: m[1].trim(), y: m[2].trim(), pattern: 'role' };
-  if ((m = t.match(/^فاعلية\s+(.+?)\s+في\s+(.+)$/))) return { x: m[1].trim(), y: m[2].trim(), pattern: 'effectiveness' };
-  if ((m = t.match(/^علاقة\s+(.+?)\s+بـ?\s*(.+)$/))) return { x: m[1].trim(), y: m[2].trim(), pattern: 'relation' };
-  if ((m = t.match(/^واقع\s+(.+)$/))) return { x: m[1].trim(), y: null, pattern: 'reality' };
-  if ((m = t.match(/^(?:معوقات|تحديات)\s+(.+)$/))) return { x: m[1].trim(), y: null, pattern: 'challenges' };
-  return { x: t, y: null, pattern: 'general' };
+function loadData(){
+  try{
+    const d = JSON.parse(localStorage.getItem(CFG.storageKey));
+    if(Array.isArray(d) && d.length) return d;
+  }catch{}
+  return structuredClone(SEED);
+}
+function saveData(){ localStorage.setItem(CFG.storageKey, JSON.stringify(students)); }
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2200);
 }
 
-function buildStructure(topic){
-  const p = parseTitle(topic.title);
-  const x = p.x, y = p.y, pattern = p.pattern;
-  const field = (topic.field || '').trim();
-  const fIn = field ? ` في مجال ${field}` : '';
-  const fFi = field ? ` في ${field}` : '';
-  let intro = [], sections = [];
+function tier(score){
+  const pct = Math.max(0, Math.min(100, (score / CFG.maxScore) * 100));
+  if(pct >= 90) return { pct, title:"امتياز", c1:"#facc15", c2:"#b45309", ribbon:"#0f294a" };
+  if(pct >= 80) return { pct, title:"ممتاز",  c1:"#34d399", c2:"#047857", ribbon:"#0f294a" };
+  if(pct >= 65) return { pct, title:"جيد",    c1:"#60a5fa", c2:"#1d4ed8", ribbon:"#334155" };
+  return               { pct, title:"متابعة", c1:"#fb7185", c2:"#be123c", ribbon:"#475569" };
+}
 
-  if (pattern === 'impact'){
-    intro = [
-      `يشهد العالم اليوم تحولاً متسارعاً في مختلف مناحي الحياة، وأصبح ${x} أحد أبرز المتغيرات التي تعيد تشكيل طبيعة العمل وأساليبه، لما يقدّمه من إمكانات واسعة تسهم في تحسين ${y} ورفع مستوى جودته. ولم يعد الاهتمام بـ${x} ترفاً فكرياً أو خياراً ثانوياً، بل أصبح ضرورة ملحّة تفرضها متطلبات التنمية والتطوير${fIn}.`,
-      `وفي المقابل، تشير الممارسات الميدانية في كثير من البيئات إلى وجود فجوة بين ما هو متاح من إمكانات ${x} وما هو محقَّق فعلياً من ${y}، مما يستدعي دراسة علمية منهجية تكشف عن طبيعة العلاقة بين المتغيرين، وتحدد أبرز المعوقات، وتقترح حلولاً عملية.`,
-      `ومن هنا تبرز أهمية هذا البحث الذي يهدف إلى تناول ${x} وعلاقته بـ${y} من منظور علمي متكامل، للوصول إلى نتائج قابلة للتعميم تنبني عليها جملة من التوصيات.`
-    ];
-    sections = [
-      { title:`${x}: الإطار المفاهيمي والأهمية`, points:[`تعريف ${x} لغةً واصطلاحاً.`,`خصائص ${x} وأهميته في السياق المعاصر${fFi}.`,`النظريات والمداخل المفسّرة لـ${x}.`,`المؤشرات والمعايير المعتمدة لقياس ${x}.`], example:`مثال: طبّقت إحدى المؤسسات ${x} فانعكس ذلك على تحسين مخرجاتها.` },
-      { title:`${y}: الإطار المفاهيمي والمؤشرات`, points:[`تعريف ${y} لغةً واصطلاحاً.`,`أبعاد ${y} ومؤشرات قياسه.`,`العوامل المؤثرة في ${y}.`,`أهمية ${y} في تحقيق أهداف المؤسسة.`], example:`مثال: مقارنة بين مؤسستين طبّقت إحداهما معايير ${y} والأخرى لم تفعل.` },
-      { title:`العلاقة بين ${x} و${y}`, points:[`طبيعة العلاقة وأبعادها النظرية.`,`الدراسات السابقة التي تناولت العلاقة.`,`التفسير النظري للعلاقة.`,`الفجوة البحثية.`], example:`مثال: دراسة سابقة أظهرت علاقة ارتباطية موجبة دالة إحصائياً بين ${x} و${y}.` },
-      { title:`آليات تفعيل ${x} لتحسين ${y}`, points:[`الآليات التنظيمية.`,`الآليات البشرية.`,`الآليات التقنية.`,`الآليات التقييمية.`], example:`مثال: طبّقت مؤسسة حزمة آليات فحقّقت تحسناً ملموساً في مؤشرات ${y}.` },
-      { title:`المعوقات وسبل التغلب عليها`, points:[`المعوقات التنظيمية.`,`المعوقات البشرية.`,`المعوقات المادية والتقنية.`,`سبل التغلب عليها.`], example:`مثال: تجاوزت مؤسسة معوقاتها عبر برنامج تدريبي مكثّف وخطة تدريجية.` }
-    ];
-  } else if (pattern === 'role'){
-    intro = [
-      `يحتل ${x} مكانة متزايدة في الخطاب الأكاديمي والمهني المعاصر، لما له من دور محوري في تحسين ${y} والارتقاء بمستوى أداء المؤسسات${fIn}.`,
-      `وتكشف الممارسات الميدانية عن تفاوت واضح في مستوى تفعيل ${x} بين المؤسسات، مما ينعكس مباشرة على جودة ${y}.`,
-      `وانطلاقاً من ذلك، يسعى هذا البحث إلى تحليل دور ${x} في ${y} من خلال إطار نظري متكامل ودراسة ميدانية.`
-    ];
-    sections = [
-      { title:`${x}: المفهوم والأهمية`, points:[`تعريف ${x} لغةً واصطلاحاً.`,`أهمية ${x} في السياق المعاصر${fFi}.`,`خصائص ${x} ومقومات نجاحه.`,`النظريات المفسّرة لـ${x}.`], example:`مثال: يتجلى ${x} في ممارسات المؤسسات الرائدة.` },
-      { title:`${y}: المفهوم والأبعاد`, points:[`تعريف ${y} لغةً واصطلاحاً.`,`أبعاد ${y} ومؤشراته.`,`العوامل المؤثرة في ${y}.`,`أهمية ${y}.`], example:`مثال: قياس ${y} من خلال مؤشرات رضا المستفيدين وكفاءة الأداء.` },
-      { title:`دور ${x} في ${y}`, points:[`الدور التنظيمي.`,`الدور البشري.`,`الدور التقني.`,`الدور التقييمي.`], example:`مثال: أسهم ${x} في رفع مؤشرات ${y} بعد تطبيق آليات محددة.` },
-      { title:`التطبيقات والممارسات الناجحة`, points:[`نماذج عربية.`,`نماذج أجنبية.`,`الدروس المستفادة.`,`إمكانية الإفادة ${fFi}.`], example:`مثال: تجربة مؤسسة عربية طبّقت ${x} وحققت تحسناً في ${y}.` },
-      { title:`التحديات وسبل التطوير`, points:[`التحديات التنظيمية.`,`التحديات البشرية.`,`التحديات التقنية والمادية.`,`المقترحات التطويرية.`], example:`مثال: تبنّت مؤسسة خطة تدريجية لمواجهة تحديات تطبيق ${x}.` }
-    ];
-  } else if (pattern === 'effectiveness'){
-    intro = [
-      `تسعى المؤسسات باستمرار إلى تحسين ممارساتها من خلال تبني برامج حديثة، ويُعدّ ${x} من أبرز هذه الأساليب التي يُنتظر منها أن تسهم في ${y}${fIn}.`,
-      `غير أن الحكم على فاعلية أي برنامج لا يتم إلا من خلال قياس علمي دقيق، وهو ما يستدعي تصميماً تجريبياً محكماً.`,
-      `ومن هنا يأتي هذا البحث لقياس فاعلية ${x} في ${y}، من خلال تصميم برنامج قائم على أسس نظرية سليمة.`
-    ];
-    sections = [
-      { title:`${x}: الإطار المفاهيمي`, points:[`تعريف ${x} ونشأته.`,`الأسس النظرية.`,`مكونات ${x} وخطوات تصميمه.`,`أهمية ${x}${fFi}.`], example:`مثال: عرض نموذج تطبيقي لبرنامج قائم على ${x}.` },
-      { title:`${y}: المفهوم والأهمية`, points:[`تعريف ${y}.`,`أبعاد ${y} ومؤشراته.`,`العوامل المؤثرة في ${y}.`,`سبل تنمية ${y}.`], example:`مثال: قياس ${y} من خلال مقياس معياري أو اختبار قبلي/بعدي.` },
-      { title:`تصميم البرنامج/الأداة`, points:[`الأسس النظرية.`,`مراحل البناء.`,`المحتوى والأنشطة.`,`التحكيم.`], example:`مثال: عرض موجز لمكونات البرنامج في جدول منظم.` },
-      { title:`قياس الفاعلية`, points:[`تصميم الدراسة التجريبية.`,`أدوات القياس.`,`التحليل الإحصائي.`,`عرض النتائج.`], example:`مثال: نتائج اختبار (ت) للمجموعتين مع الدلالة الإحصائية.` },
-      { title:`النتائج والتوصيات`, points:[`أبرز النتائج.`,`تفسير النتائج.`,`التوصيات.`,`المقترحات المستقبلية.`], example:`مثال: توصية بتعميم البرنامج على فئات أخرى.` }
-    ];
-  } else if (pattern === 'relation'){
-    intro = [
-      `تُعدّ العلاقة بين المتغيرات من أكثر الموضوعات التي تحظى باهتمام الباحثين. ويأتي هذا البحث لدراسة العلاقة بين ${x} و${y}${fIn}.`,
-      `وقد أشارت دراسات سابقة إلى وجود ارتباط بين المتغيرين، غير أنها تباينت في نتائجها، مما يستدعي إجراء دراسة تعيد فحص هذه العلاقة في بيئة مختلفة.`,
-      `وانطلاقاً من ذلك، يسعى هذا البحث إلى الكشف عن طبيعة العلاقة بين ${x} و${y}.`
-    ];
-    sections = [
-      { title:`${x}: الإطار المفاهيمي`, points:[`تعريف ${x}.`,`أبعاد ${x}.`,`النظريات المفسّرة.`,`أهمية ${x}${fFi}.`], example:`مثال: عرض أحد النماذج التي تصف ${x}.` },
-      { title:`${y}: الإطار المفاهيمي`, points:[`تعريف ${y}.`,`أبعاد ${y}.`,`العوامل المؤثرة.`,`أهمية ${y}.`], example:`مثال: عرض مقياس معياري لـ${y}.` },
-      { title:`طبيعة العلاقة بين ${x} و${y}`, points:[`الدراسات السابقة.`,`التفسيرات النظرية.`,`الفجوة البحثية.`,`فرضيات الدراسة.`], example:`مثال: مقارنة معاملات الارتباط بين دراستين سابقتين.` },
-      { title:`الدراسات السابقة`, points:[`الدراسات العربية.`,`الدراسات الأجنبية.`,`التعقيب.`,`موقع الدراسة الحالية.`], example:`مثال: جدول مقارنة بين الدراسات السابقة.` },
-      { title:`الأثر والتطبيقات`, points:[`دلالة العلاقة.`,`التطبيقات.`,`التوصيات.`,`المقترحات.`], example:`مثال: كيف يستفيد المعلم من نتائج هذه العلاقة.` }
-    ];
-  } else if (pattern === 'reality'){
-    intro = [
-      `شهد ${x} خلال السنوات الأخيرة اهتماماً متزايداً على المستويين النظري والتطبيقي${fIn}.`,
-      `وتشير المؤشرات الميدانية إلى وجود تفاوت في مستوى ${x} بين المؤسسات، مما يستدعي دراسة وصفية دقيقة.`,
-      `ويسعى هذا البحث إلى وصف واقع ${x}${fFi} والكشف عن أبرز التحديات.`
-    ];
-    sections = [
-      { title:`${x}: الإطار المفاهيمي`, points:[`تعريف ${x}.`,`أهمية ${x}${fFi}.`,`العوامل المؤثرة.`,`المؤشرات.`], example:`مثال: عرض المؤشرات التي تُقاس بها جودة ${x}.` },
-      { title:`واقع ${x} في البيئة محل الدراسة`, points:[`وصف الوضع الراهن.`,`الممارسات الفعلية.`,`المقارنة مع المعايير.`,`الفجوة.`], example:`مثال: بيانات ميدانية تصف واقع ${x}.` },
-      { title:`العوامل المؤثرة`, points:[`التنظيمية.`,`البشرية.`,`المادية والتقنية.`,`الثقافية.`], example:`مثال: تحليل عامل تنظيمي وتأثيره.` },
-      { title:`التحديات والمعوقات`, points:[`الداخلية.`,`الخارجية.`,`معوقات التطبيق.`,`الآثار.`], example:`مثال: أبرز ثلاثة تحديات.` },
-      { title:`سبل التطوير`, points:[`مقترحات تنظيمية.`,`بشرية.`,`تقنية.`,`خطة مقترحة.`], example:`مثال: خطة تطوير مرحلية.` }
-    ];
-  } else if (pattern === 'challenges'){
-    intro = [
-      `يواجه ${x} جملة من المعوقات التي تحدّ من فاعليته${fIn}.`,
-      `وإذا كانت الدراسات السابقة قد تناولت بعض هذه المعوقات، فإنها غالباً ما اكتفت بذكرها دون ترتيبها حسب حدّتها.`,
-      `وانطلاقاً من ذلك، يسعى هذا البحث إلى تحديد معوقات ${x} وتصنيفها واقتراح سبل التغلب عليها.`
-    ];
-    sections = [
-      { title:`${x}: الإطار المفاهيمي`, points:[`تعريف ${x}.`,`الخصائص.`,`المتطلبات.`,`النظريات.`], example:`مثال: المتطلبات الأساسية لنجاح ${x}.` },
-      { title:`تصنيف المعوقات`, points:[`التصنيف في الأدبيات.`,`التصنيف المعتمد.`,`المبررات.`,`أدوات القياس.`], example:`مثال: جدول تصنيف المعوقات.` },
-      { title:`المعوقات التنظيمية والبشرية`, points:[`ضعف السياسات.`,`نقص الكفايات.`,`ضعف الدافعية.`,`مقاومة التغيير.`], example:`مثال: معوق بشري وأثره.` },
-      { title:`المعوقات المادية والتقنية`, points:[`محدودية الموارد.`,`قصور البنية.`,`نقص الأدوات.`,`ضعف الدعم.`], example:`مثال: قصور البنية التحتية.` },
-      { title:`سبل التغلب عليها`, points:[`حلول تنظيمية.`,`بشرية.`,`مادية وتقنية.`,`خطة تنفيذية.`], example:`مثال: حل عملي نجح في تجاوز معوق.` }
-    ];
-  } else {
-    intro = [
-      `يُعدّ ${x} من الموضوعات التي تكتسب أهمية متزايدة في الأدبيات المعاصرة${fIn}.`,
-      `وتشير الممارسات الميدانية إلى وجود تفاوت في الاهتمام به وتطبيقه، مما يستدعي دراسة علمية منهجية.`,
-      `وانطلاقاً من ذلك، يسعى هذا البحث إلى تناول ${x} من خلال إطار نظري متكامل ودراسة ميدانية.`
-    ];
-    sections = [
-      { title:`${x}: الإطار المفاهيمي`, points:[`تعريف ${x}.`,`أهمية ${x}${fFi}.`,`خصائص ${x}.`,`النظريات المفسّرة.`], example:`مثال: نموذج نظري يصف ${x}.` },
-      { title:`أهمية ${x} وأبعاده`, points:[`الأهمية النظرية.`,`الأهمية التطبيقية.`,`أبعاد ${x}.`,`المؤشرات.`], example:`مثال: مؤشرات قابلة للقياس.` },
-      { title:`الدراسات السابقة`, points:[`العربية.`,`الأجنبية.`,`التعقيب.`,`موقع الدراسة الحالية.`], example:`مثال: جدول مقارنة.` },
-      { title:`التطبيقات والممارسات`, points:[`السياق المحلي.`,`السياقات المشابهة.`,`الدروس المستفادة.`,`إمكانية الإفادة.`], example:`مثال: تجربة تطبيقية ناجحة.` },
-      { title:`التحديات والتوصيات`, points:[`تنظيمية وبشرية.`,`مادية وتقنية.`,`توصيات عملية.`,`مقترحات بحثية.`], example:`مثال: توصية عملية قابلة للتنفيذ.` }
-    ];
+function medalSVG(student, t, rank){
+  const uid = "m" + student.id;
+  const label = (student.badge || "").trim() || `وسام ${t.title}`;
+  return `
+    <svg class="medal-svg" viewBox="0 0 200 245" role="img" aria-label="${esc(label)}">
+      <defs>
+        <linearGradient id="${uid}g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${t.c1}"/>
+          <stop offset="100%" stop-color="${t.c2}"/>
+        </linearGradient>
+      </defs>
+      <polygon points="56,125 94,125 76,232 42,216" fill="${t.ribbon}"/>
+      <polygon points="144,125 106,125 124,232 158,216" fill="${t.ribbon}"/>
+      <polygon points="62,125 74,125 60,224 51,220" fill="${t.c1}" opacity=".85"/>
+      <polygon points="138,125 126,125 140,224 149,220" fill="${t.c1}" opacity=".85"/>
+      <circle cx="100" cy="24" r="12" fill="none" stroke="url(#${uid}g)" stroke-width="7"/>
+      <circle cx="100" cy="96" r="66" fill="url(#${uid}g)" stroke="#fff" stroke-width="3" stroke-dasharray="9 6"/>
+      <circle cx="100" cy="96" r="56" fill="#0f294a" stroke="url(#${uid}g)" stroke-width="4"/>
+      <polygon points="100,48 106,60 119,62 110,71 112,84 100,78 88,84 90,71 81,62 94,60" fill="${t.c1}"/>
+      <text x="100" y="114" text-anchor="middle" fill="#ffffff" font-family="Cairo,sans-serif" font-size="25" font-weight="800">${student.score}/${CFG.maxScore}</text>
+      <text x="100" y="135" text-anchor="middle" fill="${t.c1}" font-family="Cairo,sans-serif" font-size="13" font-weight="700">المركز #${rank}</text>
+    </svg>
+    <div class="medal-caption">${esc(label)}</div>
+  `;
+}
+
+function renderChips(){
+  document.getElementById("quickChips").innerHTML = students.slice(0, 6).map(s =>
+    `<button class="chip" data-name="${esc(s.name)}">${esc(s.name)}</button>`
+  ).join("");
+}
+
+function findStudent(q){
+  const t = q.trim().toLowerCase();
+  if(!t) return null;
+  return students.find(s => s.name.trim().toLowerCase() === t)
+      || students.find(s => s.name.toLowerCase().includes(t)) || null;
+}
+
+function renderResult(query){
+  const area = document.getElementById("resultArea");
+  const q = (query ?? document.getElementById("nameInput").value).trim();
+  if(!q){ area.innerHTML = ""; return; }
+  const s = findStudent(q);
+  if(!s){
+    area.innerHTML = `<div class="empty">لم يتم العثور على «${esc(q)}»</div>`;
+    return;
+  }
+  const rank = 1 + students.filter(x => x.score > s.score).length;
+  const avg = (students.reduce((sum,x) => sum + x.score, 0) / students.length).toFixed(1);
+  const t = tier(s.score);
+
+  area.innerHTML = `
+    <article class="result-card">
+      <div class="card-hero">
+        <div>
+          <h2 style="font-size:1.35rem">${esc(s.name)}</h2>
+          <small style="opacity:.82">وسام وتقييم حلقة البحث • إعداد: ${esc(CFG.author)}</small>
+        </div>
+        <span style="background:rgba(255,255,255,.15);padding:6px 14px;border-radius:999px;font-weight:800">${t.title} (${Math.round(t.pct)}%)</span>
+      </div>
+      <div class="card-body">
+        <div class="medal-stage">${medalSVG(s, t, rank)}</div>
+        <div class="metrics">
+          <div class="meter-row">
+            <div class="mini-stat"><span>الترتيب</span><strong>${rank} من ${students.length}</strong></div>
+            <div class="mini-stat"><span>متوسط الحلقة</span><strong>${avg} / ${CFG.maxScore}</strong></div>
+          </div>
+          <div class="bar"><i style="width:0%;background:linear-gradient(90deg,${t.c2},${t.c1})" data-w="${t.pct}%"></i></div>
+          <div class="note-box">
+            <div class="note-title">📝 ملاحظات المدرّس (${esc(CFG.author)})</div>
+            <p>${s.note ? esc(s.note) : "لا توجد ملاحظات مسجلة حالياً."}</p>
+          </div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <button class="btn btn-ghost btn-sm" onclick="window.print()">🖨 طباعة الوسام</button>
+        <span style="color:var(--muted);font-size:.82rem">محفوظ محلياً على هذا الجهاز</span>
+      </div>
+    </article>
+  `;
+  requestAnimationFrame(() => setTimeout(() => {
+    const bar = area.querySelector(".bar > i");
+    if(bar) bar.style.width = bar.dataset.w;
+  }, 80));
+}
+
+function renderTeacher(){
+  const view = document.getElementById("teacherView");
+  if(!isTeacher){
+    view.innerHTML = `
+      <div class="login-box">
+        <div style="font-size:2.4rem">🔐</div>
+        <h2 style="margin-top:6px">دخول المعلم (${esc(CFG.author)})</h2>
+        <form id="loginForm">
+          <input type="password" id="pwInput" placeholder="كلمة المرور" required>
+          <button class="btn btn-navy" style="width:100%">دخول</button>
+          <p id="pwErr" style="color:var(--bad);font-size:.85rem;margin-top:8px"></p>
+        </form>
+      </div>`;
+    document.getElementById("loginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if(document.getElementById("pwInput").value === CFG.password){
+        isTeacher = true; sessionStorage.setItem(CFG.sessionKey, "1"); renderTeacher(); toast("تم الدخول");
+      } else document.getElementById("pwErr").textContent = "كلمة المرور غير صحيحة";
+    });
+    return;
   }
 
-  const examples = [
-    `المثال الأول: تجربة مؤسسة طبّقت ${x} بشكل كامل، وكيف انعكس ذلك على ${y || 'أدائها'} خلال ثلاث سنوات.`,
-    `المثال الثاني: تجربة مؤسسة لم تتبنَّ ${x}، والمقارنة بين النتائج في الحالتين لإبراز الفرق.`,
-    `المثال الثالث: تجربة تطبيق جزئي لـ${x}، والدروس المستفادة منها، والتحديات التي واجهتها.`
-  ];
-
-  const references = [
-    `المؤلف، [الاسم الكامل]. (السنة). <i>${x}: الإطار النظري والتطبيقات</i>. [مكان النشر]: [الناشر].`,
-    `[اسم الباحث]. (السنة). أثر ${x} في ${y || 'الأداء'}. <i>[اسم المجلة]</i>، [المجلد]([العدد])، [الصفحات].`,
-    `[اسم الباحث]. (السنة). واقع ${x} في [المؤسسة/البيئة]. <i>[اسم المجلة]</i>، [المجلد]([العدد])، [الصفحات].`,
-    `[Author, A. A.]. (Year). <i>[Title of work]</i>. [Publisher].`,
-    `[Author, B. B.]. (Year). The impact of [${x}] on [${y || 'outcomes'}]. <i>[Journal Name]</i>, [Vol]([Issue]), [Pages].`,
-    `العساف، صالح بن حمد. (2012). <i>المدخل إلى البحث في العلوم السلوكية</i>. الرياض: مكتبة العبيكان.`,
-    `ملحم، سامي محمد. (2000). <i>مناهج البحث في التربية وعلم النفس</i>. عمان: دار المسيرة.`
-  ];
-
-  const workPlan = [
-    { title:'اختيار الموضوع وتحديد المشكلة', duration:'1–2 أيام', desc:'صياغة المشكلة بوضوح: ما الظاهرة؟ لماذا تهم؟ ما الفجوة البحثية؟', example:`المشكلة: على الرغم من أهمية ${x}، تشير الممارسات إلى قصور في تحقيق ${y || 'الأهداف المرجوة'}، مما يستدعي دراسة علمية.` },
-    { title:'صياغة أسئلة البحث والفرضيات', duration:'1–2 أيام', desc:'تحويل المشكلة إلى أسئلة قابلة للقياس، ثم بناء الفرضيات عليها.', example:`السؤال الرئيس: ما واقع ${x} وعلاقته بـ${y || 'الأداء'}؟ — الفرضية: توجد علاقة موجبة دالة إحصائياً بين ${x} و${y || 'الأداء'}.` },
-    { title:'مراجعة الأدبيات والدراسات السابقة', duration:'1–2 أسابيع', desc:'جمع 15–25 مرجعاً من قواعد البيانات، تصنيفها، واستخراج الفجوة البحثية.', example:`مراجعة 10 دراسات عربية وأجنبية تناولت ${x}، مع التركيز على: المنهج، العينة، الأداة، النتائج.` },
-    { title:'تصميم أداة البحث', duration:'أسبوع', desc:'بناء الأداة المناسبة (استبانة/اختبار/مقياس) والتحقق من صدقها وثباتها.', example:`تصميم استبانة لقياس ${x} من 25 عبارة موزعة على 4 محاور، عرضها على 3 محكمين، وحساب الثبات بـCronbach's Alpha.` },
-    { title:'تطبيق الأداة وجمع البيانات', duration:'1–2 أسابيع', desc:'تحديد المجتمع والعينة، الحصول على الموافقات، والتطبيق الميداني.', example:`تطبيق الأداة على عينة عشوائية من 150 مشاركاً، خلال أسبوعين.` },
-    { title:'تحليل البيانات', duration:'3–5 أيام', desc:'إدخال البيانات في SPSS/Excel، ثم التحليل الوصفي والاستدلالي.', example:`حساب المتوسطات والانحرافات، واستخدام ارتباط Pearson واختبار T.` },
-    { title:'كتابة النتائج والتوصيات', duration:'أسبوع', desc:'عرض النتائج في جداول وأشكال، تفسيرها، ثم صياغة التوصيات.', example:`عرض النتائج في 3 جداول، ثم صياغة 5 توصيات عملية.` },
-    { title:'المراجعة النهائية والتسليم', duration:'2–3 أيام', desc:'مراجعة لغوية، تنسيق المراجع بنمط APA، فحص نسبة التشابه، والطباعة.', example:`مراجعة لغوية شاملة، توثيق 20 مرجعاً بنمط APA 7، فحص نسبة التشابه (أقل من 15%).` }
-  ];
-
-  return { intro, sections, examples, references, workPlan, x, y, pattern, title: topic.title, field, description: topic.description || '' };
-}
-
-function buildDetailedModel(topic, studentName){
-  const p = parseTitle(topic.title);
-  const x = p.x;
-  const y = p.y || 'الأداء';
-  const field = topic.field || 'التخصص';
-  const today = new Date();
-  const year = today.getFullYear();
-  const hijriYear = year + 1444 - 2024;
-
-  return {
-    cover: `بسم الله الرحمن الرحيم
-
-[اسم الجامعة]
-كلية [اسم الكلية]
-قسم [اسم القسم]
-
-عنوان البحث
-${topic.title}
-
-
-بحث مقدم من الطالب/ة
-${studentName}
-
-إشراف
-[اسم المشرف]
-
-العام الجامعي: ${hijriYear}هـ / ${year}م`,
-    intro: [
-      `يشهد العالم في العقود الأخيرة تحولات متسارعة في شتى المجالات، وقد أصبح ${x} أحد أبرز المتغيرات التي أعادت تشكيل طبيعة العمل وأساليبه. ولم يعد الاهتمام بـ${x} ترفاً فكرياً أو خياراً ثانوياً، بل أصبح ضرورة ملحّة تفرضها متطلبات التنمية والتطوير ومواكبة المستجدات العالمية.`,
-      `ولمّا كان ${y} يمثل أحد أهم مؤشرات نجاح المؤسسات في تحقيق أهدافها، فقد أصبح من الضروري البحث عن السبل الكفيلة بتحسينه والارتقاء بمستوى جودته. وهنا يبرز الدور الذي يمكن أن يؤديه ${x} في هذا الشأن، من خلال ما يقدمه من إمكانات وأدوات.`,
-      `وفي ضوء ذلك، يسعى البحث الحالي إلى تناول العلاقة بين ${x} و${y} من منظور علمي متكامل، يجمع بين الإطار النظري والدراسة الميدانية، بهدف الوصول إلى نتائج موضوعية تسهم في إثراء المعرفة وتقديم توصيات عملية.`
-    ],
-    problem: `على الرغم من الاهتمام المتزايد بـ${x} على المستويين النظري والتطبيقي، فإن الواقع الميداني يشير إلى وجود فجوة واضحة بين ما هو متاح من إمكانات وما هو محقق فعلياً من ${y}. وتشير الدراسات السابقة إلى تفاوت في مستوى الاستفادة من ${x} بين المؤسسات، مما يستدعي الوقوف على الأسباب الكامنة وراء هذا التفاوت.`,
-    mainQ: `ما واقع ${x} وعلاقته بـ${y} في [المؤسسة/البيئة/المجتمع]؟`,
-    subQs: [
-      `ما مستوى توافر ${x} في [البيئة]؟`,
-      `ما مستوى ${y} في [البيئة]؟`,
-      `هل توجد علاقة ذات دلالة إحصائية بين ${x} و${y}؟`,
-      `هل توجد فروق ذات دلالة إحصائية في ${y} تعزى إلى المتغيرات الديموغرافية؟`
-    ],
-    objectives: [
-      `التعرف على واقع ${x} في [البيئة] من وجهة نظر [الفئة المستهدفة].`,
-      `الكشف عن مستوى ${y} في [البيئة].`,
-      `تحديد طبيعة العلاقة بين ${x} و${y}.`,
-      `الكشف عن وجود فروق ذات دلالة إحصائية في ${y} تعزى إلى [المتغيرات].`,
-      `تقديم توصيات عملية تسهم في تحسين ${y} من خلال تفعيل ${x}.`
-    ],
-    importance: [
-      `<strong>الأهمية النظرية:</strong> تسهم الدراسة في إثراء الأدبيات العربية في مجال ${field}.`,
-      `<strong>الأهمية التطبيقية:</strong> تقدم الدراسة توصيات عملية يمكن أن يستفيد منها متخذو القرار.`,
-      `<strong>الأهمية المنهجية:</strong> تقدم الدراسة أداة قياس يمكن أن يستفيد منها الباحثون في دراسات لاحقة.`
-    ],
-    limits: [
-      `<strong>الحدود الموضوعية:</strong> يقتصر البحث على تناول ${x} وعلاقته بـ${y}.`,
-      `<strong>الحدود الزمانية:</strong> تم تطبيق الدراسة خلال الفصل الدراسي/العام [الفترة].`,
-      `<strong>الحدود المكانية:</strong> اقتصرت الدراسة على [المؤسسة/المنطقة].`
-    ],
-    terms: [
-      `<strong>${x}:</strong> اصطلاحاً، يُعرَّف بأنه [التعريف الإجرائي المعتمد في الدراسة].`,
-      `<strong>${y}:</strong> اصطلاحاً، يُعرَّف بأنه [التعريف الإجرائي المعتمد في الدراسة].`
-    ],
-    axes: [
-      { title: `المحور الأول: ${x} — المفهوم والأهمية`, paragraphs: [
-        `يُعدّ ${x} من المفاهيم التي حظيت باهتمام واسع في الأدبيات المعاصرة، وقد تعددت تعريفاته بتعدد التخصصات التي تناولته. فيُعرَّف بأنه [تعريف 1]، كما يُعرَّف بأنه [تعريف 2]. ويمكن القول إن التعريفات جميعاً تلتقي عند اعتبار ${x} عملية منهجية تهدف إلى [الهدف].`,
-        `ويتسم ${x} بمجموعة من الخصائص، أبرزها: [خصيصة 1]، و[خصيصة 2]، و[خصيصة 3]. كما تتعدد أبعاده لتشمل [بعد 1]، و[بعد 2]، و[بعد 3].`
-      ]},
-      { title: `المحور الثاني: ${y} — المفهوم والأبعاد`, paragraphs: [
-        `${y} مفهوم مركب تتعدد أبعاده ومؤشراته، ويُعرَّف بأنه [تعريف]. ويتأثر ${y} بمجموعة من العوامل، منها: [عامل 1]، و[عامل 2]، و[عامل 3].`,
-        `وقد أشارت الأدبيات إلى أن ${y} لا يتحقق إلا بتوافر مجموعة من المتطلبات، منها [متطلب 1]، و[متطلب 2].`
-      ]},
-      { title: `المحور الثالث: العلاقة بين ${x} و${y}`, paragraphs: [
-        `أشارت العديد من الدراسات إلى وجود علاقة بين ${x} و${y}، غير أن هذه العلاقة تباينت في قوتها واتجاهها بين دراسة وأخرى. ويمكن تفسير هذه العلاقة في ضوء [نظرية/مدخل].`,
-        `ويسعى البحث الحالي إلى التحقق من هذه العلاقة في بيئة [البيئة]، لما تتميز به من خصائص قد تؤثر في طبيعة العلاقة.`
-      ]}
-    ],
-    studiesTable: {
-      intro: `يعرض الجدول التالي ملخصاً لأبرز الدراسات السابقة ذات الصلة بموضوع البحث:`,
-      comment: `يتضح من العرض السابق أن الدراسات السابقة اتفقت على أهمية ${x}، غير أنها اختلفت في طبيعة العلاقة مع ${y}. ويتميز البحث الحالي عن الدراسات السابقة في أنه يتناول [ما يميزه].`
-    },
-    methodology: {
-      method: `اعتمد البحث على <strong>المنهج [الوصفي/شبه التجريبي/التجريبي]</strong>، لأنه الأنسب لطبيعة الموضوع وأهدافه. ويُعرَّف هذا المنهج بأنه [تعريف المنهج]، ويقوم على [أسسه].`,
-      population: `تكوّن مجتمع الدراسة من جميع [الوصف الدقيق]، والبالغ عددهم [العدد] حسب إحصاءات [المصدر] للعام [السنة].`,
-      sample: `تم اختيار عينة [عشوائية/قصدية/طبقية] بلغ حجمها [العدد]، تمثل [النسبة]% من المجتمع الأصلي.`,
-      instrument: `تمثلت أداة الدراسة في <strong>استبانة</strong> من إعداد الباحث، تتكون من [العدد] عبارة موزعة على [العدد] محاور. وقد صيغت العبارات وفق مقياس ليكرت الخماسي.`,
-      validity: `تم التحقق من <strong>صدق الأداة</strong> بعرضها على [عدد] محكمين. كما تم التحقق من <strong>ثباتها</strong> باستخدام معامل كرونباخ ألفا، فبلغ [القيمة].`,
-      procedures: `بعد الحصول على الموافقة الرسمية من [الجهة]، تم توزيع الأداة على أفراد العينة خلال الفترة [الفترة].`,
-      analysis: `استُخدمت المتوسطات الحسابية والانحرافات المعيارية، ومعامل ارتباط بيرسون، واختبار (T)، وتحليل التباين الأحادي (ANOVA).`
-    },
-    resultsTable: {
-      intro: `يعرض الجدول التالي المتوسطات الحسابية والانحرافات المعيارية لاستجابات أفراد العينة على عبارات محور ${x}:`,
-      interpretation: `يُظهر الجدول أن المتوسطات الحسابية تراوحت بين [أدنى قيمة] و[أعلى قيمة]، بمتوسط عام بلغ [القيمة]، وهي درجة [مرتفعة/متوسطة/منخفضة]. كما أظهرت النتائج وجود علاقة ارتباطية [موجبة/سالبة] دالة إحصائياً عند مستوى [0.05/0.01]، حيث بلغ معامل الارتباط [القيمة].`
-    },
-    recommendations: [
-      `تعزيز ${x} في [المؤسسة] من خلال [الإجراء المحدد].`,
-      `تطوير برامج تدريبية للكوادر البشرية لتمكينهم من الاستفادة من ${x}.`,
-      `توفير البنية التحتية اللازمة لدعم ${x} في [السياق].`,
-      `إجراء دراسات مستقبلية تتناول ${x} من زوايا أخرى.`,
-      `بناء شراكات مع مؤسسات رائدة في مجال ${x} لتبادل الخبرات.`
-    ],
-    proposals: [
-      `دراسة أثر ${x} على متغيرات أخرى لم يتناولها البحث الحالي.`,
-      `دراسة مقارنة بين بيئتين مختلفتين لتحديد العوامل المؤثرة في العلاقة.`,
-      `دراسة طولية تتبع أثر ${x} على مدى فترات زمنية متعاقبة.`
-    ],
-    references: [
-      `العساف، صالح بن حمد. (2012). <em>المدخل إلى البحث في العلوم السلوكية</em>. الرياض: مكتبة العبيكان.`,
-      `ملحم، سامي محمد. (2000). <em>مناهج البحث في التربية وعلم النفس</em>. عمان: دار المسيرة.`,
-      `[اسم المؤلف]. (السنة). <em>${x}: الإطار النظري والتطبيقات</em>. [مكان النشر]: [الناشر].`,
-      `[اسم المؤلف]. (السنة). أثر ${x} في ${y}. <em>[اسم المجلة]</em>، [المجلد]([العدد])، [الصفحات].`,
-      `Author, A. A. (Year). <em>The impact of [${x}] on [${y}]</em>. Publisher.`
-    ]
-  };
-}
-
-function dmBox(num, title, hint, bodyHTML){
-  return `<div class="dm-box"><div class="dm-box-head"><div class="dm-box-num">${num}</div><h3>${title}</h3>${hint ? `<span class="dm-hint">💡 ${hint}</span>` : ''}</div><div class="dm-box-body">${bodyHTML}</div></div>`;
-}
-
-function renderDetailedModel(topic, studentName){
-  const m = buildDetailedModel(topic, studentName);
-  const x = parseTitle(topic.title).x;
-  const y = parseTitle(topic.title).y || 'الأداء';
-  const introHTML = m.intro.map(p => `<p>${p}</p>`).join('');
-  const subQsHTML = `<ol>${m.subQs.map(q => `<li>${q}</li>`).join('')}</ol>`;
-  const objectivesHTML = `<ol>${m.objectives.map(o => `<li>${o}</li>`).join('')}</ol>`;
-  const importanceHTML = `<ol>${m.importance.map(i => `<li>${i}</li>`).join('')}</ol>`;
-  const limitsHTML = `<ol>${m.limits.map(l => `<li>${l}</li>`).join('')}</ol>`;
-  const termsHTML = `<ol>${m.terms.map(t => `<li>${t}</li>`).join('')}</ol>`;
-  const axesHTML = m.axes.map((ax) => `<div style="margin-bottom:14px"><h4 style="font-family:var(--font-ui); font-size:.88rem; font-weight:800; color:var(--ink); margin-bottom:6px; border-inline-start:3px solid var(--accent); padding-inline-start:10px">${ax.title}</h4>${ax.paragraphs.map(p => `<p>${p}</p>`).join('')}</div>`).join('');
-  const studiesHTML = `${m.studiesTable.intro}<table class="dm-table"><thead><tr><th>الدراسة</th><th>السنة</th><th>المجتمع</th><th>العينة</th><th>الأداة</th><th>أبرز النتائج</th></tr></thead><tbody><tr><td>[اسم الدراسة الأولى]</td><td>[سنة]</td><td>[مجتمع]</td><td>[عينة]</td><td>[أداة]</td><td>[نتائج]</td></tr><tr><td>[اسم الدراسة الثانية]</td><td>[سنة]</td><td>[مجتمع]</td><td>[عينة]</td><td>[أداة]</td><td>[نتائج]</td></tr><tr><td>[اسم الدراسة الثالثة]</td><td>[سنة]</td><td>[مجتمع]</td><td>[عينة]</td><td>[أداة]</td><td>[نتائج]</td></tr></tbody></table><p style="margin-top:12px">${m.studiesTable.comment}</p>`;
-  const resultsHTML = `${m.resultsTable.intro}<table class="dm-table"><thead><tr><th>#</th><th>العبارة</th><th>المتوسط الحسابي</th><th>الانحراف المعياري</th><th>الرتبة</th><th>الدرجة</th></tr></thead><tbody><tr><td>1</td><td>[نص العبارة]</td><td>4.20</td><td>0.75</td><td>1</td><td>مرتفعة</td></tr><tr><td>2</td><td>[نص العبارة]</td><td>3.85</td><td>0.92</td><td>2</td><td>مرتفعة</td></tr><tr><td>3</td><td>[نص العبارة]</td><td>3.40</td><td>1.10</td><td>3</td><td>متوسطة</td></tr></tbody></table><p style="margin-top:12px">${m.resultsTable.interpretation}</p>`;
-  const recsHTML = `<ol>${m.recommendations.map(r => `<li>${r}</li>`).join('')}</ol>`;
-  const propsHTML = `<ol>${m.proposals.map(p => `<li>${p}</li>`).join('')}</ol>`;
-  const refsHTML = `<ol>${m.references.map(r => `<li>${r}</li>`).join('')}</ol>`;
-
-  return `<div class="detailed-model" id="detailedModel">
-    <div class="dm-header">
-      <div class="dm-badge">📖 نموذج تطبيقي كامل</div>
-      <h2>اكتب بحثك على غرار هذا النموذج</h2>
-      <p>هذا نموذج كامل بنفس عنوان بحثك — استبدل ما بين <strong>[ ]</strong> بما يناسب دراستك، واحتفظ بالبنية والصياغة.</p>
-    </div>
-    ${dmBox('1', 'صفحة الغلاف', 'استبدل اسم الجامعة والكلية والمشرف', `<pre class="dm-cover">${esc(m.cover)}</pre>`)}
-    ${dmBox('2', 'المقدمة', '3 فقرات جاهزة — عدّل الأقواس فقط', introHTML)}
-    ${dmBox('3', 'مشكلة الدراسة', 'مشكلة + سؤال رئيس + أسئلة فرعية', `<p>${m.problem}</p><p><strong>السؤال الرئيس:</strong> ${m.mainQ}</p><p><strong>الأسئلة الفرعية:</strong></p>${subQsHTML}`)}
-    ${dmBox('4', 'أهداف الدراسة', '5 أهداف مصاغة', objectivesHTML)}
-    ${dmBox('5', 'أهمية الدراسة', 'نظرية + تطبيقية + منهجية', importanceHTML)}
-    ${dmBox('6', 'حدود الدراسة', 'موضوعية + زمانية + مكانية', limitsHTML)}
-    ${dmBox('7', 'مصطلحات الدراسة', 'تعريفان إجرائيان', termsHTML)}
-    ${dmBox('8', 'الفصل الثاني: الإطار النظري', '3 محاور بفقرات جاهزة', axesHTML)}
-    ${dmBox('9', 'الدراسات السابقة', 'جدول + تعقيب', studiesHTML)}
-    ${dmBox('10', 'الفصل الثالث: المنهجية', '7 عناصر كاملة', `<p><strong>منهج الدراسة:</strong> ${m.methodology.method}</p><p><strong>مجتمع الدراسة:</strong> ${m.methodology.population}</p><p><strong>عينة الدراسة:</strong> ${m.methodology.sample}</p><p><strong>أداة الدراسة:</strong> ${m.methodology.instrument}</p><p><strong>صدق الأداة وثباتها:</strong> ${m.methodology.validity}</p><p><strong>إجراءات الدراسة:</strong> ${m.methodology.procedures}</p><p><strong>المعالجة الإحصائية:</strong> ${m.methodology.analysis}</p>`)}
-    ${dmBox('11', 'الفصل الرابع: النتائج', 'جدول + تفسير', resultsHTML)}
-    ${dmBox('12', 'الفصل الخامس: التوصيات', '5 توصيات عملية', recsHTML)}
-    ${dmBox('13', 'المقترحات البحثية', '3 مقترحات لدراسات مستقبلية', propsHTML)}
-    ${dmBox('14', 'المراجع', '5 مراجع بنمط APA', refsHTML)}
-  </div>`;
-}
-
-function renderPaper(topic, studentName){
-  const s = buildStructure(topic);
-  const today = new Date().toLocaleDateString('ar-EG', { year:'numeric', month:'long', day:'numeric' });
-  let n = 0;
-  const sec = (title, body) => `<div class="psec"><div class="psec-head"><div class="psec-num">${String(++n).padStart(2,'0')}</div><h3>${title}</h3></div><div class="psec-body">${body}</div></div>`;
-  const sectionsHTML = s.sections.map((sec, i) => `<div class="section-block"><div class="sb-head"><div class="sb-num">${i + 1}</div><h4>${esc(sec.title)}</h4></div><div class="sb-body"><ul>${sec.points.map(pt => `<li>${esc(pt)}</li>`).join('')}</ul><div class="sb-example"><b>مثال:</b> ${esc(sec.example)}</div></div></div>`).join('');
-  const examplesHTML = s.examples.map((ex, i) => `<div class="example-card"><div class="ex-num">${i + 1}</div><p>${esc(ex)}</p></div>`).join('');
-  const refsHTML = s.references.map(r => `<li>${r}</li>`).join('');
-  const workPlanHTML = `<div class="work-steps">${s.workPlan.map((w, i) => `<div class="work-step"><div class="ws-head"><div class="ws-num">${i + 1}</div><div class="ws-main"><h4>${esc(w.title)}${w.duration ? `<span class="ws-dur">${esc(w.duration)}</span>` : ''}</h4><p class="ws-desc">${esc(w.desc)}</p></div></div><div class="ws-example"><b>مثال:</b> ${esc(w.example)}</div></div>`).join('')}</div>`;
-  const detailedHTML = renderDetailedModel(topic, studentName);
-
-  const html = `<div class="paper" id="paperRoot">
-    <div class="paper-cover">
-      <div class="cover-chip"><span class="d"></span> هيكل بحث مقترح · جاهز للبدء</div>
-      <h2>${esc(topic.title)}</h2>
-      <div class="cover-meta">
-        <span class="meta-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><b>${esc(studentName)}</b></span>
-        ${topic.field ? `<span class="meta-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>${esc(topic.field)}</span>` : ''}
-        <span class="meta-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>${esc(today)}</span>
+  view.innerHTML = `
+    <div class="toolbar">
+      <h3>الأوسمة والعلامات والملاحظات (${students.length})</h3>
+      <div class="actions">
+        <button class="btn btn-ghost btn-sm" id="expBtn">⬇ تصدير JSON</button>
+        <label class="btn btn-ghost btn-sm" style="cursor:pointer">⬆ استيراد<input type="file" id="impInput" accept=".json" hidden></label>
+        <button class="btn btn-danger btn-sm" id="outBtn">خروج</button>
       </div>
     </div>
-    <div class="paper-tools no-print">
-      <button class="btn btn-outline btn-sm" id="copyPaperBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> نسخ الهيكل</button>
-      <button class="btn btn-outline btn-sm" id="downloadBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> تنزيل Word</button>
-      <button class="btn btn-outline btn-sm" id="printBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg> طباعة / PDF</button>
-      <button class="btn btn-outline btn-sm" id="toggleModelBtn" style="background:linear-gradient(140deg,var(--gold),#d97706); color:#fff; border-color:transparent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> <span id="toggleModelLabel">عرض النموذج التفصيلي</span></button>
+    <div class="add-row">
+      <input type="text" id="newName" placeholder="اسم طالب جديد...">
+      <button class="btn btn-gold btn-sm" id="addBtn">➕ إضافة</button>
     </div>
-    <div class="paper-body">
-      ${sec('المقدمة', s.intro.map(p => `<p>${esc(p)}</p>`).join(''))}
-      ${sec('خطة العمل المقترحة', workPlanHTML)}
-      ${sec('العناصر الرئيسية', sectionsHTML)}
-      ${sec('أمثلة تطبيقية', `<div class="examples-grid">${examplesHTML}</div>`)}
-      ${sec('المراجع المقترحة', `<div class="note-box"><b>تنبيه:</b> هذه قوالب مراجع مقترحة — استبدل البيانات بين الأقواس بمراجع فعلية من قواعد البيانات العلمية.</div><ul class="ref-list" style="margin-top:14px">${refsHTML}</ul>`)}
-      ${detailedHTML}
+    <div class="student-rows" id="rows"></div>
+  `;
+
+  document.getElementById("rows").innerHTML = students.map(s => `
+    <div class="edit-row" data-id="${s.id}">
+      <div class="name">${esc(s.name)}</div>
+      <input type="number" min="0" max="${CFG.maxScore}" step="0.5" class="sc" value="${s.score}" aria-label="العلامة">
+      <input type="text" class="bdg" value="${esc(s.badge || "")}" placeholder="عنوان الوسام (اختياري)">
+      <textarea class="nt" placeholder="ملاحظة للطالب...">${esc(s.note || "")}</textarea>
+      <button class="btn btn-danger btn-sm del">حذف</button>
     </div>
-  </div>`;
+  `).join("");
 
-  $('paperMount').innerHTML = html;
-  $('resultView').classList.add('show');
-  $('detailedModel').classList.add('collapsed');
+  view.querySelectorAll(".edit-row").forEach(row => {
+    const id = Number(row.dataset.id);
+    const s = students.find(x => x.id === id);
+    const sc = row.querySelector(".sc"), bdg = row.querySelector(".bdg"), nt = row.querySelector(".nt");
+    const sync = () => {
+      let v = parseFloat(sc.value);
+      if(Number.isNaN(v)) v = 0;
+      v = Math.max(0, Math.min(CFG.maxScore, v));
+      s.score = v; s.badge = bdg.value; s.note = nt.value;
+      saveData(); renderChips();
+      if(document.getElementById("nameInput").value.trim()) renderResult();
+    };
+    sc.addEventListener("change", () => { sync(); sc.value = s.score; toast("تم الحفظ"); });
+    bdg.addEventListener("input", sync);
+    nt.addEventListener("input", sync);
+    row.querySelector(".del").addEventListener("click", () => {
+      students = students.filter(x => x.id !== id);
+      saveData(); renderTeacher(); renderChips(); toast("تم الحذف");
+    });
+  });
 
-  $('copyPaperBtn').addEventListener('click', () => copyPaper(topic, studentName, s));
-  $('printBtn').addEventListener('click', () => window.print());
-  $('downloadBtn').addEventListener('click', () => downloadWord(topic, studentName, s));
-
-  let modelShown = false;
-  $('toggleModelBtn').addEventListener('click', () => {
-    modelShown = !modelShown;
-    const dm = $('detailedModel');
-    dm.classList.toggle('collapsed', !modelShown);
-    $('toggleModelLabel').textContent = modelShown ? 'إخفاء النموذج' : 'عرض النموذج التفصيلي';
-    if (modelShown) setTimeout(() => dm.scrollIntoView({ behavior:'smooth', block:'start' }), 150);
+  document.getElementById("addBtn").addEventListener("click", () => {
+    const inp = document.getElementById("newName");
+    const name = inp.value.trim(); if(!name) return inp.focus();
+    students.push({ id: Date.now(), name, score: 0, badge: "", note: "" });
+    saveData(); renderTeacher(); renderChips(); toast(`تمت إضافة ${name}`);
+  });
+  document.getElementById("outBtn").addEventListener("click", () => {
+    isTeacher = false; sessionStorage.removeItem(CFG.sessionKey); renderTeacher();
+  });
+  document.getElementById("expBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(students, null, 2)], { type:"application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "halqat-medals.json"; a.click();
+  });
+  document.getElementById("impInput").addEventListener("change", e => {
+    const f = e.target.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try{
+        const d = JSON.parse(r.result);
+        if(!Array.isArray(d)) throw 0;
+        students = d; saveData(); renderTeacher(); renderChips(); toast("تم الاستيراد");
+      }catch{ toast("ملف غير صالح"); }
+    };
+    r.readAsText(f);
   });
 }
 
-function structureToText(topic, studentName, s){
-  const L = [];
-  L.push(`هيكل بحث مقترح`); L.push(`العنوان: ${topic.title}`); L.push(`الطالب: ${studentName}`);
-  if (topic.field) L.push(`التخصص: ${topic.field}`);
-  L.push('', '═══ المقدمة ═══');
-  s.intro.forEach(p => { L.push(p); L.push(''); });
-  L.push('═══ خطة العمل ═══');
-  s.workPlan.forEach((w, i) => { L.push(`${i+1}. ${w.title} (${w.duration})`); L.push(`   ${w.desc}`); L.push(`   مثال: ${w.example}`); L.push(''); });
-  L.push('═══ العناصر الرئيسية ═══');
-  s.sections.forEach((sec, i) => { L.push(`${i+1}. ${sec.title}`); sec.points.forEach(pt => L.push(`   • ${pt}`)); L.push(`   مثال: ${sec.example}`); L.push(''); });
-  L.push('═══ أمثلة تطبيقية ═══');
-  s.examples.forEach((ex, i) => L.push(`${i+1}. ${ex}`));
-  L.push('', '═══ المراجع ═══');
-  s.references.forEach((r, i) => L.push(`[${i+1}] ${r.replace(/<[^>]+>/g,'')}`));
-  return L.join('\n');
-}
-
-function copyPaper(topic, studentName, s){
-  const text = structureToText(topic, studentName, s);
-  const done = () => showToast('تم نسخ الهيكل كاملاً ✓');
-  const fallback = () => { const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;inset-block-start:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch(e){ showToast('تعذّر النسخ'); } document.body.removeChild(ta); };
-  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done).catch(fallback); else fallback();
-}
-
-function downloadWord(topic, studentName, s){
-  const paper = $('paperRoot');
-  if (!paper) return;
-  const css = `@page{margin:2cm} body{font-family:'Times New Roman','Noto Naskh Arabic',serif;direction:rtl;line-height:1.9;font-size:12pt;color:#000} h2{font-size:16pt;text-align:center;margin-bottom:6pt} h3{font-size:13pt;margin:16pt 0 6pt;border-bottom:1px solid #999;padding-bottom:3pt} h4{font-size:12pt;margin:10pt 0 5pt} p{margin:0 0 8pt;text-align:justify} ul,ol{margin:0 0 8pt;padding-inline-start:20pt} li{margin-bottom:4pt;text-align:justify} .section-block,.dm-box,.work-step,.example-card{border:1px solid #ccc;padding:8pt;margin-bottom:8pt;page-break-inside:avoid} .sb-example,.ws-example{background:#f0f8f7;border-inline-start:3px solid #0d9488;padding:6pt;margin-top:6pt;font-size:11pt} .dm-box-head{border-bottom:1px solid #ddd;padding-bottom:4pt;margin-bottom:6pt;font-weight:bold} .dm-table{width:100%;border-collapse:collapse;font-size:10pt;margin:6pt 0} .dm-table th,.dm-table td{border:1px solid #999;padding:4pt} .dm-table th{background:#eee} .dm-cover{text-align:center;line-height:2;padding:12pt;border:1px solid #999;background:#fafafa} .note-box{border:1px solid #c90;background:#fff8e1;padding:8pt;margin:8pt 0;font-size:11pt} .paper-tools,.no-print,.cover-chip{display:none} .detailed-model{display:block !important} .detailed-model.collapsed{display:block !important} .psec{page-break-inside:avoid}`;
-  const bodyHTML = paper.innerHTML.replace(/<div class="paper-tools[^"]*"[\s\S]*?<\/div>/, '');
-  const html = `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>${esc(topic.title)}</title><style>${css}</style></head><body><h2>${esc(topic.title)}</h2><div style="text-align:center;margin-bottom:10pt">${esc(studentName)}${topic.field ? ' · ' + esc(topic.field) : ''}</div><hr>${bodyHTML}</body></html>`;
-  const blob = new Blob(['\ufeff' + html], {type: 'application/msword;charset=utf-8'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a'); a.href = url; a.download = `بحث_${studentName.replace(/\s+/g,'_')}.doc`;
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 1500);
-  showToast('تم تنزيل ملف Word ✓');
-}
-
-function showGate(){ currentStudent = null; currentTopicId = null; $('studentGate').hidden = false; $('studentPickView').hidden = true; $('resultView').classList.remove('show'); $('paperMount').innerHTML = ''; $('studentNameInput').value = ''; $('nameErr').classList.remove('show'); }
-function showPick(){ $('studentGate').hidden = true; $('studentPickView').hidden = false; $('resultView').classList.remove('show'); $('barName').textContent = currentStudent.name; $('barAvatar').textContent = initialOf(currentStudent.name); $('barName2').textContent = currentStudent.name; $('barAvatar2').textContent = initialOf(currentStudent.name); renderStudentTopics(); }
-function showResult(topic){ $('studentGate').hidden = true; $('studentPickView').hidden = true; currentTopicId = topic.id; $('barName2').textContent = currentStudent.name; $('barAvatar2').textContent = initialOf(currentStudent.name); renderPaper(topic, currentStudent.name); $('resultView').scrollIntoView({ behavior:'smooth', block:'start' }); }
-
-function renderStudentTopics(){
-  const grid = $('topicsGrid');
-  if (!topics.length){ grid.innerHTML = ''; $('topicsEmpty').hidden = false; return; }
-  $('topicsEmpty').hidden = true;
-  grid.innerHTML = topics.map(t => {
-    const chosen = selections.filter(s => s.topicId === t.id).length;
-    return `<div class="topic-card">
-      ${t.field ? `<span class="tc-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>${esc(t.field)}</span>` : ''}
-      <div class="tc-title">${esc(t.title)}</div>
-      ${t.description ? `<div class="tc-desc">${esc(t.description)}</div>` : ''}
-      <div class="tc-foot"><span class="stat">${chosen} طالب اختاره</span>
-        <button class="btn btn-primary btn-sm" data-pick="${esc(t.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> اختر هذا البحث</button>
-      </div></div>`;
-  }).join('');
-  grid.querySelectorAll('[data-pick]').forEach(btn => btn.addEventListener('click', () => { const topic = topics.find(t => t.id === btn.dataset.pick); if (!topic) return; chooseTopicForStudent(topic); showResult(topic); showToast('تم توليد هيكل البحث + النموذج ✓'); }));
-}
-
-function chooseTopicForStudent(topic){
-  const name = currentStudent.name.trim();
-  const existing = selections.find(s => s.studentName === name);
-  if (existing){ existing.topicId = topic.id; existing.topicTitle = topic.title; existing.topicField = topic.field || ''; existing.date = new Date().toISOString(); }
-  else { selections.unshift({ id: uid(), studentName: name, topicId: topic.id, topicTitle: topic.title, topicField: topic.field || '', status: 'قيد الإنجاز', note: '', date: new Date().toISOString() }); }
-  saveSelections();
-}
-
-$('enterBtn').addEventListener('click', enterStudent);
-$('studentNameInput').addEventListener('keydown', e => { if (e.key === 'Enter') enterStudent(); });
-function enterStudent(){ const name = $('studentNameInput').value.trim(); if (name.length < 2){ $('nameErr').classList.add('show'); $('studentNameInput').focus(); return; } $('nameErr').classList.remove('show'); currentStudent = { name }; showPick(); showToast(`مرحباً ${name} ✓`); }
-$('changeNameBtn').addEventListener('click', () => { showGate(); setTimeout(() => $('studentNameInput').focus(), 100); });
-$('backToTopicsBtn').addEventListener('click', () => { showPick(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-
-function showDashboard(){ $('loginCard').hidden = true; $('dashWrap').hidden = false; sessionStorage.setItem(KEY_AUTH, '1'); renderTeacherAll(); }
-function showLogin(){ $('loginCard').hidden = false; $('dashWrap').hidden = true; $('passInput').value = ''; $('passErr').classList.remove('show'); }
-function tryLogin(){ if ($('passInput').value === getPassword()){ $('passErr').classList.remove('show'); showDashboard(); showToast('مرحباً بك ✓'); } else { $('passErr').classList.add('show'); $('passInput').focus(); } }
-$('loginBtn').addEventListener('click', tryLogin);
-$('passInput').addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
-$('logoutBtn').addEventListener('click', () => { sessionStorage.removeItem(KEY_AUTH); showLogin(); showToast('تم تسجيل الخروج'); });
-$('changePassBtn').addEventListener('click', () => { const oldPass = prompt('كلمة المرور الحالية:'); if (oldPass === null) return; if (oldPass !== getPassword()){ showToast('كلمة المرور غير صحيحة'); return; } const newPass = prompt('كلمة المرور الجديدة (4 أحرف على الأقل):'); if (!newPass) return; if (newPass.length < 4){ showToast('كلمة المرور قصيرة'); return; } localStorage.setItem(KEY_PASS, newPass); showToast('تم تغيير كلمة المرور ✓'); });
-
-function setTopicFormMode(mode){
-  const btn = $('addTopicBtn');
-  if (mode === 'edit'){ btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> حفظ التعديل`; $('cancelTopicEditBtn').hidden = false; }
-  else { btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg> إضافة البحث`; $('cancelTopicEditBtn').hidden = true; }
-}
-
-$('addTopicBtn').addEventListener('click', () => {
-  const title = $('ntTitle').value.trim();
-  if (!title){ $('topicErr').classList.add('show'); $('ntTitle').focus(); return; }
-  $('topicErr').classList.remove('show');
-  const field = $('ntField').value.trim();
-  const description = $('ntDesc').value.trim();
-  if (editingTopicId){ const t = topics.find(x => x.id === editingTopicId); if (t){ t.title = title; t.field = field; t.description = description; selections.forEach(s => { if (s.topicId === t.id){ s.topicTitle = title; s.topicField = field; } }); saveSelections(); } editingTopicId = null; setTopicFormMode('add'); showToast('تم التحديث ✓'); }
-  else { topics.unshift({ id: uid(), title, field, description, createdAt: new Date().toISOString() }); saveTopics(); showToast('تمت الإضافة ✓'); }
-  $('ntTitle').value = ''; $('ntField').value = ''; $('ntDesc').value = '';
-  renderTeacherAll(); renderStudentTopics();
+const tabStudent = document.getElementById("tabStudent"), tabTeacher = document.getElementById("tabTeacher");
+tabStudent.addEventListener("click", () => {
+  tabStudent.classList.add("active"); tabTeacher.classList.remove("active");
+  document.getElementById("studentView").classList.remove("hidden"); document.getElementById("teacherView").classList.add("hidden");
 });
-
-$('cancelTopicEditBtn').addEventListener('click', () => { editingTopicId = null; $('ntTitle').value = ''; $('ntField').value = ''; $('ntDesc').value = ''; setTopicFormMode('add'); $('ntTitle').focus(); });
-
-function renderTeacherTopics(){
-  const grid = $('teacherTopicsGrid');
-  if (!topics.length){ grid.innerHTML = ''; $('teacherTopicsEmpty').hidden = false; return; }
-  $('teacherTopicsEmpty').hidden = true;
-  grid.innerHTML = topics.map(t => {
-    const chosen = selections.filter(s => s.topicId === t.id).length;
-    return `<div class="topic-card">
-      ${t.field ? `<span class="tc-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>${esc(t.field)}</span>` : ''}
-      <div class="tc-title">${esc(t.title)}</div>
-      ${t.description ? `<div class="tc-desc">${esc(t.description)}</div>` : ''}
-      <div class="tc-foot"><span class="stat">${chosen} طالب اختاره</span>
-        <div class="tc-actions">
-          <button class="mini-btn" data-edit="${esc(t.id)}" title="تعديل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
-          <button class="mini-btn del" data-del="${esc(t.id)}" title="حذف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
-        </div></div></div>`;
-  }).join('');
-  grid.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => { const t = topics.find(x => x.id === btn.dataset.edit); if (!t) return; editingTopicId = t.id; $('ntTitle').value = t.title; $('ntField').value = t.field || ''; $('ntDesc').value = t.description || ''; setTopicFormMode('edit'); $('ntTitle').focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
-  grid.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => { const t = topics.find(x => x.id === btn.dataset.del); if (!t) return; if (!confirm(`حذف البحث: "${t.title}"؟`)) return; topics = topics.filter(x => x.id !== t.id); selections = selections.filter(s => s.topicId !== t.id); saveTopics(); saveSelections(); renderTeacherAll(); renderStudentTopics(); showToast('تم الحذف'); }));
-}
-
-function getFilteredSelections(){ const q = $('searchSel').value.trim().toLowerCase(); const status = $('filterSelStatus').value; return selections.filter(s => { if (status && s.status !== status) return false; if (q){ const inName = s.studentName.toLowerCase().includes(q); const inTitle = s.topicTitle.toLowerCase().includes(q); if (!inName && !inTitle) return false; } return true; }); }
-function statusClass(st){ if (st === 'مكتمل') return 'ok'; if (st === 'بانتظار المراجعة') return 'wait'; return 'prog'; }
-
-function renderSelections(){
-  const list = getFilteredSelections();
-  const body = $('selBody');
-  const empty = $('selEmpty');
-  $('countBadge').textContent = selections.length ? `(${selections.length})` : '';
-  if (!selections.length){ body.innerHTML = ''; empty.hidden = false; $('selEmptyTitle').textContent = 'لا يوجد طلاب بعد'; $('selEmptyText').textContent = 'سيظهر هنا كل طالب يختار بحثاً.'; return; }
-  if (!list.length){ body.innerHTML = ''; empty.hidden = false; $('selEmptyTitle').textContent = 'لا توجد نتائج'; $('selEmptyText').textContent = 'جرّب تغيير البحث أو الفلتر.'; return; }
-  empty.hidden = true;
-  body.innerHTML = list.map((s, i) => `<tr>
-    <td>${i + 1}</td>
-    <td><div class="cell-student"><div class="avatar">${esc(initialOf(s.studentName))}</div><div><div class="nm">${esc(s.studentName)}</div><div class="meta">#${esc(s.id.slice(-6))}</div></div></div></td>
-    <td><span class="t-title">${esc(s.topicTitle)}</span>${s.topicField ? `<span class="t-id" style="margin-top:4px">${esc(s.topicField)}</span>` : ''}</td>
-    <td><button class="pill ${statusClass(s.status)}" data-cycle="${esc(s.id)}" title="اضغط لتغيير الحالة" style="border:0; cursor:pointer; font-family:inherit"><span class="dot"></span>${esc(s.status)}</button></td>
-    <td><span style="font-size:.78rem; color:var(--muted); font-weight:600">${new Date(s.date).toLocaleDateString('ar-EG', { year:'numeric', month:'short', day:'numeric' })}</span></td>
-    <td><div class="row-actions">
-      <button class="act" data-view="${esc(s.id)}" title="عرض البحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
-      <button class="act del" data-remove="${esc(s.id)}" title="حذف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>
-    </div></td></tr>`).join('');
-  body.querySelectorAll('[data-cycle]').forEach(btn => btn.addEventListener('click', () => { const s = selections.find(x => x.id === btn.dataset.cycle); if (!s) return; const order = ['قيد الإنجاز', 'بانتظار المراجعة', 'مكتمل']; const idx = order.indexOf(s.status); s.status = order[(idx + 1) % order.length]; saveSelections(); renderSelections(); updateStats(); }));
-  body.querySelectorAll('[data-remove]').forEach(btn => btn.addEventListener('click', () => { const s = selections.find(x => x.id === btn.dataset.remove); if (!s) return; if (!confirm(`حذف اختيار "${s.studentName}"؟`)) return; selections = selections.filter(x => x.id !== btn.dataset.remove); saveSelections(); renderTeacherAll(); renderStudentTopics(); showToast('تم الحذف'); }));
-  body.querySelectorAll('[data-view]').forEach(btn => btn.addEventListener('click', () => { const s = selections.find(x => x.id === btn.dataset.view); if (!s) return; const topic = topics.find(t => t.id === s.topicId); if (!topic){ showToast('البحث لم يعد متاحاً'); return; } currentStudent = { name: s.studentName }; switchTab('student', { scroll: false }); showResult(topic); }));
-}
-
-function updateStats(){ $('statTopics').textContent = topics.length; $('statStudents').textContent = new Set(selections.map(s => s.studentName)).size; $('statProg').textContent = selections.filter(s => s.status === 'قيد الإنجاز' || s.status === 'بانتظار المراجعة').length; $('statDone').textContent = selections.filter(s => s.status === 'مكتمل').length; }
-function renderTeacherAll(){ updateStats(); renderTeacherTopics(); renderSelections(); }
-$('searchSel').addEventListener('input', renderSelections);
-$('filterSelStatus').addEventListener('change', renderSelections);
-
-$('exportCsvBtn').addEventListener('click', () => {
-  const list = getFilteredSelections();
-  if (!list.length){ showToast('لا توجد بيانات'); return; }
-  const headers = ['#', 'اسم الطالب', 'عنوان البحث', 'التخصص', 'الحالة', 'التاريخ'];
-  const rows = list.map((s, i) => [i + 1, s.studentName, s.topicTitle, s.topicField || '—', s.status, new Date(s.date).toLocaleDateString('ar-EG')]);
-  const csv = '\ufeff' + [headers, ...rows].map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a'); a.href = url; a.download = `اختيارات_${new Date().toISOString().slice(0, 10)}.csv`;
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 1500);
-  showToast('تم التصدير ✓');
+tabTeacher.addEventListener("click", () => {
+  tabTeacher.classList.add("active"); tabStudent.classList.remove("active");
+  document.getElementById("teacherView").classList.remove("hidden"); document.getElementById("studentView").classList.add("hidden");
+  renderTeacher();
 });
-
-function switchTab(name, opts = {}){
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
-  $('tab-student').hidden = (name !== 'student'); $('tab-teacher').hidden = (name !== 'teacher');
-  if (name === 'teacher'){ if (sessionStorage.getItem(KEY_AUTH) === '1') showDashboard(); else showLogin(); }
-  if (opts.scroll !== false) window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => switchTab(tab.dataset.tab)));
-
-function applyTheme(theme){
-  document.documentElement.dataset.theme = theme;
-  try { localStorage.setItem('rs-theme-v1', theme); } catch(e){}
-  const icon = $('themeIcon');
-  if (theme === 'dark'){ icon.innerHTML = `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>`; }
-  else { icon.innerHTML = `<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>`; }
-}
-$('themeBtn').addEventListener('click', () => { const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; applyTheme(next); });
-
-(function init(){
-  $('year').textContent = new Date().getFullYear();
-  let savedTheme = 'light';
-  try { savedTheme = localStorage.getItem('rs-theme-v1') || 'light'; } catch(e){}
-  applyTheme(savedTheme);
-  showGate();
-  showLogin();
-})();
+document.getElementById("searchBtn").addEventListener("click", () => renderResult());
+document.getElementById("nameInput").addEventListener("keydown", e => { if(e.key==="Enter") renderResult(); });
+document.getElementById("quickChips").addEventListener("click", e => {
+  const c = e.target.closest(".chip"); if(!c) return;
+  document.getElementById("nameInput").value = c.dataset.name; renderResult(c.dataset.name);
+});
+const themeBtn = document.getElementById("themeBtn");
+const setTheme = t => { document.documentElement.dataset.theme = t; themeBtn.textContent = t==="dark"?"☀️":"🌙"; localStorage.setItem("medals_theme", t); };
+setTheme(localStorage.getItem("medals_theme") || "light");
+themeBtn.addEventListener("click", () => setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+renderChips();
 </script>
 </body>
 </html>
