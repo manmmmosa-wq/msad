@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>أوسمة حلقات البحث | إعداد أ. محمد الموسى</title>
+<title>منصة الأبحاث وأوسمة الحلقات | إعداد أ. محمد الموسى</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f4f6fb;--surface:#fff;--surface-2:#f8fafc;--text:#0f172a;--muted:#64748b;
@@ -24,7 +24,7 @@ body{
   min-height:100vh;padding:24px 16px 64px;transition:.25s;
 }
 button,input,select,textarea{font-family:inherit}
-.wrap{max-width:980px;margin:0 auto}
+.wrap{max-width:1040px;margin:0 auto}
 
 .top{
   display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
@@ -41,8 +41,8 @@ button,input,select,textarea{font-family:inherit}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 
 .btn{
-  border:1.5px solid transparent;border-radius:12px;padding:10px 16px;
-  font-weight:700;font-size:.9rem;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px;
+  border:1.5px solid transparent;border-radius:12px;padding:10px 14px;
+  font-weight:700;font-size:.86rem;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px;
 }
 .btn-navy{background:linear-gradient(135deg,#0f294a,#1e3a8a);color:#fff}
 .btn-gold{background:linear-gradient(135deg,#c8962e,#eab308);color:#0f172a}
@@ -113,12 +113,71 @@ button,input,select,textarea{font-family:inherit}
 .note-box .note-title{font-size:.82rem;font-weight:800;color:#92400e;margin-bottom:4px}
 [data-theme="dark"] .note-box .note-title{color:var(--gold)}
 .note-box p{font-size:.96rem;line-height:1.7}
+
+.sig-box{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  background:var(--surface-2);border:1px dashed var(--border);border-radius:14px;padding:12px 16px;
+}
+.sig-script{font-family:'Aref Ruqaa',serif;font-size:1.45rem;color:var(--navy)}
+[data-theme="dark"] .sig-script{color:var(--gold)}
+.sig-img{max-height:54px;max-width:170px;object-fit:contain}
 .card-foot{padding:0 26px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+.archive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.archive-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  padding:18px;box-shadow:var(--shadow);display:grid;gap:10px;
+}
+.archive-card h4{font-size:1rem;font-weight:800;color:var(--navy)}
+[data-theme="dark"] .archive-card h4{color:var(--gold)}
+.archive-meta{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted)}
+.archive-link{color:var(--navy);font-weight:700;font-size:.86rem;text-decoration:none}
+[data-theme="dark"] .archive-link{color:var(--gold)}
+
+.chat-shell{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;display:grid;
+}
+.chat-head{
+  padding:16px 20px;background:linear-gradient(135deg,#0f294a,#1e3a8a);color:#fff;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.chat-context{
+  padding:12px 20px;background:var(--surface-2);border-bottom:1px solid var(--border);
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.85rem;
+}
+.chat-context select{
+  padding:8px 12px;border-radius:10px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);font-weight:700;
+}
+.chat-log{
+  padding:20px;min-height:320px;max-height:480px;overflow-y:auto;display:grid;gap:12px;
+}
+.msg{
+  max-width:85%;padding:13px 16px;border-radius:16px;line-height:1.7;font-size:.93rem;white-space:pre-wrap;
+}
+.msg.user{justify-self:start;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+.msg.bot{justify-self:end;background:var(--surface-2);border:1px solid var(--border);border-bottom-left-radius:4px}
+.msg-actions{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.chat-prompts{padding:0 20px 12px;display:flex;gap:7px;flex-wrap:wrap}
+.chat-form{
+  padding:14px 20px;border-top:1px solid var(--border);background:var(--surface-2);
+  display:flex;gap:10px;
+}
+.chat-form input{
+  flex:1;padding:12px 15px;border-radius:12px;border:1.5px solid var(--border);
+  background:var(--surface);color:var(--text);outline:none;
+}
+.chat-form input:focus{border-color:var(--gold)}
 
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
 .login-box{max-width:360px;margin:12px auto;text-align:center}
 .login-box input{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);text-align:center;margin:12px 0}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.sig-panel{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:14px;
+}
 .filters-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .filters-bar input,.filters-bar select{
   padding:10px 12px;border-radius:11px;border:1px solid var(--border);
@@ -129,7 +188,7 @@ button,input,select,textarea{font-family:inherit}
 .add-row input{flex:1;min-width:190px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text)}
 .student-rows{display:grid;gap:12px}
 .edit-row{
-  display:grid;grid-template-columns:1fr 92px 1.05fr 1.9fr auto;gap:10px;align-items:start;
+  display:grid;grid-template-columns:1fr 90px 1fr 1.6fr auto;gap:10px;align-items:start;
   background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px;
 }
 .edit-row.dirty{border-color:var(--gold)}
@@ -138,7 +197,8 @@ button,input,select,textarea{font-family:inherit}
   width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border);
   background:var(--surface);color:var(--text);font-size:.88rem;
 }
-.edit-row textarea{resize:vertical;min-height:48px}
+.edit-row textarea{resize:vertical;min-height:46px}
+.extra-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .quick-notes{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
 .qnote{
   border:1px solid var(--border);background:var(--surface);color:var(--muted);
@@ -167,8 +227,8 @@ button,input,select,textarea{font-family:inherit}
   .edit-row{grid-template-columns:1fr 1fr}
   .edit-row .name,.edit-row .note-col{grid-column:1/-1}
 }
-@media (max-width:720px){.card-body{grid-template-columns:1fr}.search-row{flex-direction:column}}
-@media print{.top,.honor-strip,.search-card,.card-foot,.panel,.toast,.qr-box{display:none!important}body{background:#fff;padding:0}.result-card{box-shadow:none;border:1px solid #cbd5e1}.medal-svg{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:720px){.card-body{grid-template-columns:1fr}.search-row{flex-direction:column}.extra-fields{grid-template-columns:1fr}.msg{max-width:95%}}
+@media print{.top,.honor-strip,.search-card,.card-foot,.panel,.toast,.qr-box,#archiveView,#chatView{display:none!important}body{background:#fff;padding:0}.result-card{box-shadow:none;border:1px solid #cbd5e1}.medal-svg{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -177,12 +237,14 @@ button,input,select,textarea{font-family:inherit}
     <div class="brand">
       <div class="mark">و</div>
       <div>
-        <h1>أوسمة حلقات البحث — منهاج البحث</h1>
+        <h1>منصة الأبحاث وأوسمة الحلقات</h1>
         <p id="syncStatus">معهد إعداد المعلمين بجرابلس • إعداد: أ. محمد الموسى</p>
       </div>
     </div>
     <div class="actions">
-      <button class="btn btn-ghost active" id="tabStudent">🎓 بوابة الطالب</button>
+      <button class="btn btn-ghost active" id="tabStudent">🎓 الأوسمة</button>
+      <button class="btn btn-ghost" id="tabArchive">📚 الأرشيف</button>
+      <button class="btn btn-ghost" id="tabChat">💬 مساعد الأبحاث</button>
       <button class="btn btn-ghost" id="tabTeacher">🔐 المعلم</button>
       <button class="btn btn-ghost" id="qrBtn">📱 QR</button>
       <button class="btn btn-ghost" id="themeBtn" aria-label="المظهر">🌙</button>
@@ -200,7 +262,7 @@ button,input,select,textarea{font-family:inherit}
 
     <div class="search-card">
       <h2 style="font-size:1.3rem">اكتب اسمك لاستلام وسامك وعلامتك</h2>
-      <p style="color:var(--muted);font-size:.9rem;margin-top:4px">وسام تكريمي مخصص + درجة الحلقة + ملاحظات المدرّس</p>
+      <p style="color:var(--muted);font-size:.9rem;margin-top:4px">وسام تكريمي مخصص + درجة الحلقة + ملاحظات وتوقيع المدرّس</p>
       <div class="search-row">
         <input type="text" id="nameInput" placeholder="مثال: أحمد محمد" autocomplete="off">
         <button class="btn btn-navy" id="searchBtn">عرض الوسام</button>
@@ -210,6 +272,40 @@ button,input,select,textarea{font-family:inherit}
     <div id="resultArea"></div>
   </section>
 
+  <section id="archiveView" class="hidden">
+    <div class="search-card" style="padding:18px">
+      <h2 style="font-size:1.2rem">📚 أرشيف أبحاث الطلاب</h2>
+      <p style="color:var(--muted);font-size:.88rem;margin-top:4px">عناوين الحلقات والملاحظات والروابط المرفقة</p>
+    </div>
+    <div class="archive-grid" id="archiveGrid"></div>
+  </section>
+
+  <section id="chatView" class="hidden">
+    <div class="chat-shell">
+      <div class="chat-head">
+        <div>
+          <h2 style="font-size:1.15rem">💬 مساعد الأبحاث التربوية</h2>
+          <small id="chatModeLabel" style="opacity:.85">وضع التوجيه المنهجي المحلي (جاهز للربط بـ Worker)</small>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="clearChatBtn" style="color:#0f172a">مسح المحادثة</button>
+      </div>
+      <div class="chat-context">
+        <label for="chatStudentSelect" style="font-weight:700">ربط بسياق طالب:</label>
+        <select id="chatStudentSelect"><option value="">بحث عام (بدون طالب محدد)</option></select>
+      </div>
+      <div class="chat-log" id="chatLog"></div>
+      <div class="chat-prompts">
+        <button type="button" class="chip cprompt" data-p="ساعدني في صياغة مشكلة البحث وأسئلته الفرعية">صياغة المشكلة</button>
+        <button type="button" class="chip cprompt" data-p="اقترح فرضيات وخطة مراجع أولية لبحثي">الفرضيات والمراجع</button>
+        <button type="button" class="chip cprompt" data-p="كيف أطور بحثي بناءً على ملاحظات المدرّس؟">تطوير حسب الملاحظة</button>
+      </div>
+      <form class="chat-form" id="chatForm">
+        <input type="text" id="chatInput" placeholder="اكتب سؤالك البحثي هنا..." required>
+        <button class="btn btn-navy" type="submit">إرسال</button>
+      </form>
+    </div>
+  </section>
+
   <section id="teacherView" class="panel hidden"></section>
   <footer class="footer-credit">إعداد: أ. محمد الموسى — مادة منهاج البحث</footer>
 </div>
@@ -217,7 +313,7 @@ button,input,select,textarea{font-family:inherit}
 <div class="qr-box" id="qrModal">
   <div class="qr-card">
     <h3>رمز الدخول السريع للطلاب</h3>
-    <p style="color:var(--muted);font-size:.84rem;margin-top:4px">امسح الرمز لفتح بوابة الأوسمة</p>
+    <p style="color:var(--muted);font-size:.84rem;margin-top:4px">امسح الرمز لفتح المنصة</p>
     <img id="qrImg" alt="QR Code">
     <button class="btn btn-navy btn-sm" style="width:100%" id="qrClose">إغلاق</button>
   </div>
@@ -231,8 +327,10 @@ import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "ht
 
 const CFG = {
   author: "أ. محمد الموسى",
+  signatureText: "محمد الموسى",
   maxScore: 20,
   pin: "123",
+  aiEndpoint: "", // ضع رابط Cloudflare Worker هنا لتفعيل الذكاء الحي
   quickNotes: [
     "وضوح مشكلة البحث وصياغتها",
     "تنوع المراجع وحداثتها",
@@ -251,10 +349,10 @@ const CFG = {
 };
 
 const SEED = [
-  { id:"1", name:"أحمد محمد", score:17, badge:"وسام الباحث المجتهد", note:"عرض منظم ومراجع حديثة، يُنصح بتدقيق صياغة الفرضية." },
-  { id:"2", name:"فاطمة علي", score:19, badge:"وسام التميز المنهجي", note:"متميزة جداً في إدارة النقاش والتحليل المنهجي." },
-  { id:"3", name:"عمر خالد",  score:15, badge:"", note:"فكرة جيدة وتحتاج إلى أمثلة ميدانية أوضح." },
-  { id:"4", name:"ليلى حسن",  score:20, badge:"وسام الصدارة البحثية", note:"أفضل حلقة بحث هذا الأسبوع من حيث العمق والالتزام." }
+  { id:"1", name:"أحمد محمد", score:17, badge:"وسام الباحث المجتهد", topic:"أثر التعلم الرقمي في تنمية التفكير الناقد", url:"", note:"عرض منظم ومراجع حديثة، يُنصح بتدقيق صياغة الفرضية." },
+  { id:"2", name:"فاطمة علي", score:19, badge:"وسام التميز المنهجي", topic:"أساليب التقويم التكويني في الصفوف الأساسية", url:"", note:"متميزة جداً في إدارة النقاش والتحليل المنهجي." },
+  { id:"3", name:"عمر خالد",  score:15, badge:"", topic:"دور الأنشطة الميدانية في مادة الجغرافيا", url:"", note:"فكرة جيدة وتحتاج إلى أمثلة ميدانية أوضح." },
+  { id:"4", name:"ليلى حسن",  score:20, badge:"وسام الصدارة البحثية", topic:"أخلاقيات البحث التربوي لدى طلبة المعلمين", url:"", note:"أفضل حلقة بحث هذا الأسبوع من حيث العمق والالتزام." }
 ];
 
 let students = structuredClone(SEED);
@@ -262,7 +360,9 @@ let seededOnce = false;
 let dirtyIds = new Set();
 let teacherFilter = { q:"", sort:"name", onlyEmpty:false };
 let unlocked = sessionStorage.getItem("msad_pin_ok") === "1";
+let chatHistory = JSON.parse(localStorage.getItem("msad_chat_v1") || "[]");
 
+function getSignatureImg(){ return localStorage.getItem("msad_sig_img") || ""; }
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function toast(msg){
   const el = document.getElementById("toast");
@@ -322,6 +422,54 @@ function renderChips(){
   ).join("");
 }
 
+function renderArchive(){
+  document.getElementById("archiveGrid").innerHTML = students.map(s => `
+    <article class="archive-card">
+      <div class="archive-meta"><strong>${esc(s.name)}</strong><span>${s.score}/${CFG.maxScore}</span></div>
+      <h4>${esc(s.topic || "عنوان البحث قيد الاعتماد")}</h4>
+      <p style="font-size:.88rem;color:var(--muted);line-height:1.6">${esc(s.note || "لا توجد ملاحظات مسجلة.")}</p>
+      ${s.url ? `<a class="archive-link" href="${esc(s.url)}" target="_blank" rel="noopener">فتح ملف البحث ↗</a>` : ""}
+    </article>`).join("");
+}
+
+function syncChatSelect(){
+  const sel = document.getElementById("chatStudentSelect");
+  const cur = sel.value;
+  sel.innerHTML = `<option value="">بحث عام (بدون طالب محدد)</option>` + students.map(s =>
+    `<option value="${esc(s.id)}">${esc(s.name)}${s.topic ? ` — ${esc(s.topic.slice(0,32))}` : ""}</option>`
+  ).join("");
+  if(cur) sel.value = cur;
+}
+
+function renderChat(){
+  const log = document.getElementById("chatLog");
+  if(!chatHistory.length){
+    log.innerHTML = `<div class="msg bot">أهلاً بك في مساعد الأبحاث التربوية بإشراف ${esc(CFG.author)}. اختر اسمك من الأعلى لربط الإجابة ببحثك وملاحظاتك، أو اطرح سؤالك المنهجي مباشرة.</div>`;
+    return;
+  }
+  log.innerHTML = chatHistory.map((m, idx) => {
+    const canSave = m.role === "model";
+    return `
+      <div class="msg ${m.role === "user" ? "user" : "bot"}">
+        <div>${esc(m.text)}</div>
+        ${canSave ? `<div class="msg-actions"><button type="button" class="btn btn-gold btn-sm save-note-btn" data-idx="${idx}">📌 حفظ في ملاحظة الطالب</button></div>` : ""}
+      </div>`;
+  }).join("");
+  log.scrollTop = log.scrollHeight;
+}
+
+function localResearchGuide(question, s){
+  const topic = s?.topic || "موضوع الحلقة الحالي";
+  const note = s?.note || "لا توجد ملاحظة مسجلة بعد";
+  return [
+    s ? `بالنسبة لبحث الطالب ${s.name} (${topic})، ووفق ملاحظة المدرّس (${note}):` : `توجيه منهجي سريع لـ (${question}):`,
+    "1. حدد المشكلة في جملة إشكالية قابلة للقياس والاختبار.",
+    "2. اربط الفرضيات أو الأسئلة الفرعية بمتغيرات واضحة ومحددة.",
+    "3. نوّع بين المصادر التربوية الأساسية والدراسات الحديثة مع توثيق دقيق.",
+    "4. ابدأ فوراً بمعالجة النقطة الأبرز في ملاحظة المدرّس قبل صياغة الخاتمة."
+  ].join("\n");
+}
+
 function findStudent(q){
   const t = q.trim().toLowerCase();
   if(!t) return null;
@@ -333,146 +481,97 @@ function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 4){
   const words = String(text || "").trim().split(/\s+/).filter(Boolean);
   if(!words.length) return;
   const lines = [];
-  let line = "";
-  let truncated = false;
-
+  let line = "", truncated = false;
   for(let i = 0; i < words.length; i++){
-    const word = words[i];
-    const test = line ? `${line} ${word}` : word;
-    if(ctx.measureText(test).width <= maxWidth || !line){
-      line = test;
-    } else {
-      lines.push(line);
-      line = word;
-      if(lines.length === maxLines){
-        truncated = i < words.length;
-        break;
-      }
-    }
+    const word = words[i], test = line ? `${line} ${word}` : word;
+    if(ctx.measureText(test).width <= maxWidth || !line){ line = test; }
+    else { lines.push(line); line = word; if(lines.length === maxLines){ truncated = true; break; } }
   }
   if(!truncated && line) lines.push(line);
   if(truncated){
-    const lastIdx = lines.length - 1;
-    while(ctx.measureText(lines[lastIdx] + "…").width > maxWidth && lines[lastIdx].length > 1){
-      lines[lastIdx] = lines[lastIdx].slice(0, -1);
-    }
-    lines[lastIdx] += "…";
+    const idx = lines.length - 1;
+    while(ctx.measureText(lines[idx] + "…").width > maxWidth && lines[idx].length > 1) lines[idx] = lines[idx].slice(0, -1);
+    lines[idx] += "…";
   }
-
   lines.forEach((l, i) => ctx.fillText(l, x, y + i * lineHeight));
 }
 
 function roundRectPath(ctx, x, y, w, h, r){
   ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
+  ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+
+function loadImage(src){
+  return new Promise(res => {
+    const img = new Image();
+    img.onload = () => res(img); img.onerror = () => res(null); img.src = src;
+  });
 }
 
 async function downloadMedalPNG(student, t, rank){
   if(document.fonts && document.fonts.ready) await document.fonts.ready;
-
   const canvas = document.createElement("canvas");
-  canvas.width = 1200;
-  canvas.height = 675;
+  canvas.width = 1200; canvas.height = 675;
   const ctx = canvas.getContext("2d");
 
   const bg = ctx.createLinearGradient(0, 0, 1200, 675);
-  bg.addColorStop(0, "#0f294a");
-  bg.addColorStop(1, "#1e3a8a");
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, 1200, 675);
+  bg.addColorStop(0, "#0f294a"); bg.addColorStop(1, "#1e3a8a");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, 1200, 675);
 
-  ctx.strokeStyle = "#f5c55a";
-  ctx.lineWidth = 5;
-  roundRectPath(ctx, 28, 28, 1144, 619, 28);
-  ctx.stroke();
+  ctx.strokeStyle = "#f5c55a"; ctx.lineWidth = 5;
+  roundRectPath(ctx, 28, 28, 1144, 619, 28); ctx.stroke();
 
   const cx = 235, cy = 335;
   ctx.fillStyle = "rgba(255,255,255,0.06)";
-  roundRectPath(ctx, 68, 115, 334, 445, 24);
-  ctx.fill();
+  roundRectPath(ctx, 68, 115, 334, 445, 24); ctx.fill();
 
   const medalGrad = ctx.createLinearGradient(cx - 120, cy - 120, cx + 120, cy + 120);
-  medalGrad.addColorStop(0, t.c1);
-  medalGrad.addColorStop(1, t.c2);
+  medalGrad.addColorStop(0, t.c1); medalGrad.addColorStop(1, t.c2);
+  ctx.fillStyle = medalGrad; ctx.beginPath(); ctx.arc(cx, cy - 25, 112, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#0f294a"; ctx.beginPath(); ctx.arc(cx, cy - 25, 92, 0, Math.PI * 2); ctx.fill();
 
-  ctx.fillStyle = medalGrad;
-  ctx.beginPath();
-  ctx.arc(cx, cy - 25, 112, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = "#0f294a";
-  ctx.beginPath();
-  ctx.arc(cx, cy - 25, 92, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "800 50px Cairo, sans-serif";
+  ctx.textAlign = "center"; ctx.fillStyle = "#ffffff"; ctx.font = "800 50px Cairo, sans-serif";
   ctx.fillText(`${student.score}/${CFG.maxScore}`, cx, cy - 12);
-
-  ctx.fillStyle = t.c1;
-  ctx.font = "700 26px Cairo, sans-serif";
+  ctx.fillStyle = t.c1; ctx.font = "700 26px Cairo, sans-serif";
   ctx.fillText(`المركز #${rank}`, cx, cy + 34);
-
-  ctx.fillStyle = "#f5c55a";
-  ctx.font = "800 28px Cairo, sans-serif";
+  ctx.fillStyle = "#f5c55a"; ctx.font = "800 28px Cairo, sans-serif";
   wrapCanvasText(ctx, student.badge || `وسام ${t.title}`, cx, cy + 142, 300, 36, 2);
 
-  const rightX = 1110;
-  const boxX = 440, boxY = 305, boxW = 690, boxH = 215;
-
+  const rightX = 1110, boxX = 440, boxY = 285, boxW = 690, boxH = 195;
   ctx.textAlign = "right";
-  ctx.fillStyle = "#f5c55a";
-  ctx.font = "700 25px Cairo, sans-serif";
-  ctx.fillText("معهد إعداد المعلمين بجرابلس — منهاج البحث", rightX, 105);
-
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "800 58px Cairo, sans-serif";
-  wrapCanvasText(ctx, student.name, rightX, 178, 670, 66, 1);
-
-  ctx.fillStyle = "#dbeafe";
-  ctx.font = "700 28px Cairo, sans-serif";
-  ctx.fillText(`التقدير: ${t.title} (${Math.round(t.pct)}%)`, rightX, 245);
+  ctx.fillStyle = "#f5c55a"; ctx.font = "700 25px Cairo, sans-serif";
+  ctx.fillText("معهد إعداد المعلمين بجرابلس — منهاج البحث", rightX, 98);
+  ctx.fillStyle = "#ffffff"; ctx.font = "800 56px Cairo, sans-serif";
+  wrapCanvasText(ctx, student.name, rightX, 168, 670, 64, 1);
+  ctx.fillStyle = "#dbeafe"; ctx.font = "700 26px Cairo, sans-serif";
+  wrapCanvasText(ctx, student.topic ? `البحث: ${student.topic}` : `التقدير: ${t.title} (${Math.round(t.pct)}%)`, rightX, 232, 670, 34, 1);
 
   ctx.fillStyle = "rgba(254, 243, 199, 0.14)";
-  roundRectPath(ctx, boxX, boxY, boxW, boxH, 20);
-  ctx.fill();
+  roundRectPath(ctx, boxX, boxY, boxW, boxH, 20); ctx.fill();
+  ctx.strokeStyle = "rgba(245, 197, 90, 0.55)"; ctx.lineWidth = 2;
+  roundRectPath(ctx, boxX, boxY, boxW, boxH, 20); ctx.stroke();
 
-  ctx.strokeStyle = "rgba(245, 197, 90, 0.55)";
-  ctx.lineWidth = 2;
-  roundRectPath(ctx, boxX, boxY, boxW, boxH, 20);
-  ctx.stroke();
+  ctx.fillStyle = "#f5c55a"; ctx.font = "800 23px Cairo, sans-serif";
+  ctx.fillText(`ملاحظات المدرّس (${CFG.author})`, rightX - 24, boxY + 44);
+  ctx.fillStyle = "#f8fafc"; ctx.font = "600 25px Cairo, sans-serif";
+  wrapCanvasText(ctx, student.note || "لا توجد ملاحظات مسجلة حالياً.", rightX - 24, boxY + 90, boxW - 48, 36, 3);
 
-  ctx.fillStyle = "#f5c55a";
-  ctx.font = "800 24px Cairo, sans-serif";
-  ctx.fillText(`ملاحظات المدرّس (${CFG.author})`, rightX - 24, boxY + 46);
+  ctx.fillStyle = "#f5c55a"; ctx.font = "700 24px Cairo, sans-serif";
+  ctx.fillText(`إعداد: ${CFG.author}`, rightX, 558);
 
-  ctx.fillStyle = "#f8fafc";
-  ctx.font = "600 26px Cairo, sans-serif";
-  wrapCanvasText(
-    ctx,
-    student.note || "لا توجد ملاحظات مسجلة حالياً.",
-    rightX - 24,
-    boxY + 94,
-    boxW - 48,
-    38,
-    3
-  );
-
-  ctx.fillStyle = "#cbd5e1";
-  ctx.font = "600 22px Cairo, sans-serif";
-  ctx.fillText(`إعداد: ${CFG.author} — مادة منهاج البحث`, rightX, 595);
+  const sigImg = getSignatureImg();
+  if(sigImg){
+    const img = await loadImage(sigImg);
+    if(img) ctx.drawImage(img, rightX - 220, 512, 180, 66);
+  } else {
+    ctx.fillStyle = "#ffffff"; ctx.font = "700 44px 'Aref Ruqaa', serif";
+    ctx.fillText(CFG.signatureText, rightX - 230, 562);
+  }
 
   const a = document.createElement("a");
-  a.download = `وسام-${student.name}.png`;
-  a.href = canvas.toDataURL("image/png");
-  a.click();
-  toast("تم حفظ صورة الوسام بشكل مرتب");
+  a.download = `وسام-${student.name}.png`; a.href = canvas.toDataURL("image/png"); a.click();
+  toast("تم حفظ صورة الوسام مع التوقيع");
 }
 
 function renderResult(query){
@@ -484,13 +583,14 @@ function renderResult(query){
   const rank = 1 + students.filter(x => x.score > s.score).length;
   const avg = students.length ? (students.reduce((sum,x) => sum + x.score, 0) / students.length).toFixed(1) : 0;
   const t = tier(s.score);
+  const sigImg = getSignatureImg();
 
   area.innerHTML = `
     <article class="result-card">
       <div class="card-hero">
         <div>
           <h2 style="font-size:1.35rem">${esc(s.name)}</h2>
-          <small style="opacity:.82">وسام وتقييم حلقة البحث • إعداد: ${esc(CFG.author)}</small>
+          <small style="opacity:.86">${s.topic ? esc(s.topic) + " • " : ""}إعداد: ${esc(CFG.author)}</small>
         </div>
         <span style="background:rgba(255,255,255,.15);padding:6px 14px;border-radius:999px;font-weight:800">${t.title} (${Math.round(t.pct)}%)</span>
       </div>
@@ -505,6 +605,10 @@ function renderResult(query){
           <div class="note-box">
             <div class="note-title">📝 ملاحظات المدرّس (${esc(CFG.author)})</div>
             <p>${s.note ? esc(s.note) : "لا توجد ملاحظات مسجلة حالياً."}</p>
+          </div>
+          <div class="sig-box">
+            <div><strong style="font-size:.9rem">${esc(CFG.author)}</strong><div style="font-size:.78rem;color:var(--muted)">توقيع واعتماد حلقة البحث</div></div>
+            ${sigImg ? `<img class="sig-img" src="${sigImg}" alt="التوقيع">` : `<div class="sig-script">${esc(CFG.signatureText)}</div>`}
           </div>
         </div>
       </div>
@@ -524,10 +628,10 @@ function renderResult(query){
 }
 
 function exportCSV(){
-  const head = ["الاسم","الدرجة","الوسام","الملاحظات"].join(",");
-  const rows = students.map(s => [`"${s.name}"`, s.score, `"${s.badge||""}"`, `"${(s.note||"").replace(/"/g,'""')}"`].join(","));
+  const head = ["الاسم","الدرجة","الوسام","عنوان البحث","رابط البحث","الملاحظات"].join(",");
+  const rows = students.map(s => [`"${s.name}"`, s.score, `"${s.badge||""}"`, `"${(s.topic||"").replace(/"/g,'""')}"`, `"${s.url||""}"`, `"${(s.note||"").replace(/"/g,'""')}"`].join(","));
   const blob = new Blob(["\uFEFF" + [head, ...rows].join("\n")], { type:"text/csv;charset=utf-8;" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "halqat-medals.csv"; a.click();
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "research-medals.csv"; a.click();
   toast("تم تصدير ملف CSV");
 }
 
@@ -547,31 +651,38 @@ function renderTeacher(){
     document.getElementById("loginForm").addEventListener("submit", e => {
       e.preventDefault();
       if(document.getElementById("pinIn").value.trim() === CFG.pin){
-        unlocked = true;
-        sessionStorage.setItem("msad_pin_ok", "1");
-        renderTeacher();
-        toast("تم الدخول");
-      } else {
-        document.getElementById("err").textContent = "الرمز غير صحيح";
-      }
+        unlocked = true; sessionStorage.setItem("msad_pin_ok", "1"); renderTeacher(); toast("تم الدخول");
+      } else { document.getElementById("err").textContent = "الرمز غير صحيح"; }
     });
     return;
   }
 
   let list = [...students];
-  if(teacherFilter.q) list = list.filter(s => s.name.toLowerCase().includes(teacherFilter.q.toLowerCase()));
+  if(teacherFilter.q) list = list.filter(s => s.name.toLowerCase().includes(teacherFilter.q.toLowerCase()) || (s.topic||"").toLowerCase().includes(teacherFilter.q.toLowerCase()));
   if(teacherFilter.onlyEmpty) list = list.filter(s => !(s.note || "").trim());
   if(teacherFilter.sort === "high") list.sort((a,b) => b.score - a.score);
   else if(teacherFilter.sort === "low") list.sort((a,b) => a.score - b.score);
   else list.sort((a,b) => String(a.name).localeCompare(String(b.name), "ar"));
 
+  const sigImg = getSignatureImg();
   view.innerHTML = `
     <div class="toolbar">
-      <h3>إدارة الطلاب والأوسمة (${students.length}) ${dirtyIds.size ? `<span style="color:var(--gold);font-size:.85rem">• ${dirtyIds.size} غير محفوظ</span>` : ""}</h3>
+      <h3>إدارة الأبحاث والأوسمة (${students.length}) ${dirtyIds.size ? `<span style="color:var(--gold);font-size:.85rem">• ${dirtyIds.size} غير محفوظ</span>` : ""}</h3>
       <div class="actions">
         <button class="btn btn-ghost btn-sm" id="csvBtn">📊 CSV</button>
         <button class="btn btn-ghost btn-sm" id="seedBtn">🌱 افتراضي</button>
         <button class="btn btn-danger btn-sm" id="outBtn">خروج</button>
+      </div>
+    </div>
+    <div class="sig-panel">
+      <div>
+        <strong style="font-size:.9rem">توقيعك على الصور والبطاقات</strong>
+        <div style="font-size:.78rem;color:var(--muted)">يمكنك رفع صورة توقيع شفافة أو الإبقاء على الخط التلقائي</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        ${sigImg ? `<img class="sig-img" src="${sigImg}" alt="التوقيع">` : `<span class="sig-script">${esc(CFG.signatureText)}</span>`}
+        <label class="btn btn-ghost btn-sm" style="cursor:pointer">رفع توقيع <input type="file" id="sigFile" accept="image/*" hidden></label>
+        ${sigImg ? `<button class="btn btn-ghost btn-sm" id="sigReset">إزالة</button>` : ""}
       </div>
     </div>
     <div class="add-row">
@@ -579,7 +690,7 @@ function renderTeacher(){
       <button class="btn btn-gold btn-sm" id="addBtn">➕ إضافة</button>
     </div>
     <div class="filters-bar">
-      <input type="text" id="tSearch" value="${esc(teacherFilter.q)}" placeholder="🔍 ابحث بالاسم...">
+      <input type="text" id="tSearch" value="${esc(teacherFilter.q)}" placeholder="🔍 ابحث بالاسم أو عنوان البحث...">
       <select id="tSort">
         <option value="name" ${teacherFilter.sort==="name"?"selected":""}>ترتيب أبجدي</option>
         <option value="high" ${teacherFilter.sort==="high"?"selected":""}>الأعلى درجة</option>
@@ -596,6 +707,10 @@ function renderTeacher(){
       <input type="text" class="bdg" value="${esc(s.badge || "")}" placeholder="عنوان الوسام">
       <div class="note-col">
         <textarea class="nt" placeholder="ملاحظة للطالب...">${esc(s.note || "")}</textarea>
+        <div class="extra-fields">
+          <input type="text" class="tp" value="${esc(s.topic || "")}" placeholder="عنوان البحث">
+          <input type="url" class="url" value="${esc(s.url || "")}" placeholder="رابط ملف البحث (اختياري)">
+        </div>
         <div class="quick-notes">${CFG.quickNotes.map(q => `<button type="button" class="qnote" data-q="${esc(q)}">+ ${esc(q)}</button>`).join("")}</div>
       </div>
       <div style="display:flex;gap:6px">
@@ -605,12 +720,9 @@ function renderTeacher(){
     </div>`).join("") || `<div class="empty">لا توجد نتائج مطابقة</div>`;
 
   view.querySelectorAll(".edit-row").forEach(row => {
-    const id = row.dataset.id;
-    const s = students.find(x => String(x.id) === id);
+    const id = row.dataset.id, s = students.find(x => String(x.id) === id);
     const markDirty = () => { dirtyIds.add(id); row.classList.add("dirty"); };
-    row.querySelector(".sc").addEventListener("input", markDirty);
-    row.querySelector(".bdg").addEventListener("input", markDirty);
-    row.querySelector(".nt").addEventListener("input", markDirty);
+    [".sc",".bdg",".nt",".tp",".url"].forEach(sel => row.querySelector(sel).addEventListener("input", markDirty));
     row.querySelectorAll(".qnote").forEach(btn => btn.addEventListener("click", () => {
       const nt = row.querySelector(".nt");
       nt.value = nt.value ? `${nt.value} — ${btn.dataset.q}` : btn.dataset.q;
@@ -620,25 +732,27 @@ function renderTeacher(){
       const score = Math.max(0, Math.min(CFG.maxScore, parseFloat(row.querySelector(".sc").value) || 0));
       const badge = row.querySelector(".bdg").value.trim();
       const note = row.querySelector(".nt").value.trim();
+      const topic = row.querySelector(".tp").value.trim();
+      const url = row.querySelector(".url").value.trim();
       try{
-        await setDoc(doc(db, "students", id), { name: s.name, score, badge, note }, { merge: true });
-        dirtyIds.delete(id);
-        row.classList.remove("dirty");
-        toast(`تم حفظ ${s.name}`);
-      } catch(err){
-        showDbError(err, "فشل الحفظ");
-      }
+        await setDoc(doc(db, "students", id), { name:s.name, score, badge, note, topic, url }, { merge:true });
+        dirtyIds.delete(id); row.classList.remove("dirty"); toast(`تم حفظ ${s.name}`);
+      } catch(err){ showDbError(err, "فشل الحفظ"); }
     });
     row.querySelector(".del").addEventListener("click", async () => {
-      try{
-        await deleteDoc(doc(db, "students", id));
-        dirtyIds.delete(id);
-        toast("تم الحذف");
-      } catch(err){
-        showDbError(err, "فشل الحذف");
-      }
+      try{ await deleteDoc(doc(db, "students", id)); dirtyIds.delete(id); toast("تم الحذف"); }
+      catch(err){ showDbError(err, "فشل الحذف"); }
     });
   });
+
+  document.getElementById("sigFile").addEventListener("change", e => {
+    const f = e.target.files && e.target.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = () => { localStorage.setItem("msad_sig_img", r.result); renderTeacher(); toast("تم حفظ صورة التوقيع"); };
+    r.readAsDataURL(f);
+  });
+  const sigReset = document.getElementById("sigReset");
+  if(sigReset) sigReset.addEventListener("click", () => { localStorage.removeItem("msad_sig_img"); renderTeacher(); toast("تمت إزالة التوقيع"); });
 
   document.getElementById("tSearch").addEventListener("input", e => { teacherFilter.q = e.target.value; renderTeacher(); });
   document.getElementById("tSort").addEventListener("change", e => { teacherFilter.sort = e.target.value; renderTeacher(); });
@@ -646,38 +760,30 @@ function renderTeacher(){
   document.getElementById("csvBtn").addEventListener("click", exportCSV);
   document.getElementById("seedBtn").addEventListener("click", async () => {
     try{
-      for(const s of SEED) await setDoc(doc(db, "students", s.id), { name:s.name, score:s.score, badge:s.badge, note:s.note }, { merge:true });
+      for(const s of SEED) await setDoc(doc(db, "students", s.id), s, { merge:true });
       toast("تمت تعبئة الأسماء الافتراضية");
-    } catch(err){
-      showDbError(err, "فشل التعبئة");
-    }
+    } catch(err){ showDbError(err, "فشل التعبئة"); }
   });
   document.getElementById("addBtn").addEventListener("click", async () => {
-    const inp = document.getElementById("newName");
-    const name = inp.value.trim(); if(!name) return inp.focus();
+    const inp = document.getElementById("newName"), name = inp.value.trim(); if(!name) return inp.focus();
     const id = String(Date.now());
-    try{
-      await setDoc(doc(db, "students", id), { name, score:0, badge:"", note:"" });
-      inp.value = ""; toast(`تمت إضافة ${name}`);
-    } catch(err){
-      showDbError(err, "فشل الإضافة");
-    }
+    try{ await setDoc(doc(db, "students", id), { name, score:0, badge:"", topic:"", url:"", note:"" }); inp.value = ""; toast(`تمت إضافة ${name}`); }
+    catch(err){ showDbError(err, "فشل الإضافة"); }
   });
-  document.getElementById("outBtn").addEventListener("click", () => {
-    unlocked = false; sessionStorage.removeItem("msad_pin_ok"); renderTeacher();
-  });
+  document.getElementById("outBtn").addEventListener("click", () => { unlocked = false; sessionStorage.removeItem("msad_pin_ok"); renderTeacher(); });
 }
 
 const app = initializeApp(CFG.firebase);
 const db = getFirestore(app);
 document.getElementById("syncStatus").textContent = "متصل بـ Firebase • إعداد: " + CFG.author;
+if(CFG.aiEndpoint) document.getElementById("chatModeLabel").textContent = "مرتبط بالذكاء الاصطناعي عبر Worker";
 
 onSnapshot(collection(db, "students"), snap => {
   const list = snap.docs.map(d => ({ id:d.id, ...d.data() }));
   if(list.length) students = list.sort((a,b) => String(a.name).localeCompare(String(b.name), "ar"));
   else if(!seededOnce){ seededOnce = true; students = structuredClone(SEED); }
   document.getElementById("lastUpdateText").textContent = "آخر تحديث: " + new Date().toLocaleTimeString("ar-SY", { hour:"2-digit", minute:"2-digit" });
-  renderHonor(); renderChips();
+  renderHonor(); renderChips(); renderArchive(); syncChatSelect();
   if(!document.getElementById("teacherView").classList.contains("hidden")) renderTeacher();
   if(document.getElementById("nameInput").value.trim()) renderResult();
 }, err => {
@@ -685,20 +791,93 @@ onSnapshot(collection(db, "students"), snap => {
   showDbError(err, "تعذر قراءة قاعدة البيانات");
 });
 
-window.addEventListener("beforeunload", e => {
-  if(dirtyIds.size){ e.preventDefault(); e.returnValue = ""; }
+window.addEventListener("beforeunload", e => { if(dirtyIds.size){ e.preventDefault(); e.returnValue = ""; } });
+
+const tabs = {
+  student: [document.getElementById("tabStudent"), document.getElementById("studentView")],
+  archive: [document.getElementById("tabArchive"), document.getElementById("archiveView")],
+  chat:    [document.getElementById("tabChat"),    document.getElementById("chatView")],
+  teacher: [document.getElementById("tabTeacher"), document.getElementById("teacherView")]
+};
+function switchTab(name){
+  Object.entries(tabs).forEach(([k,[btn,sec]]) => {
+    const active = k === name;
+    btn.classList.toggle("active", active); sec.classList.toggle("hidden", !active);
+  });
+  if(name === "archive") renderArchive();
+  if(name === "chat"){ syncChatSelect(); renderChat(); }
+  if(name === "teacher") renderTeacher();
+}
+tabs.student[0].addEventListener("click", () => switchTab("student"));
+tabs.archive[0].addEventListener("click", () => switchTab("archive"));
+tabs.chat[0].addEventListener("click", () => switchTab("chat"));
+tabs.teacher[0].addEventListener("click", () => switchTab("teacher"));
+
+document.getElementById("chatForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const inp = document.getElementById("chatInput"), prompt = inp.value.trim();
+  if(!prompt) return;
+  inp.value = "";
+  const sId = document.getElementById("chatStudentSelect").value;
+  const student = students.find(x => String(x.id) === sId) || null;
+  chatHistory.push({ role:"user", text:prompt });
+  localStorage.setItem("msad_chat_v1", JSON.stringify(chatHistory.slice(-24)));
+  renderChat();
+
+  let reply = "";
+  if(CFG.aiEndpoint){
+    try{
+      const r = await fetch(CFG.aiEndpoint, {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body:JSON.stringify({
+          prompt,
+          studentContext: student ? { name:student.name, score:student.score, topic:student.topic, note:student.note } : null,
+          history: chatHistory.slice(-8).map(m => ({ role:m.role === "user" ? "user" : "model", parts:[{ text:m.text }] }))
+        })
+      });
+      const data = await r.json();
+      reply = data.reply || localResearchGuide(prompt, student);
+    } catch {
+      reply = localResearchGuide(prompt, student);
+    }
+  } else {
+    reply = localResearchGuide(prompt, student);
+  }
+
+  chatHistory.push({ role:"model", text:reply });
+  localStorage.setItem("msad_chat_v1", JSON.stringify(chatHistory.slice(-24)));
+  renderChat();
 });
 
-const tabStudent = document.getElementById("tabStudent"), tabTeacher = document.getElementById("tabTeacher");
-tabStudent.addEventListener("click", () => {
-  tabStudent.classList.add("active"); tabTeacher.classList.remove("active");
-  document.getElementById("studentView").classList.remove("hidden"); document.getElementById("teacherView").classList.add("hidden");
+document.getElementById("chatLog").addEventListener("click", async e => {
+  const btn = e.target.closest(".save-note-btn");
+  if(!btn) return;
+  const sId = document.getElementById("chatStudentSelect").value;
+  if(!sId) return toast("اختر طالباً من القائمة أولاً");
+  const student = students.find(x => String(x.id) === sId);
+  const msg = chatHistory[Number(btn.dataset.idx)];
+  if(!student || !msg) return;
+
+  const snippet = msg.text.replace(/\s+/g, " ").trim().slice(0, 220);
+  const nextNote = student.note ? `${student.note} — ${snippet}` : snippet;
+  try{
+    await setDoc(doc(db, "students", student.id), { note: nextNote }, { merge: true });
+    student.note = nextNote;
+    toast(`تم حفظ التوجيه في ملاحظة ${student.name}`);
+  } catch(err){
+    showDbError(err, "تعذر الحفظ في Firestore");
+  }
 });
-tabTeacher.addEventListener("click", () => {
-  tabTeacher.classList.add("active"); tabStudent.classList.remove("active");
-  document.getElementById("teacherView").classList.remove("hidden"); document.getElementById("studentView").classList.add("hidden");
-  renderTeacher();
+
+document.querySelectorAll(".cprompt").forEach(btn => btn.addEventListener("click", () => {
+  document.getElementById("chatInput").value = btn.dataset.p;
+  document.getElementById("chatForm").requestSubmit();
+}));
+document.getElementById("clearChatBtn").addEventListener("click", () => {
+  chatHistory = []; localStorage.removeItem("msad_chat_v1"); renderChat(); toast("تم مسح المحادثة");
 });
+
 document.getElementById("searchBtn").addEventListener("click", () => renderResult());
 document.getElementById("nameInput").addEventListener("keydown", e => { if(e.key==="Enter") renderResult(); });
 document.getElementById("quickChips").addEventListener("click", e => {
@@ -708,8 +887,7 @@ document.getElementById("quickChips").addEventListener("click", e => {
 
 const qrModal = document.getElementById("qrModal");
 document.getElementById("qrBtn").addEventListener("click", () => {
-  const url = encodeURIComponent(window.location.href);
-  document.getElementById("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${url}`;
+  document.getElementById("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(window.location.href)}`;
   qrModal.classList.add("open");
 });
 document.getElementById("qrClose").addEventListener("click", () => qrModal.classList.remove("open"));
@@ -720,7 +898,7 @@ const setTheme = t => { document.documentElement.dataset.theme = t; themeBtn.tex
 setTheme(localStorage.getItem("medals_theme") || "light");
 themeBtn.addEventListener("click", () => setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
 
-renderHonor(); renderChips();
+renderHonor(); renderChips(); renderArchive(); syncChatSelect(); renderChat();
 </script>
 </body>
 </html>
