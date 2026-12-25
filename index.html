@@ -285,7 +285,7 @@ button,input,select,textarea{font-family:inherit}
       <div class="chat-head">
         <div>
           <h2 style="font-size:1.15rem">💬 مساعد الأبحاث التربوية</h2>
-          <small id="chatModeLabel" style="opacity:.85">وضع التوجيه المنهجي المحلي (جاهز للربط بـ Worker)</small>
+          <small id="chatModeLabel" style="opacity:.85">وضع التوجيه المنهجي المحلي</small>
         </div>
         <button class="btn btn-ghost btn-sm" id="clearChatBtn" style="color:#0f172a">مسح المحادثة</button>
       </div>
@@ -330,7 +330,7 @@ const CFG = {
   signatureText: "محمد الموسى",
   maxScore: 20,
   pin: "123",
-  aiEndpoint: "", // ضع رابط Cloudflare Worker هنا لتفعيل الذكاء الحي
+  geminiKey: "AQ.Ab8RN6JySyUvE_1LXbr-o1ea0fRYAQU6tkl9EOBI06T5GOHZSQ",
   quickNotes: [
     "وضوح مشكلة البحث وصياغتها",
     "تنوع المراجع وحداثتها",
@@ -776,7 +776,7 @@ function renderTeacher(){
 const app = initializeApp(CFG.firebase);
 const db = getFirestore(app);
 document.getElementById("syncStatus").textContent = "متصل بـ Firebase • إعداد: " + CFG.author;
-if(CFG.aiEndpoint) document.getElementById("chatModeLabel").textContent = "مرتبط بالذكاء الاصطناعي عبر Worker";
+if(CFG.geminiKey) document.getElementById("chatModeLabel").textContent = "مرتبط مباشرة بـ Gemini";
 
 onSnapshot(collection(db, "students"), snap => {
   const list = snap.docs.map(d => ({ id:d.id, ...d.data() }));
@@ -825,20 +825,33 @@ document.getElementById("chatForm").addEventListener("submit", async e => {
   renderChat();
 
   let reply = "";
-  if(CFG.aiEndpoint){
+  if(CFG.geminiKey){
     try{
-      const r = await fetch(CFG.aiEndpoint, {
-        method:"POST",
-        headers:{ "Content-Type":"application/json" },
-        body:JSON.stringify({
-          prompt,
-          studentContext: student ? { name:student.name, score:student.score, topic:student.topic, note:student.note } : null,
-          history: chatHistory.slice(-8).map(m => ({ role:m.role === "user" ? "user" : "model", parts:[{ text:m.text }] }))
-        })
-      });
+      const systemInstruction =
+        "أنت مساعد أكاديمي متخصص في منهاج البحث التربوي بمعهد إعداد المعلمين بجرابلس، بإشراف أ. محمد الموسى. " +
+        "أجب بالعربية الفصحى الميسّرة، بدقة ومنهجية، ووجّه الطالب لتحسين مشكلة البحث والفرضيات والمراجع بناءً على سياقه إن وُجد: " +
+        JSON.stringify(student ? { name:student.name, score:student.score, topic:student.topic, note:student.note } : null);
+
+      const contents = chatHistory.slice(-8).map(m => ({
+        role: m.role === "user" ? "user" : "model",
+        parts: [{ text: m.text }]
+      }));
+
+      const r = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(CFG.geminiKey)}`,
+        {
+          method:"POST",
+          headers:{ "Content-Type":"application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents
+          })
+        }
+      );
       const data = await r.json();
-      reply = data.reply || localResearchGuide(prompt, student);
-    } catch {
+      reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || localResearchGuide(prompt, student);
+    } catch(err){
+      console.error(err);
       reply = localResearchGuide(prompt, student);
     }
   } else {
