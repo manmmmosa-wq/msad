@@ -3,309 +3,168 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>منصة الأبحاث وأوسمة الحلقات | إعداد أ. محمد الموسى</title>
+<title>مساعد البحث العلمي — معهد إعداد المعلمين جرابلس</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f6fb;--surface:#fff;--surface-2:#f8fafc;--text:#0f172a;--muted:#64748b;
-  --border:#e2e8f0;--navy:#0f294a;--gold:#c8962e;--gold-soft:#fef3c7;
-  --ok:#059669;--bad:#dc2626;--radius:18px;--shadow:0 10px 28px rgba(15,41,74,.07);
+  --canvas:#f4f7fc;--surface:#fff;--surface-2:#f8fafd;--surface-3:#edf2fa;
+  --ink:#0a1322;--ink-2:#2c3a52;--muted:#64748b;--line:#e3eaf5;--line-2:#cfdaeb;
+  --brand:#2563eb;--brand-2:#1d4ed8;--brand-soft:#dbeafe;--accent:#0d9488;
+  --gold:#b45309;--gold-soft:#fef3c7;--ok:#059669;--danger:#dc2626;
+  --r-xl:22px;--r-lg:16px;--r-md:12px;
+  --sh-1:0 2px 10px rgba(10,19,34,.05);--sh-2:0 14px 36px rgba(10,19,34,.10);
 }
 [data-theme="dark"]{
-  --bg:#0b1220;--surface:#131f33;--surface-2:#1a2942;--text:#f1f5f9;--muted:#94a3b8;
-  --border:#263754;--navy:#3b82f6;--gold:#f5c55a;--gold-soft:rgba(245,197,90,.14);
-  --shadow:0 12px 32px rgba(0,0,0,.35);
+  --canvas:#060a12;--surface:#0d1523;--surface-2:#111b2c;--surface-3:#182339;
+  --ink:#eaf0fc;--ink-2:#c4d0e6;--muted:#8b9cba;--line:#1d2a42;--line-2:#2b3b59;
+  --brand:#60a5fa;--brand-2:#3b82f6;--brand-soft:#152a4d;--accent:#2dd4bf;
+  --gold:#fbbf24;--gold-soft:#3a2a06;--ok:#34d399;--danger:#f87171;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:20px 14px 64px;transition:.25s}
-button,input,select,textarea{font-family:inherit}
-.wrap{max-width:1080px;margin:0 auto}
-
-.top{
-  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-  padding:14px 20px;box-shadow:var(--shadow);margin-bottom:14px;
-}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--canvas);color:var(--ink);line-height:1.85;padding-bottom:70px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+.app-header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--canvas) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1160px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px}
-.mark{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#0f294a,#1e3a8a);color:#f5c55a;font-weight:800;font-size:1.25rem}
-.brand h1{font-size:1.1rem;font-weight:800;line-height:1.3}
-.brand p{font-size:.78rem;color:var(--muted)}
-.top-tools{display:flex;gap:8px;align-items:center}
+.brand-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;display:grid;place-items:center;font-weight:900}
+.cloud-pill{font-size:.75rem;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);display:inline-flex;align-items:center;gap:6px}
+.cloud-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.tabs-bar{max-width:1160px;margin:18px auto 0;padding:0 18px}
+.tabs{display:inline-flex;gap:5px;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow-x:auto;max-width:100%}
+.tab{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:.86rem;padding:9px 16px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.tab.active{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:22px 24px;margin-top:18px;box-shadow:var(--sh-1)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}}
+input,select,textarea{width:100%;padding:11px 14px;border:1.5px solid var(--line-2);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink);font-family:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);background:var(--surface)}
+.btn{border:0;border-radius:var(--r-md);padding:10px 18px;font-weight:800;font-size:.86rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff}
+.btn-ok{background:var(--ok);color:#fff}
+.btn-outline{background:var(--surface);color:var(--ink-2);border:1.5px solid var(--line-2)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-sm{padding:7px 13px;font-size:.8rem;border-radius:9px}
 
-.nav-bar{
-  display:flex;gap:6px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);
-  border-radius:16px;padding:6px;box-shadow:var(--shadow);margin-bottom:18px;
-}
-.nav-tab{
-  flex:1 1 140px;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:.88rem;
-  padding:10px 12px;border-radius:12px;cursor:pointer;transition:.2s;white-space:nowrap;
-}
-.nav-tab.active{background:linear-gradient(135deg,#0f294a,#1e3a8a);color:#fff}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:14px}
+.topic-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sh-1)}
+.topic-card.selected{border-color:var(--ok);box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 25%,transparent)}
+.tag{display:inline-flex;align-self:flex-start;padding:3px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-size:.74rem;font-weight:800}
 
-.btn{
-  border:1.5px solid transparent;border-radius:11px;padding:9px 14px;font-weight:700;font-size:.85rem;
-  cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px;
-}
-.btn-navy{background:linear-gradient(135deg,#0f294a,#1e3a8a);color:#fff}
-.btn-gold{background:linear-gradient(135deg,#c8962e,#eab308);color:#0f172a}
-.btn-ghost{background:var(--surface-2);border-color:var(--border);color:var(--text)}
-.btn-danger{background:var(--bad);color:#fff}
-.btn-sm{padding:6px 11px;font-size:.8rem;border-radius:9px}
+/* الصفحة التفصيلية للبحث */
+.detail-page{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--sh-2);overflow:hidden;margin-top:18px}
+.detail-hero{background:linear-gradient(135deg,#0f294a,#1d4ed8);color:#fff;padding:28px 26px}
+.detail-hero h2{font-family:'Noto Naskh Arabic','Cairo',serif;font-size:1.55rem;line-height:1.65;margin:10px 0}
+.detail-toolbar{display:flex;gap:8px;flex-wrap:wrap;padding:12px 22px;background:var(--surface-2);border-bottom:1px solid var(--line);position:sticky;top:66px;z-index:20}
+.detail-subtabs{display:flex;gap:8px;padding:14px 22px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.subtab{border:0;background:transparent;color:var(--muted);font-weight:800;padding:10px 16px;border-bottom:3px solid transparent;cursor:pointer}
+.subtab.active{color:var(--brand);border-bottom-color:var(--brand)}
+.detail-body{padding:24px 26px;display:grid;gap:16px}
+.info-box{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px}
+.info-box h3{font-size:1rem;font-weight:900;color:var(--brand);margin-bottom:8px}
+.info-list{padding-inline-start:20px;display:grid;gap:6px;font-size:.93rem}
+.sample-quote{margin-top:10px;background:var(--surface);border-inline-start:4px solid var(--accent);padding:12px 14px;border-radius:10px;font-family:'Noto Naskh Arabic','Cairo',serif;font-size:.95rem}
+.step-grid{display:grid;gap:12px}
+.step-item{border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;background:var(--surface-2)}
+.step-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.badge-time{font-size:.75rem;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold)}
 
-.honor-strip,.search-card,.topics-bar,.panel,.chat-shell{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-  box-shadow:var(--shadow);margin-bottom:18px;
-}
-.honor-strip,.topics-bar,.panel{padding:20px}
-.honor-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.honor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.honor-item{
-  background:var(--surface-2);border:1px solid var(--border);border-radius:14px;
-  padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;
-}
-.honor-item:hover{border-color:var(--gold)}
-.honor-item small{display:block;color:var(--muted);font-size:.78rem}
-.honor-rank{font-size:1.2rem;font-weight:800;color:var(--gold)}
-
-.search-card{padding:24px;text-align:center}
-.search-row{display:flex;gap:10px;max-width:560px;margin:14px auto 0}
-.search-row input{flex:1;padding:12px 15px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font-size:.98rem;outline:none}
-.chips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-.chip{padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:.8rem;font-weight:600;cursor:pointer}
-.chip:hover,.chip.active{border-color:var(--gold);background:var(--gold-soft)}
-
-.result-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
-.card-hero{background:linear-gradient(135deg,#0f294a,#1e3a8a);color:#fff;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.card-body{padding:24px;display:grid;grid-template-columns:210px 1fr;gap:24px;align-items:center}
-.medal-stage{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:18px;padding:16px 10px}
-.medal-svg{width:160px;height:auto}
-.metrics{display:grid;gap:12px}
-.meter-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mini-stat{background:var(--surface-2);border:1px solid var(--border);border-radius:13px;padding:12px 14px}
-.mini-stat span{display:block;font-size:.76rem;color:var(--muted)}
-.mini-stat strong{font-size:1.2rem;color:var(--navy)}
-[data-theme="dark"] .mini-stat strong{color:var(--gold)}
-.bar{height:10px;border-radius:999px;background:var(--border);overflow:hidden}
-.bar>i{display:block;height:100%;border-radius:999px}
-.note-box{background:var(--gold-soft);border-inline-start:4px solid var(--gold);border-radius:13px;padding:14px 16px}
-.sig-box{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface-2);border:1px dashed var(--border);border-radius:13px;padding:11px 14px}
-.sig-script{font-family:'Aref Ruqaa',serif;font-size:1.4rem;color:var(--navy)}
-[data-theme="dark"] .sig-script{color:var(--gold)}
-.sig-img{max-height:50px;object-fit:contain}
-.card-foot{padding:0 24px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-
-.student-session{
-  display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center;
-  background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px;margin:12px 0;
-}
-.student-session input{padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
-.picked-banner{
-  display:none;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
-  background:rgba(5,150,105,.1);border:1px solid rgba(5,150,105,.35);border-radius:12px;padding:10px 14px;font-size:.88rem;
-}
-.picked-banner.show{display:flex}
-.topics-filters{display:grid;grid-template-columns:1fr 220px auto;gap:10px;margin-top:10px}
-.topics-filters input,.topics-filters select{padding:10px 12px;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)}
-
-.topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.topic-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
-.topic-card.selected{border-color:var(--ok);box-shadow:0 0 0 2px rgba(5,150,105,.18)}
-.topic-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.topic-num{font-weight:800;font-size:.8rem;color:var(--muted)}
-.topic-tag{padding:2px 10px;border-radius:999px;background:var(--gold-soft);color:#92400e;font-size:.74rem;font-weight:800}
-[data-theme="dark"] .topic-tag{color:var(--gold)}
-.topic-card h4{font-size:.96rem;font-weight:800;line-height:1.55}
-.topic-card p{font-size:.83rem;color:var(--muted);line-height:1.6}
-.topic-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;border-top:1px dashed var(--border)}
-
-.topics-list{display:grid;gap:8px}
-.topic-row{
-  background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:12px 16px;
-  display:grid;grid-template-columns:52px 1fr 150px 110px;gap:12px;align-items:center;
-}
-.topic-row.selected{border-color:var(--ok)}
-
-.archive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
-.archive-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;display:grid;gap:8px;box-shadow:var(--shadow)}
-.archive-meta{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted)}
-.archive-link{color:var(--navy);font-weight:700;font-size:.84rem;text-decoration:none}
-[data-theme="dark"] .archive-link{color:var(--gold)}
-
-.chat-shell{overflow:hidden}
-.chat-head{padding:15px 20px;background:linear-gradient(135deg,#0f294a,#1e3a8a);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.chat-context{padding:11px 20px;background:var(--surface-2);border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.85rem}
-.chat-context select{padding:7px 11px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
-.chat-log{padding:18px;min-height:300px;max-height:450px;overflow-y:auto;display:grid;gap:10px}
-.msg{max-width:85%;padding:12px 15px;border-radius:15px;line-height:1.7;font-size:.92rem;white-space:pre-wrap}
-.msg.user{justify-self:start;background:var(--navy);color:#fff}
-.msg.bot{justify-self:end;background:var(--surface-2);border:1px solid var(--border)}
-.chat-prompts{padding:0 18px 12px;display:flex;gap:7px;flex-wrap:wrap}
-.chat-form{padding:12px 18px;border-top:1px solid var(--border);background:var(--surface-2);display:flex;gap:10px}
-.chat-form input{flex:1;padding:11px 14px;border-radius:11px;border:1.5px solid var(--border);background:var(--surface);color:var(--text)}
-
-.login-box{max-width:350px;margin:10px auto;text-align:center}
-.login-box input{width:100%;padding:11px 13px;border-radius:11px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);text-align:center;margin:12px 0}
-.toolbar,.filters-bar,.add-row,.sig-panel{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.sig-panel{background:var(--surface-2);border:1px solid var(--border);border-radius:13px;padding:12px 14px}
-.filters-bar input,.filters-bar select,.add-row input{padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)}
-.filters-bar input,.add-row input{flex:1;min-width:180px}
-.student-rows{display:grid;gap:10px}
-.edit-row{display:grid;grid-template-columns:1fr 86px 1fr 1.5fr auto;gap:10px;align-items:start;background:var(--surface-2);border:1px solid var(--border);border-radius:13px;padding:12px}
-.edit-row.dirty{border-color:var(--gold)}
-.edit-row input,.edit-row textarea{width:100%;padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.86rem}
-.extra-fields{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
-.quick-notes{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
-.qnote{border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 8px;font-size:.72rem;cursor:pointer}
-.sel-table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:10px}
-.sel-table th,.sel-table td{border-bottom:1px solid var(--border);padding:9px 10px;text-align:right}
+.sel-table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:12px}
+.sel-table th,.sel-table td{border-bottom:1px solid var(--line);padding:10px;text-align:right}
 .sel-table th{background:var(--surface-2)}
-
-.qr-box{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;padding:20px;z-index:80}
-.qr-box.open{display:grid}
-.qr-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px;max-width:330px;width:100%;text-align:center}
-.qr-card img{width:190px;height:190px;margin:12px auto;background:#fff;padding:8px;border-radius:12px}
-.empty{text-align:center;padding:18px;border-radius:13px;background:rgba(220,38,38,.08);color:var(--bad);font-weight:700}
-.footer-credit{text-align:center;color:var(--muted);font-size:.84rem;margin-top:22px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:#0f294a;color:#fff;padding:10px 20px;border-radius:12px;font-weight:700;opacity:0;transition:.25s;z-index:90}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.hidden{display:none}
-
-@media (max-width:860px){
-  .honor-grid,.student-session,.topics-filters{grid-template-columns:1fr}
-  .topic-row{grid-template-columns:1fr}
-  .edit-row{grid-template-columns:1fr 1fr}
-  .edit-row .note-col{grid-column:1/-1}
-}
-@media (max-width:720px){.card-body{grid-template-columns:1fr}.search-row{flex-direction:column}.msg{max-width:95%}}
-@media print{.top,.nav-bar,.honor-strip,.search-card,.card-foot,.panel,.toast,.qr-box,#archiveView,#chatView,#topicsView{display:none!important}body{background:#fff;padding:0}}
+@media print{.app-header,.tabs-bar,.detail-toolbar,.detail-subtabs,.toast{display:none!important}body{background:#fff;padding:0}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
+<header class="app-header">
+  <div class="header-inner">
     <div class="brand">
-      <div class="mark">و</div>
+      <div class="brand-mark">ب</div>
       <div>
-        <h1>منصة الأبحاث وأوسمة الحلقات</h1>
-        <p id="syncStatus">معهد إعداد المعلمين بجرابلس • إعداد: أ. محمد الموسى</p>
+        <h1 style="font-size:1rem;font-weight:900">مساعد البحث العلمي وأوسمة الحلقات</h1>
+        <p style="font-size:.76rem;color:var(--muted)">معهد إعداد المعلمين بجرابلس • إعداد: أ. محمد الموسى</p>
       </div>
     </div>
-    <div class="top-tools">
-      <button class="btn btn-ghost btn-sm" id="qrBtn">QR</button>
-      <button class="btn btn-ghost btn-sm" id="themeBtn" aria-label="المظهر">🌙</button>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="cloud-pill" id="cloudPill"><span class="dot"></span><span id="cloudText">msad-ed507</span></span>
+      <button class="btn btn-outline btn-sm" id="themeBtn">🌙</button>
     </div>
-  </header>
-
-  <nav class="nav-bar" aria-label="التنقل الرئيسي">
-    <button class="nav-tab active" id="tabStudent">🎓 الأوسمة</button>
-    <button class="nav-tab" id="tabTopics">📝 اختيار بحث (50)</button>
-    <button class="nav-tab" id="tabArchive">📚 الأرشيف</button>
-    <button class="nav-tab" id="tabChat">💬 مساعد الأبحاث</button>
-    <button class="nav-tab" id="tabTeacher">🔐 المعلم</button>
-  </nav>
-
-  <section id="studentView">
-    <div class="honor-strip">
-      <div class="honor-head">
-        <h3>🏆 لوحة شرف حلقات البحث (أعلى 3)</h3>
-        <span id="lastUpdateText" style="font-size:.78rem;color:var(--muted)">مزامنة فورية</span>
-      </div>
-      <div class="honor-grid" id="honorGrid"></div>
-    </div>
-
-    <div class="search-card">
-      <h2 style="font-size:1.25rem">اكتب اسمك لاستلام وسامك وعلامتك</h2>
-      <p style="color:var(--muted);font-size:.88rem;margin-top:4px">وسام تكريمي مخصص + درجة الحلقة + ملاحظات وتوقيع المدرّس</p>
-      <div class="search-row">
-        <input type="text" id="nameInput" placeholder="مثال: أحمد محمد" autocomplete="off">
-        <button class="btn btn-navy" id="searchBtn">عرض الوسام</button>
-      </div>
-      <div class="chips" id="quickChips"></div>
-    </div>
-    <div id="resultArea"></div>
-  </section>
-
-  <section id="topicsView" class="hidden">
-    <div class="topics-bar">
-      <div class="honor-head" style="margin-bottom:4px">
-        <div>
-          <h2 style="font-size:1.18rem">📝 اختيار عنوان البحث (50 بحثاً)</h2>
-          <p style="color:var(--muted);font-size:.85rem">أدخل اسمك والشعبة ثم اختر البحث المناسب ليُحفظ في قاعدة البيانات ويظهر في لوحة المعلم.</p>
-        </div>
-        <span id="topicsCountLabel" class="topic-tag">50 بحث</span>
-      </div>
-
-      <div class="student-session">
-        <input type="text" id="pickStudentName" placeholder="اسم الطالب الكامل (مطلوب)*">
-        <input type="text" id="pickStudentGroup" placeholder="الشعبة / الرقم الجامعي">
-        <button class="btn btn-ghost btn-sm" id="clearStudentSessionBtn">تفريغ البيانات</button>
-      </div>
-
-      <div id="pickedBanner" class="picked-banner">
-        <span id="pickedBannerText"></span>
-        <button class="btn btn-navy btn-sm" id="goArchiveFromBanner">عرض في الأرشيف</button>
-      </div>
-
-      <div class="topics-filters">
-        <input type="search" id="topicSearchInput" placeholder="ابحث بكلمة مفتاحية في العناوين...">
-        <select id="topicFieldFilter"><option value="">كل التخصصات</option></select>
-        <div style="display:flex;gap:6px">
-          <button type="button" class="chip active" id="viewGridBtn">بطاقات</button>
-          <button type="button" class="chip" id="viewListBtn">قائمة</button>
-        </div>
-      </div>
-    </div>
-    <div id="topicsContainer" class="topics-grid"></div>
-  </section>
-
-  <section id="archiveView" class="hidden">
-    <div class="search-card" style="padding:18px">
-      <h2 style="font-size:1.18rem">📚 أرشيف أبحاث الطلاب</h2>
-      <p style="color:var(--muted);font-size:.86rem;margin-top:4px">عناوين الحلقات والملاحظات والروابط المرفقة</p>
-    </div>
-    <div class="archive-grid" id="archiveGrid"></div>
-  </section>
-
-  <section id="chatView" class="hidden">
-    <div class="chat-shell">
-      <div class="chat-head">
-        <div>
-          <h2 style="font-size:1.1rem">💬 مساعد الأبحاث التربوية</h2>
-          <small style="opacity:.85">توجيه منهجي مرتبط ببيانات الطالب</small>
-        </div>
-        <button class="btn btn-ghost btn-sm" id="clearChatBtn" style="color:#0f172a">مسح المحادثة</button>
-      </div>
-      <div class="chat-context">
-        <label for="chatStudentSelect" style="font-weight:700">ربط بسياق طالب:</label>
-        <select id="chatStudentSelect"><option value="">بحث عام (بدون طالب محدد)</option></select>
-      </div>
-      <div class="chat-log" id="chatLog"></div>
-      <div class="chat-prompts">
-        <button type="button" class="chip cprompt" data-p="ساعدني في صياغة مشكلة البحث وأسئلته الفرعية">صياغة المشكلة</button>
-        <button type="button" class="chip cprompt" data-p="اقترح فرضيات وخطة مراجع أولية لبحثي">الفرضيات والمراجع</button>
-        <button type="button" class="chip cprompt" data-p="كيف أطور بحثي بناءً على ملاحظات المدرّس؟">تطوير حسب الملاحظة</button>
-      </div>
-      <form class="chat-form" id="chatForm">
-        <input type="text" id="chatInput" placeholder="اكتب سؤالك البحثي هنا..." required>
-        <button class="btn btn-navy" type="submit">إرسال</button>
-      </form>
-    </div>
-  </section>
-
-  <section id="teacherView" class="panel hidden"></section>
-  <footer class="footer-credit">إعداد: أ. محمد الموسى — مادة منهاج البحث</footer>
-</div>
-
-<div class="qr-box" id="qrModal">
-  <div class="qr-card">
-    <h3>رمز الدخول السريع للطلاب</h3>
-    <p style="color:var(--muted);font-size:.84rem;margin-top:4px">امسح الرمز لفتح المنصة</p>
-    <img id="qrImg" alt="QR Code">
-    <button class="btn btn-navy btn-sm" style="width:100%" id="qrClose">إغلاق</button>
   </div>
+</header>
+
+<div class="tabs-bar">
+  <nav class="tabs">
+    <button class="tab active" data-tab="research">📝 الأبحاث (50)</button>
+    <button class="tab" data-tab="badges">🏅 الأوسمة</button>
+    <button class="tab" data-tab="archive">📚 الأرشيف</button>
+    <button class="tab" data-tab="teacher" id="teacherTabBtn">🔐 لوحة المعلم</button>
+  </nav>
 </div>
+
+<main class="wrap">
+  <section id="view-research">
+    <div class="card" id="studentBarCard">
+      <div class="grid-3">
+        <input type="text" id="studentName" placeholder="اسم الطالب الكامل (مطلوب لاختيار البحث)*">
+        <input type="text" id="studentGroup" placeholder="الشعبة / الرقم الجامعي">
+        <div style="display:flex;gap:8px">
+          <input type="search" id="topicSearch" placeholder="ابحث في العناوين...">
+          <select id="topicField" style="max-width:190px"><option value="">كل التخصصات</option></select>
+        </div>
+      </div>
+      <div class="topic-grid" id="topicGrid"></div>
+    </div>
+
+    <!-- الصفحة التفصيلية للبحث المختار -->
+    <article class="detail-page" id="detailPage" hidden>
+      <div class="detail-hero">
+        <span class="tag" id="dField">التخصص</span>
+        <h2 id="dTitle">عنوان البحث</h2>
+        <p id="dMeta" style="opacity:.9;font-size:.88rem"></p>
+      </div>
+      <div class="detail-toolbar">
+        <button class="btn btn-outline btn-sm" id="backToTopicsBtn">← العودة لقائمة الأبحاث</button>
+        <button class="btn btn-ok btn-sm" id="confirmPickBtn">✓ تأكيد اختيار البحث وإرساله للمعلم</button>
+        <button class="btn btn-outline btn-sm" id="copyFullGuideBtn">نسخ الصفحة كاملة</button>
+        <button class="btn btn-primary btn-sm" onclick="window.print()">طباعة / PDF</button>
+      </div>
+      <div class="detail-subtabs">
+        <button class="subtab active" data-sub="overview">1. تفاصيل البحث والمنهجية</button>
+        <button class="subtab" data-sub="writing">2. طريقة كتابة البحث بالتفصيل</button>
+        <button class="subtab" data-sub="checklist">3. مراجع وقائمة فحص</button>
+      </div>
+      <div class="detail-body" id="detailBody"></div>
+    </article>
+  </section>
+
+  <section id="view-badges" hidden>
+    <div class="card">
+      <h3 style="margin-bottom:12px">🏆 لوحة الشرف (أعلى 3)</h3>
+      <div class="grid-3" id="honorGrid"></div>
+      <div class="grid-2" style="grid-template-columns:1fr auto;margin-top:18px">
+        <input type="text" id="badgeQuery" placeholder="اكتب اسم الطالب لعرض وسامه...">
+        <button class="btn btn-primary" id="badgeBtn">عرض الوسام</button>
+      </div>
+      <div id="badgeResult" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <section id="view-archive" hidden>
+    <div class="card">
+      <h3>📚 أرشيف أبحاث الطلاب</h3>
+      <div class="topic-grid" id="archiveGrid"></div>
+    </div>
+  </section>
+
+  <section id="view-teacher" hidden>
+    <div class="card" id="teacherPanel"></div>
+  </section>
+</main>
 
 <div class="toast" id="toast"></div>
 
@@ -315,11 +174,8 @@ import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "ht
 
 const CFG = {
   author: "أ. محمد الموسى",
-  signatureText: "محمد الموسى",
   maxScore: 20,
   pin: "123",
-  geminiKey: "AQ.Ab8RN6JySyUvE_1LXbr-o1ea0fRYAQU6tkl9EOBI06T5GOHZSQ",
-  quickNotes: ["وضوح مشكلة البحث وصياغتها","تنوع المراجع وحداثتها","دقة التحليل والربط الميداني","التزام الوقت وحسن العرض"],
   firebase: {
     apiKey: "AIzaSyB2MaOcjY9qdvRvLvsr-eqO4WiSY4wdiMA",
     authDomain: "msad-ed507.firebaseapp.com",
@@ -331,416 +187,251 @@ const CFG = {
   }
 };
 
-const SEED = [
-  { id:"1", name:"أحمد محمد", score:17, badge:"وسام الباحث المجتهد", topic:"أثر التعلم الرقمي في تنمية التفكير الناقد", url:"", note:"عرض منظم ومراجع حديثة، يُنصح بتدقيق صياغة الفرضية." },
-  { id:"2", name:"فاطمة علي", score:19, badge:"وسام التميز المنهجي", topic:"أساليب التقويم التكويني في الصفوف الأساسية", url:"", note:"متميزة جداً في إدارة النقاش والتحليل المنهجي." },
-  { id:"3", name:"عمر خالد",  score:15, badge:"", topic:"دور الأنشطة الميدانية في مادة الجغرافيا", url:"", note:"فكرة جيدة وتحتاج إلى أمثلة ميدانية أوضح." },
-  { id:"4", name:"ليلى حسن",  score:20, badge:"وسام الصدارة البحثية", topic:"أخلاقيات البحث التربوي لدى طلبة المعلمين", url:"", note:"أفضل حلقة بحث هذا الأسبوع من حيث العمق والالتزام." }
+const SEED_STUDENTS = [
+  { id:"1", name:"أحمد محمد", score:17, badge:"وسام الباحث المجتهد", topic:"أثر الذكاء الاصطناعي في جودة التعليم", note:"عرض منظم ومراجع حديثة." },
+  { id:"2", name:"فاطمة علي", score:19, badge:"وسام التميز المنهجي", topic:"دور التقويم التكويني في تحسين التعلم", note:"متميزة جداً في إدارة النقاش." },
+  { id:"3", name:"عمر خالد",  score:15, badge:"", topic:"دور الأنشطة اللاصفية في تنمية شخصية الطالب", note:"تحتاج إلى أمثلة ميدانية أوضح." },
+  { id:"4", name:"ليلى حسن",  score:20, badge:"وسام الصدارة البحثية", topic:"دور معلم المستقبل في عصر الرقمنة", note:"أفضل حلقة بحث هذا الأسبوع." }
 ];
 
-const SEED_TOPICS = [
-  { id:"t01", title:"أثر الذكاء الاصطناعي في جودة التعليم", field:"تكنولوجيا التعليم", desc:"دراسة توظيف تطبيقات الذكاء الاصطناعي في تحسين مخرجات التعلم." },
-  { id:"t02", title:"دور الذكاء الاصطناعي في تطوير طرائق التدريس", field:"طرائق التدريس", desc:"تحليل أساليب تخصيص التعليم وتنويع الأنشطة الصفية." },
-  { id:"t03", title:"واقع استخدام الذكاء الاصطناعي في التعليم", field:"تكنولوجيا التعليم", desc:"رصد مستوى توظيف الأدوات الذكية في المدارس والمعاهد." },
-  { id:"t04", title:"دور الذكاء الاصطناعي في تخصيص التعلم", field:"تكنولوجيا التعليم", desc:"ملاءمة المحتوى لسرعات وقدرات المتعلمين المختلفة." },
-  { id:"t05", title:"معوقات استخدام الذكاء الاصطناعي في التعليم", field:"تكنولوجيا التعليم", desc:"تصنيف التحديات التقنية والبشرية والمؤسسية." },
-  { id:"t06", title:"أثر استخدام المنصات التعليمية في التحصيل الدراسي", field:"تكنولوجيا التعليم", desc:"قياس أثر المنصات الرقمية على التحصيل والمتابعة." },
-  { id:"t07", title:"دور التقنيات الحديثة في تنمية مهارات التفكير", field:"تكنولوجيا التعليم", desc:"بحث أثر الأدوات الرقمية في التفكير الناقد والإبداعي." },
-  { id:"t08", title:"واقع استخدام الذكاء الاصطناعي في تقويم الطلبة", field:"القياس والتقويم", desc:"دراسة أنظمة التصحيح والتقويم الذكي وموثوقيتها." },
-  { id:"t09", title:"واقع استخدام البيانات الضخمة في تحسين التعليم", field:"تكنولوجيا التعليم", desc:"توظيف تحليلات التعلم لاتخاذ قرارات تربوية." },
-  { id:"t10", title:"واقع توظيف الذكاء الاصطناعي في الإدارة المدرسية", field:"الإدارة التربوية", desc:"دعم التخطيط والجداول والمتابعة الإدارية." },
-  { id:"t11", title:"أثر التعلم النشط في دافعية الطلبة للتعلم", field:"طرائق التدريس", desc:"قياس الدافعية والمشاركة الصفية في بيئات التعلم النشط." },
-  { id:"t12", title:"أثر التعلم التعاوني في تحصيل الطلبة", field:"طرائق التدريس", desc:"مقارنة بين العمل التعاوني والتحصيل الفردي." },
-  { id:"t13", title:"أثر الصف المقلوب في التحصيل الدراسي", field:"طرائق التدريس", desc:"دراسة أثر عكس النشاط الصفي على الاستيعاب." },
-  { id:"t14", title:"أثر استخدام الألعاب التعليمية في التحصيل", field:"طرائق التدريس", desc:"قياس فاعلية التلعيب في ترسيخ المفاهيم." },
-  { id:"t15", title:"أثر استخدام الخرائط الذهنية في التحصيل", field:"طرائق التدريس", desc:"تنظيم المعرفة وتسهيل الاستذكار عبر الخرائط." },
-  { id:"t16", title:"أثر التعليم المتمايز في مراعاة الفروق الفردية", field:"طرائق التدريس", desc:"استراتيجيات دعم الفئات المتباينة داخل الصف." },
-  { id:"t17", title:"أثر التعلم القائم على المشاريع في تنمية المهارات", field:"طرائق التدريس", desc:"بناء المهارات الحياتية والبحثية عبر المشاريع." },
-  { id:"t18", title:"أثر استخدام المحاكاة في تعلم العلوم", field:"طرائق التدريس", desc:"تجريب الظواهر العلمية افتراضياً وتأثيره في الفهم." },
-  { id:"t19", title:"أثر التفاعل الصفي في تحصيل الطلبة", field:"طرائق التدريس", desc:"علاقة الحوار الصفي بجودة التحصيل الدراسي." },
-  { id:"t20", title:"أثر استخدام الوسائط المتعددة في التدريس", field:"تكنولوجيا التعليم", desc:"الجمع بين النص والصوت والصورة لدعم الفهم." },
-  { id:"t21", title:"أثر التعلم الإلكتروني في تحصيل الطلبة", field:"التعليم الإلكتروني", desc:"مقارنة الأداء بين النمط الإلكتروني والتقليدي." },
-  { id:"t22", title:"أثر التعليم المدمج في تنمية مهارات التفكير", field:"التعليم المدمج", desc:"الجمع بين الحضور الفعلي والمنصات الرقمية." },
-  { id:"t23", title:"واقع التعليم عن بُعد في الجامعات العربية", field:"التعليم الإلكتروني", desc:"وصف التجربة الميدانية وأبرز التحديات." },
-  { id:"t24", title:"دور التعليم الإلكتروني في استمرارية التعليم", field:"التعليم الإلكتروني", desc:"ضمان استمرار الدراسة في الظروف الطارئة." },
-  { id:"t25", title:"معوقات تطبيق التعليم الإلكتروني", field:"التعليم الإلكتروني", desc:"تحليل العوائق الفنية والتدريبية والتنظيمية." },
-  { id:"t26", title:"معوقات تطبيق التعليم المدمج", field:"التعليم المدمج", desc:"صعوبات المواءمة بين اللقاءات والأنشطة الرقمية." },
-  { id:"t27", title:"أثر استخدام الفصول الافتراضية في التحصيل", field:"تكنولوجيا التعليم", desc:"تقييم التفاعل والالتزام في الغرف الافتراضية." },
-  { id:"t28", title:"دور التعليم الإلكتروني في تنمية مهارات القرن الحادي والعشرين", field:"التعليم الإلكتروني", desc:"تنمية التواصل والابتكار والمهارات الرقمية." },
-  { id:"t29", title:"أثر استخدام تطبيقات الجوال في التعلم", field:"تكنولوجيا التعليم", desc:"توظيف الهواتف الذكية في التعلم المصغّر." },
-  { id:"t30", title:"أثر استخدام منصات التعلم الذكي في التحصيل", field:"تكنولوجيا التعليم", desc:"المسارات التكيفية وأثرها في التقدم الدراسي." },
-  { id:"t31", title:"دور الوسائل التعليمية في تحسين العملية التعليمية", field:"تكنولوجيا التعليم", desc:"أهمية الوسائل الحسية والبصرية في التدريس." },
-  { id:"t32", title:"واقع توظيف تقنيات التعليم في المدارس", field:"تكنولوجيا التعليم", desc:"دراسة مسحية لتجهيزات المدارس واستخدامها." },
-  { id:"t33", title:"أثر استخدام السبورة التفاعلية في التدريس", field:"تكنولوجيا التعليم", desc:"أثر السبورة الذكية على مشاركة الطلبة." },
-  { id:"t34", title:"أثر استخدام الواقع المعزز في التعليم", field:"تكنولوجيا التعليم", desc:"دمج العناصر الافتراضية في شرح المفاهيم." },
-  { id:"t35", title:"دور التعليم المدمج في تحسين جودة التعليم", field:"التعليم المدمج", desc:"رفع كفاءة التدريس وفق معايير الجودة." },
-  { id:"t36", title:"واقع جودة التعليم في المدارس", field:"جودة التعليم", desc:"مقارنة الممارسات المدرسية بمعايير الجودة." },
-  { id:"t37", title:"دور معلم المستقبل في عصر الرقمنة", field:"التربية", desc:"الكفايات الرقمية والمهنية للمعلم الجديد." },
-  { id:"t38", title:"دور التقويم التكويني في تحسين التعلم", field:"القياس والتقويم", desc:"التغذية الراجعة المستمرة وتعديل خطط التدريس." },
-  { id:"t39", title:"واقع تقويم أداء الطلبة في ظل التعليم الرقمي", field:"القياس والتقويم", desc:"نزاهة الاختبارات وملاءمة أدوات القياس." },
-  { id:"t40", title:"دور الأنشطة اللاصفية في تنمية شخصية الطالب", field:"التربية", desc:"بناء القيادة والعمل الجماعي خارج الصف." },
-  { id:"t41", title:"أثر التفكير الناقد في التحصيل الدراسي", field:"التربية", desc:"العلاقة الارتباطية بين التحليل المنطقي والتحصيل." },
-  { id:"t42", title:"دور المعلم في تنمية مهارات القرن الحادي والعشرين", field:"التربية", desc:"تصميم مواقف صفية تنمّي المهارات الحديثة." },
-  { id:"t43", title:"دور المعلم في تعزيز القيم التربوية", field:"التربية", desc:"ترسيخ القيم الأخلاقية والمهنية في الممارسة." },
-  { id:"t44", title:"دور المناهج الدراسية في تنمية القيم", field:"المناهج", desc:"تحليل محتوى المناهج من منظور القيم." },
-  { id:"t45", title:"دور الإدارة المدرسية في تحسين جودة التعليم", field:"الإدارة التربوية", desc:"القيادة المدرسية ودعم التطوير المهني." },
-  { id:"t46", title:"دور الإشراف التربوي في تحسين أداء المعلمين", field:"الإشراف التربوي", desc:"النماذج الإشرافية الحديثة وأثرها في الصف." },
-  { id:"t47", title:"دور المشرف التربوي في تطوير المعلمين", field:"الإشراف التربوي", desc:"التدريب الميداني وتبادل الخبرات." },
-  { id:"t48", title:"دور الشراكة بين المدرسة والأسرة", field:"التربية", desc:"أثر التواصل الأسري في الانضباط والتحصيل." },
-  { id:"t49", title:"واقع دمج ذوي الاحتياجات الخاصة في المدارس", field:"التربية الخاصة", desc:"تحديات الدمج ومتطلبات الدعم التربوي." },
-  { id:"t50", title:"دور التعليم المهني في سوق العمل", field:"التعليم المهني", desc:"مواءمة المهارات المهنية مع احتياجات السوق." }
+const TITLES = [
+  "أثر الذكاء الاصطناعي في جودة التعليم","دور الذكاء الاصطناعي في تطوير طرائق التدريس","واقع استخدام الذكاء الاصطناعي في التعليم",
+  "دور الذكاء الاصطناعي في تخصيص التعلم","معوقات استخدام الذكاء الاصطناعي في التعليم","أثر استخدام المنصات التعليمية في التحصيل الدراسي",
+  "دور التقنيات الحديثة في تنمية مهارات التفكير","واقع استخدام الذكاء الاصطناعي في تقويم الطلبة","واقع استخدام البيانات الضخمة في تحسين التعليم",
+  "واقع توظيف الذكاء الاصطناعي في الإدارة المدرسية","أثر التعلم النشط في دافعية الطلبة للتعلم","أثر التعلم التعاوني في تحصيل الطلبة",
+  "أثر الصف المقلوب في التحصيل الدراسي","أثر استخدام الألعاب التعليمية في التحصيل","أثر استخدام الخرائط الذهنية في التحصيل",
+  "أثر التعليم المتمايز في مراعاة الفروق الفردية","أثر التعلم القائم على المشاريع في تنمية المهارات","أثر استخدام المحاكاة في تعلم العلوم",
+  "أثر التفاعل الصفي في تحصيل الطلبة","أثر استخدام الوسائط المتعددة في التدريس","أثر التعلم الإلكتروني في تحصيل الطلبة",
+  "أثر التعليم المدمج في تنمية مهارات التفكير","واقع التعليم عن بُعد في الجامعات العربية","دور التعليم الإلكتروني في استمرارية التعليم",
+  "معوقات تطبيق التعليم الإلكتروني","معوقات تطبيق التعليم المدمج","أثر استخدام الفصول الافتراضية في التحصيل",
+  "دور التعليم الإلكتروني في تنمية مهارات القرن الحادي والعشرين","أثر استخدام تطبيقات الجوال في التعلم","أثر استخدام منصات التعلم الذكي في التحصيل",
+  "دور الوسائل التعليمية في تحسين العملية التعليمية","واقع توظيف تقنيات التعليم في المدارس","أثر استخدام السبورة التفاعلية في التدريس",
+  "أثر استخدام الواقع المعزز في التعليم","دور التعليم المدمج في تحسين جودة التعليم","واقع جودة التعليم في المدارس",
+  "دور معلم المستقبل في عصر الرقمنة","دور التقويم التكويني في تحسين التعلم","واقع تقويم أداء الطلبة في ظل التعليم الرقمي",
+  "دور الأنشطة اللاصفية في تنمية شخصية الطالب","أثر التفكير الناقد في التحصيل الدراسي","دور المعلم في تنمية مهارات القرن الحادي والعشرين",
+  "دور المعلم في تعزيز القيم التربوية","دور المناهج الدراسية في تنمية القيم","دور الإدارة المدرسية في تحسين جودة التعليم",
+  "دور الإشراف التربوي في تحسين أداء المعلمين","دور المشرف التربوي في تطوير المعلمين","دور الشراكة بين المدرسة والأسرة",
+  "واقع دمج ذوي الاحتياجات الخاصة في المدارس","دور التعليم المهني في سوق العمل"
 ];
 
-const SEL_CACHE_KEY = "msad_selections_cache_v1";
-let students = structuredClone(SEED);
+const SEED_TOPICS = TITLES.map((title,i)=>({
+  id:"t"+String(i+1).padStart(2,"0"),
+  title,
+  field: i<10||(i>=26&&i<34) ? "تكنولوجيا التعليم" : i<20 ? "طرائق التدريس" : i<26 ? "التعليم الإلكتروني" : "التربية والقياس",
+  method: title.startsWith("واقع") || title.startsWith("معوقات") ? "المنهج الوصفي المسحي" : "المنهج الوصفي التحليلي / شبه التجريبي",
+  tool: title.startsWith("أثر") ? "اختبار تحصيلي أو مقياس اتجاهات" : "استبانة محكّمة + مقابلة شبه منظمة",
+  sample: "عينة قصدية أو عشوائية من معلمي وطلبة المرحلة الأساسية/الثانوية"
+}));
+
+const SEL_CACHE = "msad_sel_cache_v3";
+let students = structuredClone(SEED_STUDENTS);
 let topics = structuredClone(SEED_TOPICS);
 let selections = [];
-let localSelections = JSON.parse(localStorage.getItem(SEL_CACHE_KEY) || "[]");
-let seededStudentsOnce = false, seededTopicsOnce = false, dirtyIds = new Set();
-let teacherFilter = { q:"", sort:"name", onlyEmpty:false };
-let unlocked = sessionStorage.getItem("msad_pin_ok") === "1";
-let chatHistory = JSON.parse(localStorage.getItem("msad_chat_v1") || "[]");
-let lastSelectedStudentId = "", topicsLayout = "grid";
+let localSelections = JSON.parse(localStorage.getItem(SEL_CACHE)||"[]");
+let currentTopic = null, currentSubTab = "overview", teacherUnlocked = sessionStorage.getItem("msad_t_ok")==="1";
 
-const getSignatureImg = () => localStorage.getItem("msad_sig_img") || "";
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const slugKey = (name, grp) => `${(name||"").trim().toLowerCase()}_${(grp||"").trim().toLowerCase()}`.replace(/[^a-z0-9\u0600-\u06ff_-]+/g,"_") || String(Date.now());
-function toast(msg){ const el=document.getElementById("toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("show"),2600); }
-function showDbError(err, fallback){ toast(`${fallback}${err?.code?` (${err.code})`:""}`); console.error(err); }
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = (n,g) => `${(n||"").trim()}_${(g||"").trim()}`.replace(/[^\w\u0600-\u06ff-]+/g,"_")||String(Date.now());
+function toast(m){ const el=document.getElementById("toast"); el.textContent=m; el.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("show"),2500); }
 
 function mergedSelections(){
-  const map = new Map();
-  for(const s of localSelections) map.set(s.id, s);
-  for(const s of selections) map.set(s.id, s);
-  return [...map.values()].sort((a,b)=>(b.updatedAt||"").localeCompare(a.updatedAt||""));
+  const m=new Map();
+  for(const s of localSelections) m.set(s.id,s);
+  for(const s of selections) m.set(s.id,s);
+  return [...m.values()].sort((a,b)=>(b.updatedAt||"").localeCompare(a.updatedAt||""));
 }
-
-function updateTeacherBadge(){
-  const tab = document.getElementById("tabTeacher");
-  const total = mergedSelections().length;
-  tab.textContent = total ? `🔐 المعلم (${total})` : "🔐 المعلم";
-}
-
-function tier(score){
-  const pct = Math.max(0, Math.min(100, (Number(score||0)/CFG.maxScore)*100));
-  if(pct>=90) return {pct,title:"امتياز",c1:"#facc15",c2:"#b45309",ribbon:"#0f294a"};
-  if(pct>=80) return {pct,title:"ممتاز", c1:"#34d399",c2:"#047857",ribbon:"#0f294a"};
-  if(pct>=65) return {pct,title:"جيد",   c1:"#60a5fa",c2:"#1d4ed8",ribbon:"#334155"};
-  return              {pct,title:"متابعة",c1:"#fb7185",c2:"#be123c",ribbon:"#475569"};
-}
-const rankOf = id => { const s=[...students].sort((a,b)=>(b.score||0)-(a.score||0)); const i=s.findIndex(x=>x.id===id); return i>=0?i+1:"-"; };
-
-function medalSVG(student, t, rank){
-  const uid = "m"+String(student.id).replace(/\W/g,"");
-  return `<svg class="medal-svg" viewBox="0 0 200 245"><defs><linearGradient id="${uid}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${t.c1}"/><stop offset="100%" stop-color="${t.c2}"/></linearGradient></defs><polygon points="56,125 94,125 76,232 42,216" fill="${t.ribbon}"/><polygon points="144,125 106,125 124,232 158,216" fill="${t.ribbon}"/><circle cx="100" cy="24" r="12" fill="none" stroke="url(#${uid}g)" stroke-width="7"/><circle cx="100" cy="96" r="66" fill="url(#${uid}g)" stroke="#fff" stroke-width="3" stroke-dasharray="9 6"/><circle cx="100" cy="96" r="52" fill="#0f294a" stroke="rgba(255,255,255,.35)" stroke-width="2"/><text x="100" y="88" text-anchor="middle" fill="#f5c55a" font-size="22" font-weight="800" font-family="Cairo,sans-serif">${esc(student.score)}/${CFG.maxScore}</text><text x="100" y="114" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Cairo,sans-serif">الترتيب #${esc(rank)}</text></svg>`;
+function updateTeacherTab(){
+  const n=mergedSelections().length;
+  document.getElementById("teacherTabBtn").textContent = n ? `🔐 لوحة المعلم (${n})` : "🔐 لوحة المعلم";
 }
 
 const app = initializeApp(CFG.firebase);
 const db = getFirestore(app);
-const colRef = collection(db,"students"), topicsRef = collection(db,"topics"), selectionsRef = collection(db,"selections");
+const studentsRef = collection(db,"students"), topicsRef = collection(db,"topics"), selectionsRef = collection(db,"selections");
 
-const updateSyncBar = () => {
-  document.getElementById("syncStatus").textContent = `متصل بـ Firestore (${CFG.firebase.projectId}) • ${students.length} طالب • ${topics.length} بحث`;
-  document.getElementById("lastUpdateText").textContent = "آخر تحديث: "+new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"});
-};
-
-onSnapshot(colRef, async snap => {
-  if(snap.empty && !seededStudentsOnce){ seededStudentsOnce=true; for(const s of SEED) await setDoc(doc(colRef,s.id),s).catch(e=>showDbError(e,"تعذر تهيئة الطلاب")); return; }
+onSnapshot(studentsRef, async snap => {
+  document.getElementById("cloudText").textContent="متصل: msad-ed507";
+  if(snap.empty){ for(const s of SEED_STUDENTS) await setDoc(doc(studentsRef,s.id),s).catch(()=>{}); return; }
   students = snap.docs.map(d=>({id:d.id,...d.data()}));
-  updateSyncBar(); renderHonor(); renderChips(); renderArchive(); renderChatContext();
-  if(lastSelectedStudentId){ const f=students.find(s=>s.id===lastSelectedStudentId); if(f) renderResult(f); }
-  if(!document.getElementById("teacherView").classList.contains("hidden") && unlocked) renderTeacherRows();
-}, err => { showDbError(err,"خطأ في المزامنة"); renderHonor(); renderChips(); renderArchive(); renderChatContext(); });
+  renderHonor(); renderArchive();
+}, ()=>{ document.getElementById("cloudText").textContent="وضع محلي"; });
 
 onSnapshot(topicsRef, async snap => {
-  if(snap.empty && !seededTopicsOnce){ seededTopicsOnce=true; for(const t of SEED_TOPICS) await setDoc(doc(topicsRef,t.id),t).catch(()=>{}); return; }
+  if(snap.empty){ for(const t of SEED_TOPICS) await setDoc(doc(topicsRef,t.id),t).catch(()=>{}); return; }
   topics = snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.id.localeCompare(b.id));
-  updateSyncBar(); populateFieldFilter(); renderTopicsGrid();
-}, ()=>{ populateFieldFilter(); renderTopicsGrid(); });
+  populateFields(); renderTopics();
+}, ()=>{ populateFields(); renderTopics(); });
 
 onSnapshot(selectionsRef, snap => {
   selections = snap.docs.map(d=>({id:d.id,...d.data()}));
-  updatePickedBanner(); renderTopicsGrid(); updateTeacherBadge();
-  if(!document.getElementById("teacherView").classList.contains("hidden") && unlocked) renderTeacherSelections();
-}, err => {
-  showDbError(err,"تعذر قراءة الاختيارات من Firestore");
-  updateTeacherBadge();
-  renderTeacherSelections();
-});
+  updateTeacherTab(); renderTopics();
+  if(!document.getElementById("view-teacher").hidden && teacherUnlocked) renderTeacher();
+}, ()=>updateTeacherTab());
 
-function populateFieldFilter(){
-  const sel=document.getElementById("topicFieldFilter"), cur=sel.value;
-  const fields=[...new Set(topics.map(t=>t.field).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ar"));
+function populateFields(){
+  const sel=document.getElementById("topicField"), cur=sel.value;
+  const fields=[...new Set(topics.map(t=>t.field))];
   sel.innerHTML=`<option value="">كل التخصصات (${topics.length})</option>`+fields.map(f=>`<option value="${esc(f)}">${esc(f)}</option>`).join("");
   sel.value=cur;
 }
 
-function currentStudentSelection(){
-  const name=document.getElementById("pickStudentName").value.trim();
-  const group=document.getElementById("pickStudentGroup").value.trim();
-  if(!name) return null;
-  const key=slugKey(name,group);
-  const all = mergedSelections();
-  return all.find(s=>s.id===key) || all.find(s=>s.studentName.trim()===name) || null;
-}
-
-function updatePickedBanner(){
-  const rec=currentStudentSelection(), banner=document.getElementById("pickedBanner");
-  if(!rec){ banner.classList.remove("show"); return; }
-  document.getElementById("pickedBannerText").innerHTML=`بحثك المسجّل: <strong>${esc(rec.topicTitle)}</strong> (${esc(rec.topicField||"عام")})`;
-  banner.classList.add("show");
-}
-
-async function handleTopicPick(topicId){
-  const name=document.getElementById("pickStudentName").value.trim();
-  const group=document.getElementById("pickStudentGroup").value.trim();
-  if(name.length<2) return toast("أدخل اسم الطالب أولاً");
-  localStorage.setItem("msad_student_name",name);
-  localStorage.setItem("msad_student_group",group);
-
-  const topic=topics.find(x=>x.id===topicId);
-  if(!topic) return;
-
-  const selId=slugKey(name,group);
-  const record={
-    id:selId,
-    studentName:name,
-    studentGroup:group,
-    topicId:topic.id,
-    topicTitle:topic.title,
-    topicField:topic.field||"",
-    updatedAt:new Date().toISOString()
-  };
-
-  localSelections = [...localSelections.filter(x=>x.id!==selId), record];
-  localStorage.setItem(SEL_CACHE_KEY, JSON.stringify(localSelections));
-  updatePickedBanner();
-  renderTopicsGrid();
-  updateTeacherBadge();
-  if(!document.getElementById("teacherView").classList.contains("hidden") && unlocked) renderTeacherSelections();
-
-  await setDoc(doc(selectionsRef,selId),record,{merge:true})
-    .catch(e=>showDbError(e,"حُفظ محلياً وتعذّر رفعه لـ Firestore"));
-
-  const match=students.find(s=>s.name.trim()===name);
-  if(match){
-    await setDoc(doc(colRef,match.id),{topic:topic.title},{merge:true}).catch(()=>{});
-  }
-  toast(`تم تسجيل "${topic.title}" وظهوره في لوحة التحكم`);
-}
-
-function renderTopicsGrid(){
-  const box=document.getElementById("topicsContainer");
-  if(!box) return;
-  const field=document.getElementById("topicFieldFilter").value;
-  const q=document.getElementById("topicSearchInput").value.trim().toLowerCase();
-  const rec=currentStudentSelection();
-  const allSel=mergedSelections();
-  const filtered=topics.filter(t=>(!field||t.field===field)&&(!q||`${t.title} ${t.field||""} ${t.desc||""}`.toLowerCase().includes(q)));
-  document.getElementById("topicsCountLabel").textContent=`${filtered.length} / ${topics.length} بحث`;
-  box.className = topicsLayout==="list" ? "topics-list" : "topics-grid";
-
-  if(!filtered.length){ box.innerHTML=`<div class="empty">لا توجد أبحاث مطابقة.</div>`; return; }
-  box.innerHTML = filtered.map((t,idx)=>{
-    const count=allSel.filter(s=>s.topicId===t.id).length;
-    const isSel=rec && rec.topicId===t.id;
-    const num=String(idx+1).padStart(2,"0");
-    if(topicsLayout==="list"){
-      return `<div class="topic-row ${isSel?"selected":""}">
-        <span class="topic-num">#${num}</span>
-        <div><strong>${esc(t.title)}</strong><div style="font-size:.8rem;color:var(--muted)">${esc(t.desc||"")}</div></div>
-        <span class="topic-tag" style="justify-self:start">${esc(t.field||"عام")}</span>
-        <button class="btn ${isSel?"btn-gold":"btn-navy"} btn-sm" data-pick="${esc(t.id)}">${isSel?"مختار ✓":"اختيار"}</button>
-      </div>`;
-    }
+function renderTopics(){
+  const q=document.getElementById("topicSearch").value.trim().toLowerCase();
+  const field=document.getElementById("topicField").value;
+  const name=document.getElementById("studentName").value.trim();
+  const mySel=mergedSelections().find(s=>s.studentName===name);
+  const list=topics.filter(t=>(!field||t.field===field)&&(!q||`${t.title} ${t.field}`.toLowerCase().includes(q)));
+  document.getElementById("topicGrid").innerHTML=list.map((t,i)=>{
+    const isSel=mySel && mySel.topicTitle===t.title;
     return `<div class="topic-card ${isSel?"selected":""}">
-      <div class="topic-top"><span class="topic-num">#${num}</span><span class="topic-tag">${esc(t.field||"عام")}</span></div>
-      <h4>${esc(t.title)}</h4>
-      <p>${esc(t.desc||"")}</p>
-      <div class="topic-foot"><small style="color:var(--muted)">${count} اختيار</small><button class="btn ${isSel?"btn-gold":"btn-navy"} btn-sm" data-pick="${esc(t.id)}">${isSel?"مختار ✓":"اختيار البحث"}</button></div>
+      <span class="tag">#${i+1} • ${esc(t.field)}</span>
+      <h4 style="font-size:.98rem;font-weight:800">${esc(t.title)}</h4>
+      <p style="font-size:.82rem;color:var(--muted);flex:1">${esc(t.method)}</p>
+      <button class="btn ${isSel?"btn-ok":"btn-primary"} btn-sm" data-open="${esc(t.id)}">${isSel?"مختار ✓ — فتح الصفحة":"اختيار وفتح الصفحة التفصيلية"}</button>
     </div>`;
   }).join("");
-
-  box.querySelectorAll("[data-pick]").forEach(btn=>btn.onclick=()=>handleTopicPick(btn.dataset.pick));
+  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openDetailPage(b.dataset.open));
 }
 
-document.getElementById("pickStudentName").value=localStorage.getItem("msad_student_name")||"";
-document.getElementById("pickStudentGroup").value=localStorage.getItem("msad_student_group")||"";
-document.getElementById("pickStudentName").oninput=()=>{ localStorage.setItem("msad_student_name",document.getElementById("pickStudentName").value); updatePickedBanner(); renderTopicsGrid(); };
-document.getElementById("pickStudentGroup").oninput=()=>{ localStorage.setItem("msad_student_group",document.getElementById("pickStudentGroup").value); updatePickedBanner(); renderTopicsGrid(); };
-document.getElementById("clearStudentSessionBtn").onclick=()=>{ localStorage.removeItem("msad_student_name"); localStorage.removeItem("msad_student_group"); document.getElementById("pickStudentName").value=""; document.getElementById("pickStudentGroup").value=""; updatePickedBanner(); renderTopicsGrid(); };
-document.getElementById("goArchiveFromBanner").onclick=()=>switchTab("archive");
-document.getElementById("topicFieldFilter").onchange=renderTopicsGrid;
-document.getElementById("topicSearchInput").oninput=renderTopicsGrid;
-document.getElementById("viewGridBtn").onclick=()=>{ topicsLayout="grid"; document.getElementById("viewGridBtn").classList.add("active"); document.getElementById("viewListBtn").classList.remove("active"); renderTopicsGrid(); };
-document.getElementById("viewListBtn").onclick=()=>{ topicsLayout="list"; document.getElementById("viewListBtn").classList.add("active"); document.getElementById("viewGridBtn").classList.remove("active"); renderTopicsGrid(); };
+function openDetailPage(id){
+  const t=topics.find(x=>x.id===id); if(!t) return;
+  currentTopic=t; currentSubTab="overview";
+  const name=document.getElementById("studentName").value.trim() || "لم يُدخل بعد";
+  const grp=document.getElementById("studentGroup").value.trim() || "—";
+  document.getElementById("studentBarCard").hidden=true;
+  const page=document.getElementById("detailPage");
+  page.hidden=false;
+  document.getElementById("dField").textContent=t.field;
+  document.getElementById("dTitle").textContent=t.title;
+  document.getElementById("dMeta").textContent=`الطالب: ${name} | الشعبة: ${grp} | بإشراف: ${CFG.author}`;
+  document.querySelectorAll(".subtab").forEach(b=>b.classList.toggle("active",b.dataset.sub===currentSubTab));
+  renderDetailBody();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderDetailBody(){
+  const t=currentTopic, box=document.getElementById("detailBody");
+  if(!t) return;
+  if(currentSubTab==="overview"){
+    box.innerHTML=`
+      <div class="info-box"><h3>فكرة البحث ومجاله</h3><p>يتناول هذا البحث موضوع <strong>${esc(t.title)}</strong> ضمن تخصص <strong>${esc(t.field)}</strong>، ويهدف إلى تشخيص الواقع العملي وربطه بالأدبيات التربوية الحديثة.</p></div>
+      <div class="grid-2">
+        <div class="info-box"><h3>الأسئلة البحثية المقترحة</h3><ul class="info-list"><li>ما واقع (${esc(t.title)}) في البيئة التعليمية؟</li><li>ما أبرز المعوقات والتحديات التي تحدّ من فاعليته؟</li><li>ما المقترحات العملية لتطويره؟</li></ul></div>
+        <div class="info-box"><h3>الفرضيات / التوقعات</h3><ul class="info-list"><li>توجد فروق ذات دلالة إحصائية تعزى إلى المتغيرات الديموغرافية.</li><li>يسهم التوظيف المنهجي في رفع جودة المخرجات التعليمية.</li></ul></div>
+      </div>
+      <div class="grid-3">
+        <div class="info-box"><h3>المنهج المقترح</h3><p>${esc(t.method)}</p></div>
+        <div class="info-box"><h3>أداة البحث</h3><p>${esc(t.tool)}</p></div>
+        <div class="info-box"><h3>العينة المقترحة</h3><p>${esc(t.sample)}</p></div>
+      </div>
+      <div class="info-box"><h3>تقسيم الفصول المقترح</h3><ul class="info-list"><li><strong>الفصل الأول:</strong> الإطار العام للبحث (المشكلة، الأهداف، الأهمية، الحدود، المصطلحات).</li><li><strong>الفصل الثاني:</strong> الإطار النظري والدراسات السابقة (محوران نظريان + جدول مقارنة).</li><li><strong>الفصل الثالث:</strong> الإجراءات الميدانية (المنهج، المجتمع، العينة، الأداة، الصدق والثبات).</li><li><strong>الفصل الرابع:</strong> عرض النتائج ومناقشتها والتوصيات والمقترحات.</li></ul></div>`;
+  } else if(currentSubTab==="writing"){
+    const steps=[
+      ["1. صفحة الغلاف","30 دقيقة","اكتب اسم المعهد، عنوان البحث كاملاً، اسم الطالب والشعبة، اسم المشرف، والسنة الدراسية في منتصف الصفحة بدون ترقيم.",`معهد إعداد المعلمين بجرابلس — بحث بعنوان: ${t.title}`],
+      ["2. المقدمة والتمهيد","1–2 ساعة","ابدأ من العام إلى الخاص: أهمية الموضوع، ربطه بـ (${t.field})، ثم الحاجة لإجراء البحث.",`تُعدّ دراسة (${t.title}) من القضايا المحورية في ${t.field} نظراً لانعكاسها المباشر على الممارسة الصفية.`],
+      ["3. مشكلة البحث وأسئلته","1 ساعة","صِغ المشكلة في فقرة مركزة تبرز الفجوة، ثم اكتب سؤالاً رئيساً وأسئلة فرعية قابلة للقياس.",`السؤال الرئيس: ما واقع (${t.title}) وكيف يمكن تطويره؟`],
+      ["4. الأهداف والأهمية والحدود","45 دقيقة","استخدم أفعالاً إجرائية (رصد، تحليل، اقتراح)، وبيّن الحدود الموضوعية والمكانية والزمانية.","الحدود الزمانية: الفصل الدراسي الحالي • المكانية: مدارس/معاهد مختارة."],
+      ["5. الإطار النظري والدراسات السابقة","4–6 ساعات","قسّمه إلى مباحث وعناوين فرعية، ولا تنسَ جدولاً يلخص الدراسات السابقة (الباحث، السنة، العينة، النتيجة).",`المبحث الأول: المفاهيم الأساسية لـ ${t.field}.`],
+      ["6. المنهجية والأداة","2–3 ساعات","اشرح اختيار (${t.method})، وصف العينة، واذكر خطوات تحكيم الأداة وحساب الثبات.",`الأداة المعتمدة: ${t.tool}.`],
+      ["7. النتائج والمناقشة والتوصيات","3 ساعات","اعرض الجداول والنسب بوضوح، اربط كل نتيجة بالدراسات السابقة، ثم اكتب توصيات قابلة للتنفيذ.","توصية: عقد ورشات تدريبية للمعلمين حول محاور البحث."],
+      ["8. المراجع والملاحق","1 ساعة","رتّب المصادر هجائياً بنمط موحد (APA)، وأرفق استمارة الاستبانة أو أسئلة المقابلة في الملاحق.","المؤلف. (السنة). عنوان البحث. اسم المجلة أو الدار."]
+    ];
+    box.innerHTML=`<div class="step-grid">${steps.map(([h,tm,desc,ex])=>`
+      <div class="step-item">
+        <div class="step-head"><h4>${esc(h)}</h4><span class="badge-time">${esc(tm)}</span></div>
+        <p style="font-size:.92rem">${esc(desc)}</p>
+        <div class="sample-quote"><strong>مثال صياغة:</strong> ${esc(ex)}</div>
+      </div>`).join("")}</div>`;
+  } else {
+    box.innerHTML=`
+      <div class="info-box"><h3>كلمات مفتاحية للبحث في قواعد البيانات</h3><p>${esc(t.field)}، ${esc(t.title)}، جودة التعليم، التقويم التربوي، التنمية المهنية للمعلم.</p></div>
+      <div class="info-box"><h3>قائمة فحص قبل التسليم</h3><ul class="info-list"><li>تطابق العنوان في الغلاف والفهرس والمقدمة والخاتمة.</li><li>وضوح الأسئلة الفرعية وتوافقها مع الأهداف والتوصيات.</li><li>توثيق كل اقتباس داخل النص ومطابقته لقائمة المراجع.</li><li>التدقيق اللغوي والإملائي وتوحيد نوع الخط وحجمه.</li></ul></div>`;
+  }
+}
+
+document.querySelectorAll(".subtab").forEach(b=>b.onclick=()=>{ currentSubTab=b.dataset.sub; document.querySelectorAll(".subtab").forEach(x=>x.classList.toggle("active",x===b)); renderDetailBody(); });
+document.getElementById("backToTopicsBtn").onclick=()=>{ document.getElementById("detailPage").hidden=true; document.getElementById("studentBarCard").hidden=false; };
+
+document.getElementById("confirmPickBtn").onclick=async()=>{
+  const name=document.getElementById("studentName").value.trim();
+  const group=document.getElementById("studentGroup").value.trim();
+  if(name.length<2) return toast("ارجع واكتب اسم الطالب أولاً");
+  if(!currentTopic) return;
+  const id=slug(name,group);
+  const rec={id,studentName:name,studentGroup:group,topicId:currentTopic.id,topicTitle:currentTopic.title,topicField:currentTopic.field,updatedAt:new Date().toISOString()};
+  localSelections=[...localSelections.filter(x=>x.id!==id),rec];
+  localStorage.setItem(SEL_CACHE,JSON.stringify(localSelections));
+  updateTeacherTab(); renderTopics();
+  await setDoc(doc(selectionsRef,id),rec,{merge:true}).catch(()=>toast("حُفظ محلياً — راجع قواعد Firestore"));
+  const st=students.find(x=>x.name.trim()===name);
+  if(st) await setDoc(doc(studentsRef,st.id),{topic:currentTopic.title},{merge:true}).catch(()=>{});
+  toast("تم تأكيد اختيارك وإرساله إلى لوحة المعلم");
+};
+
+document.getElementById("copyFullGuideBtn").onclick=()=>{
+  if(!currentTopic) return;
+  const txt=`البحث: ${currentTopic.title}\nالتخصص: ${currentTopic.field}\nالمنهج: ${currentTopic.method}\nالأداة: ${currentTopic.tool}\nالعينة: ${currentTopic.sample}\n\nخطوات الكتابة:\n1. الغلاف\n2. المقدمة\n3. المشكلة والأسئلة\n4. الأهداف والحدود\n5. الإطار النظري والدراسات السابقة\n6. المنهجية والأداة\n7. النتائج والتوصيات\n8. المراجع والملاحق`;
+  navigator.clipboard?.writeText(txt).then(()=>toast("تم نسخ الصفحة التفصيلية"));
+};
 
 function renderHonor(){
-  const top3=[...students].sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,3), medals=["🥇","🥈","🥉"];
-  document.getElementById("honorGrid").innerHTML=top3.map((s,i)=>`<div class="honor-item" data-id="${esc(s.id)}"><div><strong>${esc(s.name)}</strong><small>${esc(s.badge||tier(s.score).title)} • ${esc(s.score)}/${CFG.maxScore}</small></div><div class="honor-rank">${medals[i]||""}</div></div>`).join("");
-  document.querySelectorAll(".honor-item").forEach(el=>el.onclick=()=>{ const s=students.find(x=>x.id===el.dataset.id); if(s){ switchTab("student"); renderResult(s); } });
+  const top3=[...students].sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,3);
+  document.getElementById("honorGrid").innerHTML=top3.map((s,i)=>`<div class="topic-card" style="cursor:pointer" data-bn="${esc(s.name)}"><span class="tag">${["🥇","🥈","🥉"][i]} ${esc(s.score)}/${CFG.maxScore}</span><h4>${esc(s.name)}</h4><p style="font-size:.82rem;color:var(--muted)">${esc(s.topic||"")}</p></div>`).join("");
+  document.querySelectorAll("[data-bn]").forEach(el=>el.onclick=()=>{ document.getElementById("badgeQuery").value=el.dataset.bn; showBadge(el.dataset.bn); });
 }
-function renderChips(){
-  document.getElementById("quickChips").innerHTML=students.slice(0,8).map(s=>`<button type="button" class="chip" data-name="${esc(s.name)}">${esc(s.name)}</button>`).join("");
-  document.querySelectorAll("#quickChips .chip").forEach(b=>b.onclick=()=>{ document.getElementById("nameInput").value=b.dataset.name; doSearch(); });
+function showBadge(q){
+  const s=students.find(x=>x.name.trim()===q.trim())||students.find(x=>x.name.includes(q.trim()));
+  document.getElementById("badgeResult").innerHTML = s
+    ? `<div class="info-box"><h3>${esc(s.name)} — ${esc(s.badge||"وسام التقدير")} (${esc(s.score)}/${CFG.maxScore})</h3><p>${esc(s.topic||"")}</p><div class="sample-quote">${esc(s.note||"لا توجد ملاحظات.")}</div></div>`
+    : `<p style="color:var(--danger)">لم يتم العثور على الطالب.</p>`;
 }
-function renderResult(s){
-  lastSelectedStudentId=s.id; const t=tier(s.score), r=rankOf(s.id), sigImg=getSignatureImg();
-  document.getElementById("resultArea").innerHTML=`<article class="result-card"><div class="card-hero"><div><h2 style="font-size:1.3rem">${esc(s.name)}</h2><p style="opacity:.9;font-size:.88rem">${esc(s.topic||"حلقة بحث تربوية")}</p></div><span class="btn btn-gold btn-sm">${esc(s.badge||"وسام "+t.title)}</span></div><div class="card-body"><div class="medal-stage">${medalSVG(s,t,r)}<div style="font-weight:800">${esc(s.badge||"وسام "+t.title)}</div></div><div class="metrics"><div class="meter-row"><div class="mini-stat"><span>الدرجة</span><strong>${esc(s.score)} / ${CFG.maxScore}</strong></div><div class="mini-stat"><span>التقدير والترتيب</span><strong>${esc(t.title)} (#${esc(r)})</strong></div></div><div class="bar"><i style="width:${t.pct}%;background:linear-gradient(90deg,${t.c1},${t.c2})"></i></div><div class="note-box"><div style="font-size:.8rem;font-weight:800;color:#92400e;margin-bottom:4px">ملاحظات المدرّس</div><p>${esc(s.note||"لا توجد ملاحظات إضافية حالياً.")}</p></div><div class="sig-box"><div><small style="color:var(--muted)">اعتماد المدرّس:</small> <strong>${esc(CFG.author)}</strong></div>${sigImg?`<img class="sig-img" src="${esc(sigImg)}" alt="توقيع">`:`<span class="sig-script">${esc(CFG.signatureText)}</span>`}</div></div></div><div class="card-foot"><div>${s.url?`<a class="archive-link" href="${esc(s.url)}" target="_blank" rel="noopener">🔗 فتح رابط البحث المرفق</a>`:""}</div><div style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" id="askAboutStudentBtn">💬 استشارة</button><button class="btn btn-navy btn-sm" onclick="window.print()">🖨️ طباعة / PDF</button></div></div></article>`;
-  document.getElementById("askAboutStudentBtn").onclick=()=>{ document.getElementById("chatStudentSelect").value=s.id; switchTab("chat"); };
-}
-function doSearch(){
-  const q=document.getElementById("nameInput").value.trim(), area=document.getElementById("resultArea");
-  if(!q){ area.innerHTML=`<div class="empty">اكتب اسم الطالب أولاً.</div>`; return; }
-  const found=students.find(s=>s.name.trim()===q)||students.find(s=>s.name.includes(q));
-  if(!found){ area.innerHTML=`<div class="empty">لم يتم العثور على اسم "${esc(q)}".</div>`; return; }
-  renderResult(found);
-}
-document.getElementById("searchBtn").onclick=doSearch;
-document.getElementById("nameInput").addEventListener("keydown",e=>{ if(e.key==="Enter") doSearch(); });
+document.getElementById("badgeBtn").onclick=()=>showBadge(document.getElementById("badgeQuery").value);
 
 function renderArchive(){
-  document.getElementById("archiveGrid").innerHTML=students.map(s=>`<div class="archive-card"><div class="archive-meta"><span>${esc(s.name)}</span><strong>${esc(s.score)}/${CFG.maxScore}</strong></div><h4 style="font-size:.98rem;font-weight:800">${esc(s.topic||"عنوان البحث غير محدد")}</h4><p style="font-size:.86rem;color:var(--muted)">${esc(s.note||"—")}</p><div style="display:flex;justify-content:space-between;align-items:center">${s.url?`<a class="archive-link" href="${esc(s.url)}" target="_blank" rel="noopener">رابط البحث ↗</a>`:`<span style="font-size:.8rem;color:var(--muted)">بدون رابط</span>`}<button class="btn btn-ghost btn-sm" data-open="${esc(s.id)}">عرض الوسام</button></div></div>`).join("");
-  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{ const s=students.find(x=>x.id===b.dataset.open); if(s){ switchTab("student"); renderResult(s); } });
+  document.getElementById("archiveGrid").innerHTML=students.map(s=>`<div class="topic-card"><span class="tag">${esc(s.score)}/${CFG.maxScore}</span><h4>${esc(s.name)}</h4><p style="font-size:.85rem">${esc(s.topic||"")}</p><small style="color:var(--muted)">${esc(s.note||"")}</small></div>`).join("");
 }
-
-function renderChatContext(){ const sel=document.getElementById("chatStudentSelect"), cur=sel.value; sel.innerHTML=`<option value="">بحث عام (بدون طالب محدد)</option>`+students.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} — ${esc(s.topic||"")}</option>`).join(""); sel.value=cur; }
-function renderChatLog(){ const log=document.getElementById("chatLog"); log.innerHTML=chatHistory.length?chatHistory.map(m=>`<div class="msg ${m.role==="user"?"user":"bot"}">${esc(m.text)}</div>`).join(""):`<div class="msg bot">أهلاً بك! اختر طالباً أو اكتب سؤالك حول صياغة المشكلة، الفرضيات، المراجع، أو تطوير البحث.</div>`; log.scrollTop=log.scrollHeight; }
-function localCoachReply(prompt,s){ const ctx=s?`لبحث "${s.topic}" (${s.score}/${CFG.maxScore})`:"للبحث التربوي"; return `توجيه منهجي ${ctx}:\n1. حدد المتغير المستقل والتابع بدقة.\n2. اربط السؤال الرئيس بـ 2–3 أسئلة فرعية قابلة للقياس.\n3. استند إلى مراجع حديثة ووثّقها بأسلوب APA.\n4. عالج ملاحظة المدرّس مباشرة.`; }
-async function askAssistant(prompt){
-  chatHistory.push({role:"user",text:prompt}); localStorage.setItem("msad_chat_v1",JSON.stringify(chatHistory)); renderChatLog();
-  const s=students.find(x=>x.id===document.getElementById("chatStudentSelect").value);
-  let reply="";
-  try{
-    if(!CFG.geminiKey) throw new Error("no key");
-    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(CFG.geminiKey)}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:`أنت مساعد بحث تربوي.\n${s?`الطالب: ${s.name} | البحث: ${s.topic} | الملاحظة: ${s.note}\n`:""}السؤال: ${prompt}`}]}]})});
-    const data=await res.json(); reply=data?.candidates?.[0]?.content?.parts?.[0]?.text||localCoachReply(prompt,s);
-  }catch{ reply=localCoachReply(prompt,s); }
-  chatHistory.push({role:"bot",text:reply}); localStorage.setItem("msad_chat_v1",JSON.stringify(chatHistory)); renderChatLog();
-}
-document.getElementById("chatForm").onsubmit=e=>{ e.preventDefault(); const inp=document.getElementById("chatInput"), val=inp.value.trim(); if(!val) return; inp.value=""; askAssistant(val); };
-document.querySelectorAll(".cprompt").forEach(b=>b.onclick=()=>askAssistant(b.dataset.p));
-document.getElementById("clearChatBtn").onclick=()=>{ chatHistory=[]; localStorage.removeItem("msad_chat_v1"); renderChatLog(); };
 
 function renderTeacher(){
-  const view=document.getElementById("teacherView");
-  if(!unlocked){
-    view.innerHTML=`<div class="login-box"><h3>دخول لوحة المعلم</h3><input type="password" id="pinInput" placeholder="أدخل رمز PIN"><button class="btn btn-navy" style="width:100%" id="pinBtn">دخول</button></div>`;
-    document.getElementById("pinBtn").onclick=()=>{ if(document.getElementById("pinInput").value.trim()===CFG.pin){ unlocked=true; sessionStorage.setItem("msad_pin_ok","1"); renderTeacher(); } else toast("رمز PIN غير صحيح"); };
+  const p=document.getElementById("teacherPanel");
+  if(!teacherUnlocked){
+    p.innerHTML=`<div style="max-width:340px;margin:0 auto;text-align:center"><h3>دخول لوحة المعلم</h3><input type="password" id="tPin" placeholder="رمز PIN" style="margin:12px 0;text-align:center"><button class="btn btn-primary" style="width:100%" id="tPinBtn">دخول</button></div>`;
+    document.getElementById("tPinBtn").onclick=()=>{ if(document.getElementById("tPin").value.trim()===CFG.pin){ teacherUnlocked=true; sessionStorage.setItem("msad_t_ok","1"); renderTeacher(); } else toast("رمز غير صحيح"); };
     return;
   }
-  const sigImg=getSignatureImg();
-  const totalSel = mergedSelections().length;
-  view.innerHTML=`
-    <div class="toolbar"><h3>إدارة الطلاب والأوسمة</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-gold btn-sm" id="saveAllBtn">حفظ التعديلات</button><button class="btn btn-ghost btn-sm" id="exportCsvBtn">تصدير CSV</button><button class="btn btn-ghost btn-sm" id="lockBtn">قفل</button></div></div>
-    <div class="sig-panel"><div><strong>توقيع الاعتماد:</strong> ${sigImg?`<img class="sig-img" src="${esc(sigImg)}" alt="توقيع">`:`<span class="sig-script">${esc(CFG.signatureText)}</span>`}</div><div style="display:flex;gap:8px"><label class="btn btn-ghost btn-sm" style="cursor:pointer">رفع توقيع <input type="file" id="sigFile" accept="image/*" hidden></label><button class="btn btn-ghost btn-sm" id="clearSigBtn">إزالة</button></div></div>
-    <div class="add-row"><input type="text" id="newName" placeholder="اسم الطالب الجديد"><input type="number" id="newScore" min="0" max="${CFG.maxScore}" value="15" style="max-width:110px"><button class="btn btn-navy btn-sm" id="addStudentBtn">+ إضافة طالب</button></div>
-    <div class="filters-bar"><input type="search" id="tSearch" placeholder="بحث بالاسم أو العنوان..." value="${esc(teacherFilter.q)}"><select id="tSort"><option value="name" ${teacherFilter.sort==="name"?"selected":""}>ترتيب أبجدي</option><option value="scoreDesc" ${teacherFilter.sort==="scoreDesc"?"selected":""}>الأعلى درجة</option><option value="scoreAsc" ${teacherFilter.sort==="scoreAsc"?"selected":""}>الأقل درجة</option></select><label style="display:flex;align-items:center;gap:6px;font-size:.86rem"><input type="checkbox" id="tOnlyEmpty" ${teacherFilter.onlyEmpty?"checked":""}> بدون ملاحظة</label></div>
-    <div class="student-rows" id="studentRows"></div>
-    <h3 style="margin-top:22px" id="teacherSelHeading">اختيارات الطلاب المسجلة (${totalSel})</h3>
-    <div style="overflow-x:auto"><table class="sel-table"><thead><tr><th>الطالب</th><th>الشعبة</th><th>البحث المختار</th><th>التخصص</th><th>إجراء</th></tr></thead><tbody id="teacherSelBody"></tbody></table></div>`;
-  document.getElementById("lockBtn").onclick=()=>{ unlocked=false; sessionStorage.removeItem("msad_pin_ok"); renderTeacher(); };
-  document.getElementById("sigFile").onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ localStorage.setItem("msad_sig_img",r.result); renderTeacher(); toast("تم حفظ التوقيع"); }; r.readAsDataURL(f); };
-  document.getElementById("clearSigBtn").onclick=()=>{ localStorage.removeItem("msad_sig_img"); renderTeacher(); };
-  document.getElementById("addStudentBtn").onclick=async()=>{ const name=document.getElementById("newName").value.trim(), score=Math.max(0,Math.min(CFG.maxScore,Number(document.getElementById("newScore").value||0))); if(!name) return toast("أدخل اسم الطالب"); const id=String(Date.now()); await setDoc(doc(colRef,id),{id,name,score,badge:"",topic:"",url:"",note:""}).catch(e=>showDbError(e,"تعذر الإضافة")); document.getElementById("newName").value=""; toast("تمت الإضافة"); };
-  document.getElementById("tSearch").oninput=e=>{ teacherFilter.q=e.target.value; renderTeacherRows(); };
-  document.getElementById("tSort").onchange=e=>{ teacherFilter.sort=e.target.value; renderTeacherRows(); };
-  document.getElementById("tOnlyEmpty").onchange=e=>{ teacherFilter.onlyEmpty=e.target.checked; renderTeacherRows(); };
-  document.getElementById("saveAllBtn").onclick=saveDirtyRows;
-  document.getElementById("exportCsvBtn").onclick=()=>{ const rows=[["الاسم","الدرجة","الوسام","عنوان البحث","الرابط","الملاحظة"],...students.map(s=>[s.name,s.score,s.badge,s.topic,s.url,s.note])]; const csv="\ufeff"+rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n"); const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download="students.csv"; a.click(); };
-  renderTeacherRows(); renderTeacherSelections();
-}
-
-function renderTeacherSelections(){
-  const body=document.getElementById("teacherSelBody");
-  const head=document.getElementById("teacherSelHeading");
   const rows=mergedSelections();
-  if(head) head.textContent=`اختيارات الطلاب المسجلة (${rows.length})`;
-  if(!body) return;
-  body.innerHTML=rows.map(s=>`
-    <tr>
-      <td><strong>${esc(s.studentName)}</strong></td>
-      <td>${esc(s.studentGroup||"—")}</td>
-      <td>${esc(s.topicTitle)}</td>
-      <td>${esc(s.topicField||"—")}</td>
-      <td style="display:flex;gap:6px;flex-wrap:wrap">
-        <button class="btn btn-gold btn-sm" data-apply-sel="${esc(s.id)}">اعتماد</button>
-        <button class="btn btn-danger btn-sm" data-delsel="${esc(s.id)}">حذف</button>
-      </td>
-    </tr>`).join("")||`<tr><td colspan="5" style="text-align:center;color:var(--muted)">لا توجد اختيارات مسجلة بعد.</td></tr>`;
-
-  body.querySelectorAll("[data-apply-sel]").forEach(btn=>{
-    btn.onclick=async()=>{
-      const rec=rows.find(x=>x.id===btn.dataset.applySel);
-      if(!rec) return;
-      const match=students.find(s=>s.name.trim()===rec.studentName.trim());
-      if(match){
-        await setDoc(doc(colRef,match.id),{topic:rec.topicTitle},{merge:true}).catch(e=>showDbError(e,"تعذر اعتماد البحث"));
-        toast(`تم اعتماد البحث لـ ${match.name}`);
-      } else {
-        const id=String(Date.now());
-        await setDoc(doc(colRef,id),{id,name:rec.studentName,score:0,badge:"",topic:rec.topicTitle,url:"",note:""}).catch(e=>showDbError(e,"تعذر إنشاء سجل الطالب"));
-        toast(`تم إنشاء سجل واعتماد البحث لـ ${rec.studentName}`);
-      }
-    };
+  p.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h3>اختيارات الطلاب المسجلة (${rows.length})</h3><button class="btn btn-outline btn-sm" id="tLock">قفل</button></div>
+    <table class="sel-table"><thead><tr><th>الطالب</th><th>الشعبة</th><th>البحث</th><th>التخصص</th><th>إجراء</th></tr></thead><tbody>
+      ${rows.map(r=>`<tr><td><strong>${esc(r.studentName)}</strong></td><td>${esc(r.studentGroup||"—")}</td><td>${esc(r.topicTitle)}</td><td>${esc(r.topicField||"—")}</td><td style="display:flex;gap:6px"><button class="btn btn-primary btn-sm" data-app="${esc(r.id)}">اعتماد</button><button class="btn btn-danger btn-sm" data-del="${esc(r.id)}">حذف</button></td></tr>`).join("")||`<tr><td colspan="5" style="text-align:center;color:var(--muted)">لا توجد اختيارات بعد.</td></tr>`}
+    </tbody></table>`;
+  document.getElementById("tLock").onclick=()=>{ teacherUnlocked=false; sessionStorage.removeItem("msad_t_ok"); renderTeacher(); };
+  p.querySelectorAll("[data-app]").forEach(b=>b.onclick=async()=>{
+    const r=rows.find(x=>x.id===b.dataset.app); if(!r) return;
+    const st=students.find(x=>x.name.trim()===r.studentName.trim());
+    await setDoc(doc(studentsRef,st?st.id:String(Date.now())),{id:st?st.id:String(Date.now()),name:r.studentName,score:st?.score||0,badge:st?.badge||"",topic:r.topicTitle,note:st?.note||""},{merge:true});
+    toast("تم اعتماد البحث");
   });
-
-  body.querySelectorAll("[data-delsel]").forEach(btn=>{
-    btn.onclick=async()=>{
-      const id=btn.dataset.delsel;
-      localSelections=localSelections.filter(x=>x.id!==id);
-      localStorage.setItem(SEL_CACHE_KEY,JSON.stringify(localSelections));
-      await deleteDoc(doc(selectionsRef,id)).catch(()=>{});
-      updateTeacherBadge();
-      renderTeacherSelections();
-      toast("تم حذف الاختيار");
-    };
+  p.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{
+    const id=b.dataset.del; localSelections=localSelections.filter(x=>x.id!==id); localStorage.setItem(SEL_CACHE,JSON.stringify(localSelections));
+    await deleteDoc(doc(selectionsRef,id)).catch(()=>{}); updateTeacherTab(); renderTeacher();
   });
 }
 
-function renderTeacherRows(){
-  const box=document.getElementById("studentRows"); if(!box) return;
-  let list=[...students];
-  if(teacherFilter.q){ const q=teacherFilter.q.toLowerCase(); list=list.filter(s=>`${s.name} ${s.topic||""} ${s.note||""}`.toLowerCase().includes(q)); }
-  if(teacherFilter.onlyEmpty) list=list.filter(s=>!(s.note||"").trim());
-  if(teacherFilter.sort==="scoreDesc") list.sort((a,b)=>(b.score||0)-(a.score||0)); else if(teacherFilter.sort==="scoreAsc") list.sort((a,b)=>(a.score||0)-(b.score||0)); else list.sort((a,b)=>a.name.localeCompare(b.name,"ar"));
-  box.innerHTML=list.map(s=>`<div class="edit-row ${dirtyIds.has(s.id)?"dirty":""}" data-id="${esc(s.id)}"><div style="font-weight:800;padding-top:8px">${esc(s.name)}</div><input type="number" class="f-score" min="0" max="${CFG.maxScore}" value="${esc(s.score)}"><div><input type="text" class="f-badge" placeholder="اسم الوسام" value="${esc(s.badge||"")}"><div class="extra-fields"><input type="text" class="f-topic" placeholder="عنوان البحث" value="${esc(s.topic||"")}"><input type="url" class="f-url" placeholder="رابط البحث" value="${esc(s.url||"")}"></div></div><div class="note-col"><textarea class="f-note" placeholder="ملاحظات المدرّس">${esc(s.note||"")}</textarea><div class="quick-notes">${CFG.quickNotes.map(qn=>`<button type="button" class="qnote" data-qn="${esc(qn)}">+ ${esc(qn)}</button>`).join("")}</div></div><button class="btn btn-danger btn-sm del-btn">حذف</button></div>`).join("");
-  box.querySelectorAll(".edit-row").forEach(row=>{
-    const id=row.dataset.id;
-    row.querySelectorAll("input,textarea").forEach(inp=>inp.oninput=()=>{ dirtyIds.add(id); row.classList.add("dirty"); });
-    row.querySelectorAll(".qnote").forEach(btn=>btn.onclick=()=>{ const ta=row.querySelector(".f-note"); ta.value=ta.value?`${ta.value} — ${btn.dataset.qn}`:btn.dataset.qn; dirtyIds.add(id); row.classList.add("dirty"); });
-    row.querySelector(".del-btn").onclick=async()=>{ if(!confirm("حذف سجل الطالب؟")) return; await deleteDoc(doc(colRef,id)).catch(e=>showDbError(e,"تعذر الحذف")); dirtyIds.delete(id); toast("تم الحذف"); };
-  });
-}
-async function saveDirtyRows(){
-  const rows=[...document.querySelectorAll(".edit-row")], targets=dirtyIds.size?rows.filter(r=>dirtyIds.has(r.dataset.id)):rows;
-  for(const row of targets){
-    const id=row.dataset.id, orig=students.find(s=>s.id===id)||{id,name:""};
-    await setDoc(doc(colRef,id),{id,name:orig.name,score:Math.max(0,Math.min(CFG.maxScore,Number(row.querySelector(".f-score").value||0))),badge:row.querySelector(".f-badge").value.trim(),topic:row.querySelector(".f-topic").value.trim(),url:row.querySelector(".f-url").value.trim(),note:row.querySelector(".f-note").value.trim()},{merge:true}).catch(e=>showDbError(e,"تعذر الحفظ"));
-  }
-  dirtyIds.clear(); toast("تم حفظ التعديلات في Firestore");
-}
-
-function switchTab(name){
-  const map={student:"studentView",topics:"topicsView",archive:"archiveView",chat:"chatView",teacher:"teacherView"};
-  Object.entries(map).forEach(([k,id])=>document.getElementById(id).classList.toggle("hidden",k!==name));
-  document.querySelectorAll(".nav-tab").forEach(b=>b.classList.remove("active"));
-  document.getElementById("tab"+name[0].toUpperCase()+name.slice(1)).classList.add("active");
-  if(name==="topics"){ updatePickedBanner(); renderTopicsGrid(); }
-  if(name==="teacher") renderTeacher();
-  if(name==="chat") renderChatLog();
-}
-["student","topics","archive","chat","teacher"].forEach(n=>document.getElementById("tab"+n[0].toUpperCase()+n.slice(1)).onclick=()=>switchTab(n));
-
-document.getElementById("qrBtn").onclick=()=>{ document.getElementById("qrImg").src=`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(location.href)}`; document.getElementById("qrModal").classList.add("open"); };
-document.getElementById("qrClose").onclick=()=>document.getElementById("qrModal").classList.remove("open");
+document.querySelectorAll(".tab").forEach(tab=>tab.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active")); tab.classList.add("active");
+  const v=tab.dataset.tab;
+  ["research","badges","archive","teacher"].forEach(k=>document.getElementById("view-"+k).hidden=(k!==v));
+  if(v==="teacher") renderTeacher();
+});
+document.getElementById("topicSearch").oninput=renderTopics;
+document.getElementById("topicField").onchange=renderTopics;
+document.getElementById("studentName").oninput=renderTopics;
 
 const themeBtn=document.getElementById("themeBtn");
-function applyTheme(t){ document.documentElement.dataset.theme=t; localStorage.setItem("msad_theme",t); themeBtn.textContent=t==="dark"?"☀️":"🌙"; }
+const applyTheme=t=>{ document.documentElement.dataset.theme=t; localStorage.setItem("msad_theme",t); themeBtn.textContent=t==="dark"?"☀️":"🌙"; };
 applyTheme(localStorage.getItem("msad_theme")||"light");
 themeBtn.onclick=()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
 
-populateFieldFilter(); updatePickedBanner(); renderTopicsGrid(); renderHonor(); renderChips(); renderArchive(); renderChatContext(); updateTeacherBadge();
+populateFields(); renderTopics(); renderHonor(); renderArchive(); updateTeacherTab();
 </script>
 </body>
 </html>
