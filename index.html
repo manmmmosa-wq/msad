@@ -232,7 +232,7 @@ button,input,select,textarea{font-family:inherit}
       <div class="honor-head" style="margin-bottom:4px">
         <div>
           <h2 style="font-size:1.18rem">📝 اختيار عنوان البحث (50 بحثاً)</h2>
-          <p style="color:var(--muted);font-size:.85rem">أدخل اسمك والشعبة ثم اختر البحث المناسب ليُحفظ في قاعدة البيانات.</p>
+          <p style="color:var(--muted);font-size:.85rem">أدخل اسمك والشعبة ثم اختر البحث المناسب ليُحفظ في قاعدة البيانات ويظهر في لوحة المعلم.</p>
         </div>
         <span id="topicsCountLabel" class="topic-tag">50 بحث</span>
       </div>
@@ -391,7 +391,11 @@ const SEED_TOPICS = [
   { id:"t50", title:"دور التعليم المهني في سوق العمل", field:"التعليم المهني", desc:"مواءمة المهارات المهنية مع احتياجات السوق." }
 ];
 
-let students = structuredClone(SEED), topics = structuredClone(SEED_TOPICS), selections = [];
+const SEL_CACHE_KEY = "msad_selections_cache_v1";
+let students = structuredClone(SEED);
+let topics = structuredClone(SEED_TOPICS);
+let selections = [];
+let localSelections = JSON.parse(localStorage.getItem(SEL_CACHE_KEY) || "[]");
 let seededStudentsOnce = false, seededTopicsOnce = false, dirtyIds = new Set();
 let teacherFilter = { q:"", sort:"name", onlyEmpty:false };
 let unlocked = sessionStorage.getItem("msad_pin_ok") === "1";
@@ -403,6 +407,19 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const slugKey = (name, grp) => `${(name||"").trim().toLowerCase()}_${(grp||"").trim().toLowerCase()}`.replace(/[^a-z0-9\u0600-\u06ff_-]+/g,"_") || String(Date.now());
 function toast(msg){ const el=document.getElementById("toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("show"),2600); }
 function showDbError(err, fallback){ toast(`${fallback}${err?.code?` (${err.code})`:""}`); console.error(err); }
+
+function mergedSelections(){
+  const map = new Map();
+  for(const s of localSelections) map.set(s.id, s);
+  for(const s of selections) map.set(s.id, s);
+  return [...map.values()].sort((a,b)=>(b.updatedAt||"").localeCompare(a.updatedAt||""));
+}
+
+function updateTeacherBadge(){
+  const tab = document.getElementById("tabTeacher");
+  const total = mergedSelections().length;
+  tab.textContent = total ? `🔐 المعلم (${total})` : "🔐 المعلم";
+}
 
 function tier(score){
   const pct = Math.max(0, Math.min(100, (Number(score||0)/CFG.maxScore)*100));
@@ -443,9 +460,13 @@ onSnapshot(topicsRef, async snap => {
 
 onSnapshot(selectionsRef, snap => {
   selections = snap.docs.map(d=>({id:d.id,...d.data()}));
-  updatePickedBanner(); renderTopicsGrid();
+  updatePickedBanner(); renderTopicsGrid(); updateTeacherBadge();
   if(!document.getElementById("teacherView").classList.contains("hidden") && unlocked) renderTeacherSelections();
-}, ()=>{});
+}, err => {
+  showDbError(err,"تعذر قراءة الاختيارات من Firestore");
+  updateTeacherBadge();
+  renderTeacherSelections();
+});
 
 function populateFieldFilter(){
   const sel=document.getElementById("topicFieldFilter"), cur=sel.value;
@@ -459,7 +480,8 @@ function currentStudentSelection(){
   const group=document.getElementById("pickStudentGroup").value.trim();
   if(!name) return null;
   const key=slugKey(name,group);
-  return selections.find(s=>s.id===key) || selections.find(s=>s.studentName.trim()===name) || null;
+  const all = mergedSelections();
+  return all.find(s=>s.id===key) || all.find(s=>s.studentName.trim()===name) || null;
 }
 
 function updatePickedBanner(){
@@ -469,19 +491,58 @@ function updatePickedBanner(){
   banner.classList.add("show");
 }
 
+async function handleTopicPick(topicId){
+  const name=document.getElementById("pickStudentName").value.trim();
+  const group=document.getElementById("pickStudentGroup").value.trim();
+  if(name.length<2) return toast("أدخل اسم الطالب أولاً");
+  localStorage.setItem("msad_student_name",name);
+  localStorage.setItem("msad_student_group",group);
+
+  const topic=topics.find(x=>x.id===topicId);
+  if(!topic) return;
+
+  const selId=slugKey(name,group);
+  const record={
+    id:selId,
+    studentName:name,
+    studentGroup:group,
+    topicId:topic.id,
+    topicTitle:topic.title,
+    topicField:topic.field||"",
+    updatedAt:new Date().toISOString()
+  };
+
+  localSelections = [...localSelections.filter(x=>x.id!==selId), record];
+  localStorage.setItem(SEL_CACHE_KEY, JSON.stringify(localSelections));
+  updatePickedBanner();
+  renderTopicsGrid();
+  updateTeacherBadge();
+  if(!document.getElementById("teacherView").classList.contains("hidden") && unlocked) renderTeacherSelections();
+
+  await setDoc(doc(selectionsRef,selId),record,{merge:true})
+    .catch(e=>showDbError(e,"حُفظ محلياً وتعذّر رفعه لـ Firestore"));
+
+  const match=students.find(s=>s.name.trim()===name);
+  if(match){
+    await setDoc(doc(colRef,match.id),{topic:topic.title},{merge:true}).catch(()=>{});
+  }
+  toast(`تم تسجيل "${topic.title}" وظهوره في لوحة التحكم`);
+}
+
 function renderTopicsGrid(){
   const box=document.getElementById("topicsContainer");
   if(!box) return;
   const field=document.getElementById("topicFieldFilter").value;
   const q=document.getElementById("topicSearchInput").value.trim().toLowerCase();
   const rec=currentStudentSelection();
+  const allSel=mergedSelections();
   const filtered=topics.filter(t=>(!field||t.field===field)&&(!q||`${t.title} ${t.field||""} ${t.desc||""}`.toLowerCase().includes(q)));
   document.getElementById("topicsCountLabel").textContent=`${filtered.length} / ${topics.length} بحث`;
   box.className = topicsLayout==="list" ? "topics-list" : "topics-grid";
 
   if(!filtered.length){ box.innerHTML=`<div class="empty">لا توجد أبحاث مطابقة.</div>`; return; }
   box.innerHTML = filtered.map((t,idx)=>{
-    const count=selections.filter(s=>s.topicId===t.id).length;
+    const count=allSel.filter(s=>s.topicId===t.id).length;
     const isSel=rec && rec.topicId===t.id;
     const num=String(idx+1).padStart(2,"0");
     if(topicsLayout==="list"){
@@ -500,18 +561,7 @@ function renderTopicsGrid(){
     </div>`;
   }).join("");
 
-  box.querySelectorAll("[data-pick]").forEach(btn=>btn.onclick=async()=>{
-    const name=document.getElementById("pickStudentName").value.trim();
-    const group=document.getElementById("pickStudentGroup").value.trim();
-    if(name.length<2) return toast("أدخل اسم الطالب أولاً");
-    localStorage.setItem("msad_student_name",name); localStorage.setItem("msad_student_group",group);
-    const topic=topics.find(x=>x.id===btn.dataset.pick); if(!topic) return;
-    const selId=slugKey(name,group);
-    await setDoc(doc(selectionsRef,selId),{id:selId,studentName:name,studentGroup:group,topicId:topic.id,topicTitle:topic.title,topicField:topic.field||"",updatedAt:new Date().toISOString()},{merge:true}).catch(e=>showDbError(e,"تعذر تسجيل الاختيار"));
-    const match=students.find(s=>s.name.trim()===name);
-    if(match) await setDoc(doc(colRef,match.id),{topic:topic.title},{merge:true}).catch(()=>{});
-    toast(`تم تسجيل "${topic.title}" باسم ${name}`);
-  });
+  box.querySelectorAll("[data-pick]").forEach(btn=>btn.onclick=()=>handleTopicPick(btn.dataset.pick));
 }
 
 document.getElementById("pickStudentName").value=localStorage.getItem("msad_student_name")||"";
@@ -580,13 +630,14 @@ function renderTeacher(){
     return;
   }
   const sigImg=getSignatureImg();
+  const totalSel = mergedSelections().length;
   view.innerHTML=`
     <div class="toolbar"><h3>إدارة الطلاب والأوسمة</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-gold btn-sm" id="saveAllBtn">حفظ التعديلات</button><button class="btn btn-ghost btn-sm" id="exportCsvBtn">تصدير CSV</button><button class="btn btn-ghost btn-sm" id="lockBtn">قفل</button></div></div>
     <div class="sig-panel"><div><strong>توقيع الاعتماد:</strong> ${sigImg?`<img class="sig-img" src="${esc(sigImg)}" alt="توقيع">`:`<span class="sig-script">${esc(CFG.signatureText)}</span>`}</div><div style="display:flex;gap:8px"><label class="btn btn-ghost btn-sm" style="cursor:pointer">رفع توقيع <input type="file" id="sigFile" accept="image/*" hidden></label><button class="btn btn-ghost btn-sm" id="clearSigBtn">إزالة</button></div></div>
     <div class="add-row"><input type="text" id="newName" placeholder="اسم الطالب الجديد"><input type="number" id="newScore" min="0" max="${CFG.maxScore}" value="15" style="max-width:110px"><button class="btn btn-navy btn-sm" id="addStudentBtn">+ إضافة طالب</button></div>
     <div class="filters-bar"><input type="search" id="tSearch" placeholder="بحث بالاسم أو العنوان..." value="${esc(teacherFilter.q)}"><select id="tSort"><option value="name" ${teacherFilter.sort==="name"?"selected":""}>ترتيب أبجدي</option><option value="scoreDesc" ${teacherFilter.sort==="scoreDesc"?"selected":""}>الأعلى درجة</option><option value="scoreAsc" ${teacherFilter.sort==="scoreAsc"?"selected":""}>الأقل درجة</option></select><label style="display:flex;align-items:center;gap:6px;font-size:.86rem"><input type="checkbox" id="tOnlyEmpty" ${teacherFilter.onlyEmpty?"checked":""}> بدون ملاحظة</label></div>
     <div class="student-rows" id="studentRows"></div>
-    <h3 style="margin-top:22px">اختيارات الطلاب المسجلة (${selections.length})</h3>
+    <h3 style="margin-top:22px" id="teacherSelHeading">اختيارات الطلاب المسجلة (${totalSel})</h3>
     <div style="overflow-x:auto"><table class="sel-table"><thead><tr><th>الطالب</th><th>الشعبة</th><th>البحث المختار</th><th>التخصص</th><th>إجراء</th></tr></thead><tbody id="teacherSelBody"></tbody></table></div>`;
   document.getElementById("lockBtn").onclick=()=>{ unlocked=false; sessionStorage.removeItem("msad_pin_ok"); renderTeacher(); };
   document.getElementById("sigFile").onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ localStorage.setItem("msad_sig_img",r.result); renderTeacher(); toast("تم حفظ التوقيع"); }; r.readAsDataURL(f); };
@@ -599,11 +650,54 @@ function renderTeacher(){
   document.getElementById("exportCsvBtn").onclick=()=>{ const rows=[["الاسم","الدرجة","الوسام","عنوان البحث","الرابط","الملاحظة"],...students.map(s=>[s.name,s.score,s.badge,s.topic,s.url,s.note])]; const csv="\ufeff"+rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n"); const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download="students.csv"; a.click(); };
   renderTeacherRows(); renderTeacherSelections();
 }
+
 function renderTeacherSelections(){
-  const body=document.getElementById("teacherSelBody"); if(!body) return;
-  body.innerHTML=selections.map(s=>`<tr><td><strong>${esc(s.studentName)}</strong></td><td>${esc(s.studentGroup||"—")}</td><td>${esc(s.topicTitle)}</td><td>${esc(s.topicField||"—")}</td><td><button class="btn btn-danger btn-sm" data-delsel="${esc(s.id)}">حذف</button></td></tr>`).join("")||`<tr><td colspan="5" style="text-align:center;color:var(--muted)">لا توجد اختيارات مسجلة بعد.</td></tr>`;
-  body.querySelectorAll("[data-delsel]").forEach(btn=>btn.onclick=async()=>{ await deleteDoc(doc(selectionsRef,btn.dataset.delsel)).catch(e=>showDbError(e,"تعذر الحذف")); toast("تم الحذف"); });
+  const body=document.getElementById("teacherSelBody");
+  const head=document.getElementById("teacherSelHeading");
+  const rows=mergedSelections();
+  if(head) head.textContent=`اختيارات الطلاب المسجلة (${rows.length})`;
+  if(!body) return;
+  body.innerHTML=rows.map(s=>`
+    <tr>
+      <td><strong>${esc(s.studentName)}</strong></td>
+      <td>${esc(s.studentGroup||"—")}</td>
+      <td>${esc(s.topicTitle)}</td>
+      <td>${esc(s.topicField||"—")}</td>
+      <td style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn btn-gold btn-sm" data-apply-sel="${esc(s.id)}">اعتماد</button>
+        <button class="btn btn-danger btn-sm" data-delsel="${esc(s.id)}">حذف</button>
+      </td>
+    </tr>`).join("")||`<tr><td colspan="5" style="text-align:center;color:var(--muted)">لا توجد اختيارات مسجلة بعد.</td></tr>`;
+
+  body.querySelectorAll("[data-apply-sel]").forEach(btn=>{
+    btn.onclick=async()=>{
+      const rec=rows.find(x=>x.id===btn.dataset.applySel);
+      if(!rec) return;
+      const match=students.find(s=>s.name.trim()===rec.studentName.trim());
+      if(match){
+        await setDoc(doc(colRef,match.id),{topic:rec.topicTitle},{merge:true}).catch(e=>showDbError(e,"تعذر اعتماد البحث"));
+        toast(`تم اعتماد البحث لـ ${match.name}`);
+      } else {
+        const id=String(Date.now());
+        await setDoc(doc(colRef,id),{id,name:rec.studentName,score:0,badge:"",topic:rec.topicTitle,url:"",note:""}).catch(e=>showDbError(e,"تعذر إنشاء سجل الطالب"));
+        toast(`تم إنشاء سجل واعتماد البحث لـ ${rec.studentName}`);
+      }
+    };
+  });
+
+  body.querySelectorAll("[data-delsel]").forEach(btn=>{
+    btn.onclick=async()=>{
+      const id=btn.dataset.delsel;
+      localSelections=localSelections.filter(x=>x.id!==id);
+      localStorage.setItem(SEL_CACHE_KEY,JSON.stringify(localSelections));
+      await deleteDoc(doc(selectionsRef,id)).catch(()=>{});
+      updateTeacherBadge();
+      renderTeacherSelections();
+      toast("تم حذف الاختيار");
+    };
+  });
 }
+
 function renderTeacherRows(){
   const box=document.getElementById("studentRows"); if(!box) return;
   let list=[...students];
@@ -646,7 +740,7 @@ function applyTheme(t){ document.documentElement.dataset.theme=t; localStorage.s
 applyTheme(localStorage.getItem("msad_theme")||"light");
 themeBtn.onclick=()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
 
-populateFieldFilter(); updatePickedBanner(); renderTopicsGrid(); renderHonor(); renderChips(); renderArchive(); renderChatContext();
+populateFieldFilter(); updatePickedBanner(); renderTopicsGrid(); renderHonor(); renderChips(); renderArchive(); renderChatContext(); updateTeacherBadge();
 </script>
 </body>
 </html>
